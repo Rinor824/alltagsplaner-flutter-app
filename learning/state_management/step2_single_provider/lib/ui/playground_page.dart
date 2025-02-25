@@ -22,10 +22,9 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
   @override
   Widget build(BuildContext context) {
     var appState = context.watch<AppState>();
-    return MaterialApp(
-      home: Scaffold(
+    return Scaffold(
         appBar: AppBar(
-          title: Text('Counter Example of ${appState.getSettings().name}'),
+          title: Text('Counter Example of ${appState.getName()}'),
         ),
         body: Center(
           child: Column(
@@ -41,7 +40,6 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
           tooltip: 'Increment',
           child: Icon(Icons.add),
         ),
-      ),
     );
   }
 }

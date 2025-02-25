@@ -12,17 +12,23 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   late TextEditingController _nameController;
-
+  final FocusNode _focusNodeName = FocusNode();
+ 
   @override
   void initState() {
     super.initState();
+    final appState = context.read<AppState>();
     _nameController = TextEditingController();
+    _focusNodeName.addListener(() {
+    if (!_focusNodeName.hasFocus) {
+      appState.setName(_nameController.text);
+    }
+  });
   }
 
   @override
   void dispose() {
-    final appState = context.read<AppState>();
-    appState.updateSettings(_nameController.text, appState.getSettings().isDarkMode);
+     _focusNodeName.dispose();
     // Always dispose the controller to avoid memory leaks
     _nameController.dispose();
     super.dispose();
@@ -31,18 +37,17 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
-    _nameController.text = appState.getSettings().name;
-    return MaterialApp(
-      home: Scaffold(
+    _nameController.text = appState.getName();
+    return Scaffold(
         appBar: AppBar(title: Text('Settings')),
         body: ListView(
           children: [
             ListTile(
               title: Text('Dark Mode'),
               trailing: Switch(
-                value: appState.getSettings().isDarkMode,
+                value: appState.isDarkMode(),
                 onChanged: (value) {
-                  appState.updateSettings(appState.getSettings().name, value);
+                  appState.setDarkMode(value);
                 },
               ),
             ),
@@ -53,8 +58,10 @@ class _SettingsPageState extends State<SettingsPage> {
                 width: 150, // Set a fixed width for the TextField
                 child: TextField(
                   controller: _nameController,
+                  focusNode: _focusNodeName,
                   decoration: const InputDecoration(
                     hintText: 'Enter your name',
+                    
                   ),
                 ),
               ),
@@ -71,7 +78,6 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ],
         ),
-      ),
-    );
+      );
   }
 }

@@ -5,9 +5,9 @@ class SharedPreferencesService {
   static const String _keyName = 'name';
   static const String _keyMode = 'mode';
   
-  static void setName(String name) async {
+  static Future<bool> setName(String name) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString(_keyName, name);
+    return prefs.setString(_keyName, name);
   }
 
   static Future<String> getName() async {
@@ -22,9 +22,9 @@ class SharedPreferencesService {
     return isDarkMode;
   }
 
-  static void setDarkMode(bool isDarkMode) async {
+  static Future<bool> setDarkMode(bool isDarkMode) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setBool(_keyMode, isDarkMode);
+    return prefs.setBool(_keyMode, isDarkMode);
   }
 
 }
