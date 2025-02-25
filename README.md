@@ -2,58 +2,41 @@
 
 ![Build Status](https://code.fbi.h-da.de/hci-trapp/hci-lab-stud-base/badges/main/pipeline.svg)
 
+# Work Matrix
+
+After each lab session, please review the following matrix and complete it by filling in the percentage values, considering both the practical components and the documentation. 'Extras' includes anything that cannot be directly assigned to a specific lab. Feel free to add comments and indicate contributions made throughout the semester, such as group organization, meeting preparation, milestones in GitLab, etc.
+
+| Name | Lab 1 | Lab 2 | Lab 3 | Lab 4 | Lab 5 | Extras |
+| --- | --- | --- | --- | --- | --- | --- |
+| a | ?? % | ?? % | ?? % | ?? % | ?? % | ?? % Scrum Master|
+| a | ?? % | ?? % | ?? % | ?? % | ?? % | ?? % |
+| a | ?? % | ?? % | ?? % | ?? % | ?? % | ?? % |
+| a | ?? % | ?? % | ?? % | ?? % | ?? % | ?? % |
+| a | ?? % | ?? % | ?? % | ?? % | ?? % | ?? % |
+| a | ?? % | ?? % | ?? % | ?? % | ?? % | ?? % |
+
+
+## Read This
+
 This repo 
 
-- contains a flutter base project using riverpod and go_router, see learning/demo-app
-- is described by videos in the youtube playlists
-  - in German:[Flutter-Tutorial (deutsch) mit Riverpod und GoRouter](https://www.youtube.com/playlist?list=PLosiZFS_rnz4QLGoivxmL8thtp9la79eW)
-  - in English: [Flutter tutorial with Riverpod and GoRouter](https://www.youtube.com/playlist?list=PLosiZFS_rnz6GE9SJPoVrmHB3wndU6K_Q)
+- contains demo projects, see learning/demo-app
+
 - shows the publication with gitlab ci and gitlab pages of
-  - [documentation](https://hci-lab-stud-base-hci-trapp-b7d28e4b4e3781a4348b8736851ad75af0d.h-da.io/docs) written in md-files as supported by [obsidian](https://obsidian.md/) and realized using [mkdocs](https://www.mkdocs.org/)
-  - the running flutter app as a [web app](https://hci-lab-stud-base-hci-trapp-b7d28e4b4e3781a4348b8736851ad75af0d.h-da.io/app/)
-- shows ci of a flutter app
-  - building the android APK-file (unsigned)
-  - building the web app
-  - analyzing the code
+  - [documentation](???) written in md-files as supported by [obsidian](https://obsidian.md/) and realized using [mkdocs](https://www.mkdocs.org/)
+  - the running flutter app as a [web app](???)
 - contains templates for **new issues**, bugs and merge requests
-
-The repository is given to the students of the module [Human Computer Interaction](https://obs.fbi.h-da.de/mhb/modul.php?nr=30.7328&sem=20212) at the University of Applied Sciences Darmstadt.
-However, most of the corresponding material is publicly available under [HCI-Trapp-Lab-Exercises](https://hci-trapp.h-da.io/hci-material/) and you may do the course on your own.
-
-## Pages
-
-- [check your docs](https://hci-lab-stud-base-hci-trapp-b7d28e4b4e3781a4348b8736851ad75af0d.h-da.io/docs/)
-    - example syntax is provided in docs/1-UserResearch.md
-    - further syntax see [mkdocs-material](https://squidfunk.github.io/mkdocs-material/reference/)
-- [check the app](https://hci-lab-stud-base-hci-trapp-b7d28e4b4e3781a4348b8736851ad75af0d.h-da.io/app/)
 
 ## Getting started
 
-Some files contain hardcoded information of the repository and namespace of the app. Hence, to make everything work properly, you need to adapt some files and links. However, the pipeline should work at it is, just the links will not work. And if you go to your pages the embedded iframe shows the app of my repository. To be able to perform the following adaptions, you first need a successful pipeline.
-
 1. find the url of the gitlab pages of your repository: go to deploy --> pages --> access pages. Make sure the checkbox with _Use unique domain_ is checked and saved.
-
-2. adapt the relative path of your web app in the file .gitlab-ci.yml line 47 replace _/learning-flutter/app/_ by your relative path.
-
-   - e.g. if your pages url looks like https://utrapp.gitlab.io/weather/ you will replace it by _/weather/app/_
-   - e.g. if your pages url looks like https://hci-lab-stud-base-hci-trapp-b7d28e4b4e3781a4348b8736851ad75af0d.h-da.io/ you will replace it by _/app/_
-
-3. adapt all links (search & replace in all files)
-
-   - replace https://utrapp.gitlab.io/learning-flutter/ by your pages url
-   - replace https://gitlab.com/utrapp/learning-flutter by the url of your repository
-
-4. delete everything in the folder app and create a new app with your name; this will generate a new folder with the name of your app, I suggest to move everything under app 
-5. follow the instructions of [new project](https://hci-trapp.h-da.io/hci-material/theory/flutter/#new-project) 
-
-- work on the dev branch (no pipeline) for untested small commits, ...
-- work on the main branch to publish your work (full pipeline)
+  - adapt ??? of this readme using the gitlab pages of your repository
 - start coding in the folder app
 - start filling the pages in the folder docs
-- use riverpod generate to automatically update generated files on changes
+- use the build_runner (for freezed and e.g. riverpod)
 
 ```
-flutter pub run build_runner watch -d
+dart run build_runner watch
 ```
 
 - code quality: go to cid/cd --> pipelines --> click a pipeline --> code quality, see [gitlab code quality](https://docs.gitlab.com/ee/ci/testing/code_quality.html)

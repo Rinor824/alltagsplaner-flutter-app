@@ -24,3 +24,8 @@ List files or directories that will be changed by the refactoring.
 -->
 
 ## Links
+
+/label ~refactoring
+/estimate 4h
+/weight 2
+/milestone %Lab 2

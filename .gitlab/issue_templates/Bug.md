@@ -22,3 +22,8 @@
 ### Possible fixes
 
 <!-- If you can, link to the line of code that might be responsible for the problem. -->
+
+/label ~bug
+/estimate 4h
+/weight 2
+/milestone %Lab 2
