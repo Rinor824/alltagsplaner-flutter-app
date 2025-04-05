@@ -2,11 +2,14 @@
 
 # Project Documentation
 
+!!! task "ToDo"
+    update links (use the links of your gitlab pages)
+
 - Write your vision statement here.
-- link to [app](https://hci-lab-stud-base-hci-trapp-b7d28e4b4e3781a4348b8736851ad75af0d.h-da.io/app/)
+- link to [app]()
 
 <div class="mobile-frame">
-<iframe src="https://hci-lab-stud-base-hci-trapp-b7d28e4b4e3781a4348b8736851ad75af0d.h-da.io/app/" seamless></iframe>
+<iframe src="" seamless></iframe>
 </div>
 
 ## enjoy :)
