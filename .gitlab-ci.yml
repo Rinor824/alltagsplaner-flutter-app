@@ -7,23 +7,22 @@ stages:
   - test
   - publish
 
-variables: 
+variables:
   # must be a public project to be accessible by ci
-  DOCKER_REGISTRY: "registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/stud_project_builder:latest" 
+  DOCKER_REGISTRY_MKDOCS: "registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs:latest"
+  DOCKER_REGISTRY_FLUTTER_WEB: "registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/flutter-build-web:latest"
 
 # Jobs
 
+# Build Flutter Web (with href fix)
 build-web-app:
   stage: build
   image:
-    name: ${DOCKER_REGISTRY}
+    name: ${DOCKER_REGISTRY_FLUTTER_WEB}
   before_script:
     - cd app
-    - flutter clean
-    - flutter doctor
-    - flutter upgrade --force
-    - flutter config --enable-web
     - flutter pub get
+    - sed -i '/<\head>/i\<base href="$FLUTTER_BASE_HREF">' web/index.html
   script:
     - flutter build web --base-href /app/
   rules:
@@ -32,10 +31,11 @@ build-web-app:
     paths:
       - app/build/web
 
+# Build MkDocs documentation
 build-mkdocs:
   stage: build
   image:
-    name: ${DOCKER_REGISTRY}
+    name: ${DOCKER_REGISTRY_MKDOCS}
   before_script:
     - mkdocs --version
   script:
@@ -50,7 +50,7 @@ build-mkdocs:
 code-quality:
   stage: test
   image:
-    name: ${DOCKER_REGISTRY}
+    name: ${DOCKER_REGISTRY_FLUTTER_WEB}
   before_script:
     - cd app
     - export PATH="$PATH":"$HOME/.pub-cache/bin"
