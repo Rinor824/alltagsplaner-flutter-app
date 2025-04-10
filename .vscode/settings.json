@@ -1,6 +1,7 @@
 {
   "spellright.language": ["en"],
   "spellright.documentTypes": ["markdown", "plaintext"],
+  "files.autoSave": "afterDelay",
   "[dart]": {
         "editor.codeActionsOnSave": {
             "source.fixAll": "always"
@@ -19,7 +20,7 @@
     "window.zoomLevel": 1,
     "editor.bracketPairColorization.enabled": true,
     "editor.inlineSuggest.enabled": true,
-    "editor.formatOnSave": true,
+
     "editor.stickyScroll.enabled": true,
     "explorer.fileNesting.patterns": {
         "*.dart": "${capture}.g.dart, ${capture}.freezed.dart"
