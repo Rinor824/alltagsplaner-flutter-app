@@ -1,10 +1,15 @@
-# Learning Flutter
+# HCI SoSe 25
 
 ![Build Status](https://code.fbi.h-da.de/hci-trapp/hci-lab-stud-base/badges/main/pipeline.svg)
 
 # Work Matrix
 
 Please complete the following list according to the instructions provided in the "Grading" section on Moodle before your final presentation.
+
+- Lab 1+2 (User Research): ??? %
+- Lab 3 (Design...): ??? %
+- Lab 4+5 (Implementation, App): ??? %
+- Lab 6 (UX Evaluation): ??? %
 
 
 ## Read This
