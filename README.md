@@ -30,6 +30,7 @@ This repo
   - an application with bottom navigation exists!
   - adapt the namespace, i.e. replace every occurrence of `com.example.flutter_hci_demo` with `de.hda.fbi.hci.YOUR_PROJECTNAME` -- do not use `-` in the namespace
   - adapt the project name, i.e. replace every occurrence of `flutter_hci_demo` with `YOUR_PROJECTNAME`
+    - maybe the package https://pub.dev/packages/rename helps
 - start filling the pages in the folder docs
 - use the build_runner (for freezed and e.g. riverpod)
 
@@ -60,6 +61,13 @@ Run the container
 ```
 docker run -p 0.0.0.0:8080:8080 -v  ${pwd}:/home -w /home -it registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs mkdocs serve
 ```
+
+Some students needed to run
+
+```
+docker run -p 0.0.0.0:8080:8080 -v  ${pwd}:/home -w /home -it registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs mkdocs serve --dev-addr=0.0.0.0:8080
+```
+
 If you use windows cmd shell use `%cd%` for the current path, in linux/bash use `$(pwd)`. 
 
 Open your browser with http://localhost:8080/ and check your docs.
