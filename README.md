@@ -97,7 +97,7 @@ Pull the container
 
 Run the container 
 ```
-docker run --name hci_mkdocs --rm -it -p 8000:8000 -v "$(pwd):/docs" registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs-mac  --livereload
+docker run --name hci_mkdocs --rm -p 127.0.0.1:8000:8000 -v "$(pwd):$(pwd)" -w "$(pwd)" registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs mkdocs serve -f mkdocs.yml --dev-addr 0.0.0.0:8000 --livereload
 ```
 
 Open your browser with http://localhost:8000/ and check your docs.
