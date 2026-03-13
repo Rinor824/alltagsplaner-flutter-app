@@ -4,7 +4,6 @@
 - ordered list with 1.
 - links with [mkdocs-material](https://squidfunk.github.io/mkdocs-material/reference/)
 - references defined in docs/lit.bib may be referenced with [@hciscript]
-- reference a chapter of your docs [demo](./3-Design.md#demo)
 - code snippets
 
 ```dart
