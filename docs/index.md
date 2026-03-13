@@ -1,15 +1,22 @@
-<link rel="stylesheet" href="assets/extra_styles.css" />
+# Project Title
 
-# Project Documentation
+Briefly describe the project idea, the target users, and the goal of the application.
 
-!!! task "ToDo"
-    update links (use the links of your gitlab pages)
+## MVP Features
+List the core features of your MVP.
 
-- Write your vision statement here.
-- link to [app]()
+!!! abstract "TL;DR"
 
-<div class="mobile-frame">
-<iframe src="" seamless></iframe>
-</div>
+    This portfolio documents your **project process**.
 
-## enjoy :)
+    A good portfolio does not only show screenshots and features.
+    It explains:
+
+    - what problem you address
+    - what you learned from users
+    - how you derived requirements
+    - why you designed the interface that way
+    - how you implemented the solution
+    - what you learned from evaluation
+
+    Apply the [theory](https://hci-trapp.h-da.io/hci-material/theory/) and use proper technical terminology.

@@ -1,8 +1,5 @@
-# User Research
+# MKDocs Snippets
 
-Document your user research (plan and findings).
-
-## Mkdocs snippets
 - unordered list with - and four spaces for sub list
 - ordered list with 1.
 - links with [mkdocs-material](https://squidfunk.github.io/mkdocs-material/reference/)
@@ -22,10 +19,10 @@ Future<void> printOrderMessage() async {
 
 ![demo1](assets/images/mobile.jpg)
 
-![demo2](assets/images/mobile.jpg){: height="5em" width="5em"}
-![fbi](https://fbi.h-da.de/Cms/Resources/Public/Design/i-lgo.svg)
+![demo2](assets/images/mobile.jpg){width="200px"}
+![fbi](https://www.fbi.h-da.de/_assets/5116a7ad3e875cfd3d94121ed80ee90f/images/hda-fbi-logo.svg)
 
-	
+    
 <figure markdown="span">
   ![UX Methods](https://media.nngroup.com/media/editor/2017/01/12/ux_methods_activities_nng_800px.png){width=200}
   <figcaption>
@@ -36,26 +33,26 @@ Future<void> printOrderMessage() async {
 - admonitions
 
 !!! note
-	this is a note
-	
+    this is a note
+    
 !!! abstract "title"
-	this is an admonition with title
-	
+    this is an admonition with title
+    
 !!! info ""
-	an info without title
-	
+    an info without title
+    
 !!! tip
-	a tip
+    a tip
 
 !!! example
-	an example
+    an example
 
 
 !!! warning
-	a warning
-	
+    a warning
+    
 !!! cite
-	"this is a cite"[@hciscript]
+    "this is a cite"[@hciscript]
 
 - [mermaid graphics](https://mermaid.js.org/intro/)
 
@@ -70,6 +67,6 @@ graph LR
 ```
 
 - [emojis](https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/)
-	- :smile:
-	- :video_camera:
-	- :fontawesome-solid-user:
+    - :smile:
+    - :video_camera:
+    - :fontawesome-solid-user:

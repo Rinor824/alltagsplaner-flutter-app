@@ -1,25 +1,41 @@
-# HCI SoSe 25
+# HCI SoSe 26
 
 ![Build Status](https://code.fbi.h-da.de/hci-trapp/hci-lab-stud-base/badges/main/pipeline.svg)
 
-# Work Matrix
+- [documentation](???) 
+- [web app](???)
 
-Please complete the following list according to the instructions provided in the "Grading" section on Moodle before your final presentation.
+This repository is used to **organize**, **implement**, and **document** your HCI project.
 
-- Lab 1+2 (User Research): ??? %
-- Lab 3 (Design...): ??? %
-- Lab 4+5 (Implementation, App): ??? %
-- Lab 6 (UX Evaluation): ??? %
+Your final submission is a **GitLab Pages website generated from this repository**.
+
+Please review [CONTRIBUTING.md](CONTRIBUTING.md) and [teamwork](https://hci-trapp.h-da.io/hci-material/theory/team/) to learn how to collaborate effectively on this project using GitLab.
+
+## Work Matrix
+
+Please complete the following list according to the instructions provided in the "Grading" section on [Moodle](https://lernen.h-da.de/course/view.php?id=25765) before Fachgespräch 2.
+
+- User Research & Requirement Engineering: (18%), [10-30%]: ??? %
+- Prototype, Design, UX: (25%), [15-35%] : ??? %
+- Implementation (45%), [35-55%] : ??? %
+- UX-Evaluation: (12%), [5-20%]: ??? %
 
 
-## Read This
+Your final submission is a **GitLab Pages website generated from this repository**.
 
-This repo
+## What this repository is for
 
-- shows the publication with gitlab ci and gitlab pages of
-  - [documentation](???) written in md-files using [mkdocs](https://www.mkdocs.org/)
-  - the running flutter app as a [web app](???)
-- contains templates for **new issues**, bugs and merge requests
+- **GitLab issues** organize the work
+- **commits** document progress and contributions
+- **[MkDocs](https://www.mkdocs.org/) pages** explain and justify the work
+
+## Important rule
+
+Do **not** write your project documentation in external files such as PDF, Word, or LaTeX.
+
+Write your documentation directly in the Markdown files inside the `docs/` folder.
+
+Use the [theory](https://hci-trapp.h-da.io/hci-material/theory/) actively while working on the project.
 
 ## Getting started
 
@@ -41,10 +57,10 @@ dart run build_runner watch
 - code quality: go to cid/cd --> pipelines --> click a pipeline --> code quality, see [gitlab code quality](https://docs.gitlab.com/ee/ci/testing/code_quality.html)
 - check regularly for new lib versions `flutter pub outdated`
 
-## Check and run the docs locally
+### Check and run the docs locally
 Install docker or [docker desktop](https://www.docker.com/products/docker-desktop/). Make sure, docker runs.
 
-### Windows, Linux, Mac with Intel
+#### Windows, Linux, Mac with Intel
 Open your cloned project with VS Code and start a terminal. 
 
 Set Powershell as your default terminal in VS Code:
@@ -59,20 +75,20 @@ Pull the container
 
 Run the container
 ```
-docker run -p 0.0.0.0:8080:8080 -v  ${pwd}:/home -w /home -it registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs mkdocs serve
+docker run -p 0.0.0.0:8080:8080 -v  ${pwd}:/home -w /home -it registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs mkdocs serve --livereload
 ```
 
 Some students needed to run
 
 ```
-docker run -p 0.0.0.0:8080:8080 -v  ${pwd}:/home -w /home -it registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs mkdocs serve --dev-addr=0.0.0.0:8080
+docker run -p 0.0.0.0:8080:8080 -v  ${pwd}:/home -w /home -it registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs mkdocs serve --dev-addr=0.0.0.0:8080 --livereload
 ```
 
 If you use windows cmd shell use `%cd%` for the current path, in linux/bash use `$(pwd)`. 
 
 Open your browser with http://localhost:8080/ and check your docs.
 
-### Mac M...
+#### Mac M...
 Start a terminal and navigate to your cloned repository or open a terminal in VS Code with your project.
 Pull the container
 ```
@@ -81,7 +97,7 @@ Pull the container
 
 Run the container 
 ```
-docker run --name hci_mkdocs --rm -it -p 8000:8000 -v "$(pwd):/docs" registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs-mac 
+docker run --name hci_mkdocs --rm -it -p 8000:8000 -v "$(pwd):/docs" registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs-mac  --livereload
 ```
 
 Open your browser with http://localhost:8000/ and check your docs.
