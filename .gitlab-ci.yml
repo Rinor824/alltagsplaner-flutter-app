@@ -10,7 +10,7 @@ stages:
 variables:
   # must be a public project to be accessible by ci
   DOCKER_REGISTRY_MKDOCS: "registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-mkdocs:latest"
-  DOCKER_REGISTRY_FLUTTER_WEB: "registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/flutter-build-web:latest"
+  DOCKER_REGISTRY_FLUTTER_WEB: "registry.code.fbi.h-da.de/hci-trapp-public/hci-docker/build-flutter-web"
 
 # Jobs
 
