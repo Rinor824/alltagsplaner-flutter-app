@@ -17,6 +17,7 @@
 
 ## Users
 [Selecting Participants](https://hci-trapp.h-da.io/hci-material/theory/user_research/#selecting-participants)
+
 - Technical skills: low, medium, high
 - Age: 18–25, 26–30, 31–40
 - Media preference: analog, digital, hybrid
@@ -27,6 +28,7 @@
 
 ## Hypotheses
 [Research Hypotheses](https://hci-trapp.h-da.io/hci-material/theory/user_research/#research-hypotheses)
+
 - Users who use a planner with rewards complete more tasks than users who use no planner or a normal planner, because rewards increase motivation to interact with the planner regularly.
 - Users often miss deadlines because they dismiss push notifications without reading or acting on them.
 - If users can add appointments and tasks quickly and easily, their productivity increases because there is less friction in planning.
