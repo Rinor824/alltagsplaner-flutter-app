@@ -1,6 +1,6 @@
 # HCI SoSe 26
 
-![Build Status](https://code.fbi.h-da.de/hci-trapp/hci-lab-stud-base/badges/main/pipeline.svg)
+![Build Status](https://code.fbi.h-da.de/hci-trapp/hci-lab-studi-sose26/hci-Mo-B3-Alltagsplaner/badges/main/pipeline.svg)
 
 - [documentation](https://hci-mo-b3-alltagsplaner-07f0a3.h-da.io/docs/) 
 - [web app](https://hci-mo-b3-alltagsplaner-07f0a3.h-da.io/app/)
