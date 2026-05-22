@@ -2,8 +2,8 @@
 
 ![Build Status](https://code.fbi.h-da.de/hci-trapp/hci-lab-stud-base/badges/main/pipeline.svg)
 
-- [documentation](???) 
-- [web app](???)
+- [documentation](https://hci-mo-b3-alltagsplaner-07f0a3.h-da.io/docs/) 
+- [web app](https://hci-mo-b3-alltagsplaner-07f0a3.h-da.io/app/)
 
 This repository is used to **organize**, **implement**, and **document** your HCI project.
 
