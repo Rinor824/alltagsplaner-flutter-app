@@ -39,9 +39,9 @@
 
 2. **Current behavior:** Wie organisierst du deine Aufgaben, Deadlines und Termine momentan?
 
-3. **Pain points:** Erzähl mir vom letzten Mal, als du eine wichtige Deadline verpasst hast oder von deinem Zeitplan überfordert warst. Was ist genau passiert?
+3. **Tools:** Welche Tools nutzt du momentan, um deinen Alltag zu planen?
 
-4. **Tools:** Welche Tools nutzt du momentan, um deinen Alltag zu planen?
+4. **Pain points:** Erzähl mir vom letzten Mal, als du eine wichtige Deadline verpasst hast oder von deinem Zeitplan überfordert warst. Was ist genau passiert?
 
 5. **Notifications:** Wie gehst du normalerweise mit Kalenderbenachrichtigungen oder Erinnerungen um?
 
@@ -67,4 +67,4 @@ Focus on patterns across interviews.
 Present your persona(s).
 
 ## Scenario
-Describe one scenario that shows how the user experiences the problem.
+Der Student Adrian schreibt nach seinem Tag alle neue Aufgaben die er bekommen hat in Google Docs auf. Er schreibt sich auf wann seine Deadlines sind und nutzt verschiedene Farben für die wichtigkeit der Aufgabe und arbeitet erstmals an der zuerst. Nach ein paar Stunden wechselt er zu der zweitwichtigsten Aufgabe um vortschritt an mehreren Aufgaben zu machen.
