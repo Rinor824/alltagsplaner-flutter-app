@@ -8,28 +8,36 @@
     - course framing and [Introduction to Human-Computer Interaction](https://hci-trapp.h-da.io/hci-material/theory/intro/)
 
 ## Problem Description
- - Problem with learning
- - Dont do regular activities(sport)
- - Forget events/deadlines/appointments
+ - Working in a Group no one knows what to do
+    -> It`s not clear whats done
+    -> Follow up task
+    -> Not clear what to do exactly
  - cant tell the difference between tasks(importance)
 
 ## Target Users
  - Students
  - Azubis
  - Working/Busy people
- - Seniors???
+ - Groups
 
 ## Context of Use
  - Offline
- - In your daily life -> fast and easy to use
  - On the go
  - Planning season
+    -> Sprints
  - High stress phases
+ - Group Projects
+ - Social gatherings, WGs 
+ - Solo projects
 
 ## Existing Solutions
  - Calendar Apps 
  - Daily Manager
  - Analog tools
+ - Gitlab
+ - Whatsapp Groups
+ - Google Docs
+
 
 ## Project Goal
 - develop an intelligent proactive planner
@@ -42,3 +50,5 @@
  - Do your tasks more regularly and dont forget them
  - Get an overview of your life
  - never miss deadlines
+ - Everyone knows what and when to do
+ - Everyone sees your/the project status

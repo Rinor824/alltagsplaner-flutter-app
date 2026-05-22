@@ -21,7 +21,7 @@
 - Age: 18–25, 26–30, 31–40
 - Media preference: analog, digital, hybrid
 - Lifestyle: structured, chaotic, creative
-- Usage time: morning, noon, evening
+//- Usage time: morning, noon, evening
 - Usage frequency: multiple times per day, once per day
 
 
@@ -33,6 +33,7 @@
 - Users experience higher cognitive stress when they do not know which tasks they should prioritize.
 - Users with a chaotic lifestyle benefit more from reminders and prioritization features than users with a structured lifestyle.
 - Users who prefer digital tools are more likely to use a planner app regularly than users who prefer analog planning methods.
+- User who see the project progress get more tasks done than users which follow blindly 
 
 ## Interview Guide
 1. **Warm-up:** Kannst du eine typische Woche in deinem Leben beschreiben?
@@ -58,6 +59,7 @@
 
 ## Participants
 Who did you talk to?
+
 
 ## Findings
 Summarize the most important findings.
