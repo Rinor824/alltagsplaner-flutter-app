@@ -9,19 +9,23 @@
 
 ## Problem Description
  - Working in a Group no one knows what to do
-    -> It`s not clear whats done
-    -> Follow up task
-    -> Not clear what to do exactly
- - cant tell the difference between tasks(importance)
+    - It`s not clear whats done
+    - Follow up task
+    - Not clear what to do exactly
+    - Someone doent do his task
+    - Some People do more than other
+ - cant tell the difference between tasks (importance)
 
 ## Target Users
  - Students
  - Azubis
  - Working/Busy people
  - Groups
+    - Families/FriendGroups/WGs
+    - Vereine
+    - 
 
 ## Context of Use
- - Offline
  - On the go
  - Planning season
     -> Sprints
@@ -41,14 +45,12 @@
 
 ## Project Goal
 - develop an intelligent proactive planner
-- implement a dynamic notification system:
-    - the more important and urgent task is, the more frequent and prominent the reminders become
 - help people:
  - Manage your daily activities
  - Structure daily life
  - Reduce Stress and cognitive load
  - Do your tasks more regularly and dont forget them
- - Get an overview of your life
  - never miss deadlines
  - Everyone knows what and when to do
  - Everyone sees your/the project status
+ - Ranking of tasks
