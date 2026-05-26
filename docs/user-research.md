@@ -18,104 +18,117 @@
 ## Users
 [Selecting Participants](https://hci-trapp.h-da.io/hci-material/theory/user_research/#selecting-participants)
 
-- Technical skills: low, medium, high
-- Age: 18–25, 26–30, 31–40
-- Media preference: analog, digital, hybrid
-- Lifestyle: structured, chaotic, creative
-// - Usage time: morning, noon, evening
-- Usage frequency: multiple times per day, once per day
-- Stress level: low, middle, high
-- Role: Leader, active, passive, forgets
-- Reliability: Tasks done on time, forgot, delays, needs reminder, takes task from others
-- Collaboration style: likes clear task assignment,  prefers flexible task distribution,  wants equal workload, prefers self-selected tasks, needs reminders from others
+Für die Auswahl der Interviewteilnehmenden wurden verschiedene Merkmale berücksichtigt, um möglichst unterschiedliche Perspektiven auf Aufgabenplanung und Gruppenorganisation zu erhalten.
+
+Relevante Merkmale waren:
+
+- Technische Fähigkeiten: niedrig, mittel, hoch
+- Alter: 18–25, 26–30, 31–40
+- Medienpräferenz: analog, digital, hybrid
+- Lebensstil: strukturiert, chaotisch, kreativ
+- Nutzungshäufigkeit: mehrmals täglich, einmal täglich, unregelmäßig
+- Stresslevel: niedrig, mittel, hoch
+- Rolle in Gruppen: leitend, aktiv, passiv, vergesslich
+- Zuverlässigkeit:
+    - erledigt Aufgaben pünktlich
+    - vergisst Aufgaben
+    - erledigt Aufgaben verspätet
+    - benötigt Erinnerungen
+    - übernimmt Aufgaben von anderen
+- Arbeitsstil in Gruppen:
+    - bevorzugt klare Aufgabenverteilung
+    - bevorzugt flexible Aufgabenverteilung
+    - legt Wert auf faire Arbeitslast
+    - wählt Aufgaben gerne selbst aus
+    - benötigt Erinnerungen durch andere
 
 
 
 ## Hypotheses
 [Research Hypotheses](https://hci-trapp.h-da.io/hci-material/theory/user_research/#research-hypotheses)
 
-- Users experience higher cognitive stress when they do not know which tasks are most important or urgent.
+-- Nutzerinnen und Nutzer empfinden mehr kognitiven Stress, wenn unklar ist, welche Aufgaben besonders wichtig oder dringend sind.
 
-- Users who receive clear task descriptions start their tasks earlier than users who receive vague task descriptions, because they understand more quickly what needs to be done.
+- Nutzerinnen und Nutzer beginnen Aufgaben früher, wenn diese klar beschrieben sind, da sie schneller verstehen, was genau zu tun ist.
 
-- Users who can see the overall project progress complete more tasks than users who only see their own isolated tasks, because the project status makes the consequences of their work more visible.
+- Nutzerinnen und Nutzer erledigen mehr Aufgaben, wenn sie den Gesamtfortschritt eines Projekts sehen können, da die Auswirkungen ihrer eigenen Arbeit sichtbarer werden.
 
-- Groups that use transparent task assignment distribute work more fairly than groups without visible task ownership, because everyone can see who is doing which task.
+- Gruppen mit transparenter Aufgabenverteilung verteilen Arbeit fairer als Gruppen ohne sichtbare Zuständigkeiten, da klar erkennbar ist, wer welche Aufgabe übernimmt.
 
-- Users who receive automatic follow-up task suggestions forget fewer follow-up tasks, because the planner helps them identify what needs to happen next.
+- Nutzerinnen und Nutzer vergessen weniger Folgeaufgaben, wenn ihnen automatisch passende nächste Schritte vorgeschlagen werden.
 
-- Users who receive too many notifications are more likely to ignore them, because excessive reminders reduce the perceived importance of each notification.
+- Nutzerinnen und Nutzer ignorieren Benachrichtigungen eher, wenn sie zu viele davon erhalten, da einzelne Erinnerungen dadurch weniger wichtig wirken.
 
 ## Interview Guide
-1. **Warm-up:** Can you briefly describe a typical situation where you have to organize tasks together with other people?
-    - For example university projects, work, shared flats, clubs, family tasks or event planning.
+1. **Warm-up:** Kannst du eine typische Situation beschreiben, in der du gemeinsam mit anderen Aufgaben organisieren musst?
+    - Zum Beispiel in Uni-Projekten, bei der Arbeit, in WGs, Vereinen, Familien oder bei der Planung von Events.
 
-2. **Current behavior:** How are tasks usually assigned in these groups?
-    - Does one person organize everything?
-    - Does everyone choose their own tasks?
-    - Are tasks discussed together?
+2. **Aktuelles Verhalten:** Wie werden Aufgaben in solchen Gruppen normalerweise verteilt?
+    - Organisiert eine Person alles?
+    - Sucht sich jede Person selbst Aufgaben aus?
+    - Werden Aufgaben gemeinsam besprochen?
 
-3. In your last group project or shared task, was it always clear who was responsible for what?
-    - If not, what caused the confusion?
+3. War in deinem letzten Gruppenprojekt oder bei einer gemeinsamen Aufgabe immer klar, wer wofür verantwortlich ist?
+    - Falls nicht: Wodurch ist die Unklarheit entstanden?
 
-4. **Pain points:** Can you describe a situation where a group task went wrong because someone did not complete their task?
-    - What happened?
-    - How did the group react?
+4. **Probleme:** Kannst du eine Situation beschreiben, in der eine Gruppenaufgabe schlecht gelaufen ist, weil jemand seine Aufgabe nicht erledigt hat?
+    - Was ist passiert?
+    - Wie hat die Gruppe darauf reagiert?
 
-5. **Notifications:** How do you usually keep track of what has already been done in a group?
-    - Do you use a shared tool, chat, document, verbal updates, or something else?
+5. **Status und Überblick:** Wie behältst du normalerweise den Überblick darüber, was in einer Gruppe bereits erledigt wurde?
+    - Nutzt ihr ein gemeinsames Tool, einen Chat, ein Dokument, mündliche Updates oder etwas anderes?
 
-6. **Prioritization:** How do you know what the current progress of a group project is?
-    - Is there a clear overview?
-    - Do you have to ask others?
-    - Is progress often unclear?
+6. **Projektfortschritt:** Woher weißt du, wie weit ein Gruppenprojekt aktuell fortgeschritten ist?
+    - Gibt es eine klare Übersicht?
+    - Musst du andere Personen fragen?
+    - Ist der Fortschritt häufig unklar?
 
-7. **Motivation:** What information do you need before you can start working on a group task?
-    - Clear description?
+7. **Aufgabenverständnis:** Welche Informationen brauchst du, bevor du mit einer Gruppenaufgabe anfangen kannst?
+    - Klare Beschreibung?
     - Deadline?
-    - Priority?
-    - Expected result?
-    - Dependencies on other people?
+    - Priorität?
+    - Erwartetes Ergebnis?
+    - Abhängigkeiten von anderen Personen?
 
-8. How do you feel when other group members can see whether you completed your tasks?
-    - Motivated?
-    - Pressured?
-    - Controlled?
+8. Wie fühlst du dich, wenn andere Gruppenmitglieder sehen können, ob du deine Aufgaben erledigt hast?
+    - Motiviert?
+    - Unter Druck gesetzt?
+    - Kontrolliert?
     - Neutral?
 
-9. In group work, how important is it for you to see what others have already done?
-    - What information is helpful?
-    - What information would feel unnecessary or uncomfortable?
+9. Wie wichtig ist es dir bei Gruppenarbeit zu sehen, was andere bereits erledigt haben?
+    - Welche Informationen wären hilfreich?
+    - Welche Informationen wären unnötig oder unangenehm?
 
-10. Do you ever compare your own contribution with the contribution of others in a group?
-    - If yes, in what situations?
-    - Does this motivate you, stress you, or not affect you much?
+10. Vergleichst du deinen eigenen Beitrag manchmal mit dem Beitrag anderer Gruppenmitglieder?
+    - Falls ja: In welchen Situationen?
+    - Motiviert dich das, stresst es dich oder beeinflusst es dich kaum?
 
-11. What makes task distribution in a group feel fair or unfair?
-    - Number of tasks?
-    - Difficulty?
-    - Time spent?
-    - Reliability?
-    - Visibility of effort?
+11. Was lässt Aufgabenverteilung in einer Gruppe fair oder unfair wirken?
+    - Anzahl der Aufgaben?
+    - Schwierigkeit der Aufgaben?
+    - Benötigte Zeit?
+    - Zuverlässigkeit?
+    - Sichtbarkeit des Aufwands?
 
-12. How should a group recognize or notice when someone contributes a lot?
-    - Should this be visible to everyone?
-    - Should it be discussed privately?
-    - Should it matter at all?
+12. Wie sollte eine Gruppe erkennen oder wahrnehmen, wenn jemand besonders viel beiträgt?
+    - Sollte das für alle sichtbar sein?
+    - Sollte es eher privat besprochen werden?
+    - Sollte es überhaupt eine Rolle spielen?
 
-13. How should a group handle situations where someone contributes much less than others?
-    - Should this be visible?
-    - Should someone remind them?
-    - Should the group redistribute tasks?
+13. Wie sollte eine Gruppe damit umgehen, wenn jemand deutlich weniger beiträgt als andere?
+    - Sollte das sichtbar sein?
+    - Sollte jemand die Person erinnern?
+    - Sollte die Gruppe Aufgaben neu verteilen?
 
-14. What kind of overview would help a group work together better?
-    - Overall progress?
-    - Individual responsibilities?
-    - Open tasks?
-    - Blocked tasks?
-    - Upcoming deadlines?
+14. Welche Art von Übersicht würde einer Gruppe helfen, besser zusammenzuarbeiten?
+    - Gesamtfortschritt?
+    - Individuelle Verantwortlichkeiten?
+    - Offene Aufgaben?
+    - Blockierte Aufgaben?
+    - Anstehende Deadlines?
 
-15. If you could improve one thing about how groups organize tasks, what would it be?
+15. Wenn du eine Sache daran verbessern könntest, wie Gruppen Aufgaben organisieren, was wäre das?
 
 
 ## Participants
