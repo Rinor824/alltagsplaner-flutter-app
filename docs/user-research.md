@@ -132,12 +132,46 @@ Relevante Merkmale waren:
 
 
 ## Participants
-Who did you talk to?
+
+- Selbständiger Vater und Angestellter der in vielen Projekten gearbeitet hat.
+- Student der an Projekten und Praktika in Gruppen arbeitet. Aber auch Privat in Gruppen arbeitet
 
 
 ## Findings
-Summarize the most important findings.
-Focus on patterns across interviews.
+
+### Erkenntnisse Interview 1:
+
+- Gruppenarbeiten in alltäglichen Formen und Variationen(Arbeit, Haushalt, Partys)
+- Probleme durch: schlechte Kommunikation, Vergesslichkeit oder andere Einflüsse
+- Anforderungen unklar -> schlechtes Ergebniss
+- Online Tools genutzt, oder physische Tools(Tafeln), je nach dringlichkeit
+- In Tools klare Übersicht wer was macht
+- Wichtig: Klare Beschreibungen, Deadline, Prioritäten, Abhängigkeiten von anderen Personen, 
+- Einsicht: druck erzeugend aber auch motivierend, und wichtig zu sehen was andere erledigt haben
+- Fairness: kommt oft zu vergleichen, fairness ist wichtig das jeder so viel bekommt wie er erledigen kann und es verlässlich liefert. Gutes Verhalten belohnt und schlechtes angesprochen werden
+- Verbesserungen: Übersicht, Prozentanzahl, und Liste mit klarer Ansicht was erledigt und zu machen ist von jedem Teilnehmer, Pushbenachrichtigungen frei einstellbar
+
+### Erkenntnisse Interview 2:
+
+- Kontext: Umziehen, Besuche, Einkauf, Uni Aufgaben
+- Organisation: Selbstzuteilung oder jemand managed und teilt zu
+- Planung: Kommunikation durch Whatsapp oder Telefonisch
+- Wichtig: Welche Aufgaben und Deadline man hat
+- Braucht keine genaue Übersicht
+- Will nicht zu wenig machen
+- Probleme: Wenn jemand nichts macht und wer anders alles
+- Lösung: Mit der Person reden oder rausschmeißen oder egal
+- Verbesserung: Klare Aufgaben mit Zustanden, Mehr Kommunikation, Klare Definiton, Einstellbare Benachrichtigung
+
+### Erkenntnisse Gesamt:
+
+- Unterschiedliche Nutzungsmethoden und Wichtigkeiten
+- Soll klar sein was gemacht werden soll und bis wann.
+- Einsicht kann motivieren und stressen. Gibt aber ne klare Übersicht wie der Stand ist.
+    - Falls wer wenig macht kann man früher handeln
+    - Falls Aufgaben auf anderen aufbauen
+- Wichtig das jeder genug seiner Fähigkeiten entsprechend macht
+- Benachrichtigungen, Visualisierung vom Stand des Projekts
 
 ## Personas
 Present your persona(s).
