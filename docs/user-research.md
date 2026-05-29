@@ -18,45 +18,117 @@
 ## Users
 [Selecting Participants](https://hci-trapp.h-da.io/hci-material/theory/user_research/#selecting-participants)
 
-- Technical skills: low, medium, high
-- Age: 18–25, 26–30, 31–40
-- Media preference: analog, digital, hybrid
-- Lifestyle: structured, chaotic, creative
-//- Usage time: morning, noon, evening
-- Usage frequency: multiple times per day, once per day
+Für die Auswahl der Interviewteilnehmenden wurden verschiedene Merkmale berücksichtigt, um möglichst unterschiedliche Perspektiven auf Aufgabenplanung und Gruppenorganisation zu erhalten.
+
+Relevante Merkmale waren:
+
+- Technische Fähigkeiten: niedrig, mittel, hoch
+- Alter: 18–25, 26–30, 31–40
+- Medienpräferenz: analog, digital, hybrid
+- Lebensstil: strukturiert, chaotisch, kreativ
+- Nutzungshäufigkeit: mehrmals täglich, einmal täglich, unregelmäßig
+- Stresslevel: niedrig, mittel, hoch
+- Rolle in Gruppen: leitend, aktiv, passiv, vergesslich
+- Zuverlässigkeit:
+    - erledigt Aufgaben pünktlich
+    - vergisst Aufgaben
+    - erledigt Aufgaben verspätet
+    - benötigt Erinnerungen
+    - übernimmt Aufgaben von anderen
+- Arbeitsstil in Gruppen:
+    - bevorzugt klare Aufgabenverteilung
+    - bevorzugt flexible Aufgabenverteilung
+    - legt Wert auf faire Arbeitslast
+    - wählt Aufgaben gerne selbst aus
+    - benötigt Erinnerungen durch andere
+
 
 
 ## Hypotheses
 [Research Hypotheses](https://hci-trapp.h-da.io/hci-material/theory/user_research/#research-hypotheses)
 
-- Users who use a planner with rewards complete more tasks than users who use no planner or a normal planner, because rewards increase motivation to interact with the planner regularly.
-- Users often miss deadlines because they dismiss push notifications without reading or acting on them.
-- If users can add appointments and tasks quickly and easily, their productivity increases because there is less friction in planning.
-- Users experience higher cognitive stress when they do not know which tasks they should prioritize.
-- Users with a chaotic lifestyle benefit more from reminders and prioritization features than users with a structured lifestyle.
-- Users who prefer digital tools are more likely to use a planner app regularly than users who prefer analog planning methods.
-- User who see the project progress get more tasks done than users which follow blindly 
+-- Nutzerinnen und Nutzer empfinden mehr kognitiven Stress, wenn unklar ist, welche Aufgaben besonders wichtig oder dringend sind.
+
+- Nutzerinnen und Nutzer beginnen Aufgaben früher, wenn diese klar beschrieben sind, da sie schneller verstehen, was genau zu tun ist.
+
+- Nutzerinnen und Nutzer erledigen mehr Aufgaben, wenn sie den Gesamtfortschritt eines Projekts sehen können, da die Auswirkungen ihrer eigenen Arbeit sichtbarer werden.
+
+- Gruppen mit transparenter Aufgabenverteilung verteilen Arbeit fairer als Gruppen ohne sichtbare Zuständigkeiten, da klar erkennbar ist, wer welche Aufgabe übernimmt.
+
+- Nutzerinnen und Nutzer vergessen weniger Folgeaufgaben, wenn ihnen automatisch passende nächste Schritte vorgeschlagen werden.
+
+- Nutzerinnen und Nutzer ignorieren Benachrichtigungen eher, wenn sie zu viele davon erhalten, da einzelne Erinnerungen dadurch weniger wichtig wirken.
 
 ## Interview Guide
-1. **Warm-up:** Kannst du eine typische Woche in deinem Leben beschreiben?
+1. **Warm-up:** Kannst du eine typische Situation beschreiben, in der du gemeinsam mit anderen Aufgaben organisieren musst?
+    - Zum Beispiel in Uni-Projekten, bei der Arbeit, in WGs, Vereinen, Familien oder bei der Planung von Events.
 
-2. **Current behavior:** Wie organisierst du deine Aufgaben, Deadlines und Termine momentan?
+2. **Aktuelles Verhalten:** Wie werden Aufgaben in solchen Gruppen normalerweise verteilt?
+    - Organisiert eine Person alles?
+    - Sucht sich jede Person selbst Aufgaben aus?
+    - Werden Aufgaben gemeinsam besprochen?
 
-3. **Tools:** Welche Tools nutzt du momentan, um deinen Alltag zu planen?
+3. War in deinem letzten Gruppenprojekt oder bei einer gemeinsamen Aufgabe immer klar, wer wofür verantwortlich ist?
+    - Falls nicht: Wodurch ist die Unklarheit entstanden?
 
-4. **Pain points:** Erzähl mir vom letzten Mal, als du eine wichtige Deadline verpasst hast oder von deinem Zeitplan überfordert warst. Was ist genau passiert?
+4. **Probleme:** Kannst du eine Situation beschreiben, in der eine Gruppenaufgabe schlecht gelaufen ist, weil jemand seine Aufgabe nicht erledigt hat?
+    - Was ist passiert?
+    - Wie hat die Gruppe darauf reagiert?
 
-5. **Notifications:** Wie gehst du normalerweise mit Kalenderbenachrichtigungen oder Erinnerungen um?
+5. **Status und Überblick:** Wie behältst du normalerweise den Überblick darüber, was in einer Gruppe bereits erledigt wurde?
+    - Nutzt ihr ein gemeinsames Tool, einen Chat, ein Dokument, mündliche Updates oder etwas anderes?
 
-6. **Prioritization:** Wie entscheidest du, welche Aufgaben am wichtigsten sind?
+6. **Projektfortschritt:** Woher weißt du, wie weit ein Gruppenprojekt aktuell fortgeschritten ist?
+    - Gibt es eine klare Übersicht?
+    - Musst du andere Personen fragen?
+    - Ist der Fortschritt häufig unklar?
 
-7. **Motivation:** Was motiviert dich dazu, geplante Aufgaben wirklich zu erledigen?
+7. **Aufgabenverständnis:** Welche Informationen brauchst du, bevor du mit einer Gruppenaufgabe anfangen kannst?
+    - Klare Beschreibung?
+    - Deadline?
+    - Priorität?
+    - Erwartetes Ergebnis?
+    - Abhängigkeiten von anderen Personen?
 
-8. **Positive aspects:** Was ist dir bei einer Planning App am wichtigsten?
+8. Wie fühlst du dich, wenn andere Gruppenmitglieder sehen können, ob du deine Aufgaben erledigt hast?
+    - Motiviert?
+    - Unter Druck gesetzt?
+    - Kontrolliert?
+    - Neutral?
 
-9. **Negative aspects:** Was frustriert dich am meisten bei einer Planning App?
+9. Wie wichtig ist es dir bei Gruppenarbeit zu sehen, was andere bereits erledigt haben?
+    - Welche Informationen wären hilfreich?
+    - Welche Informationen wären unnötig oder unangenehm?
 
-10. **Closing question:** Wenn du eine Sache an deiner aktuellen Planungsmethode verbessern könntest, was wäre das?
+10. Vergleichst du deinen eigenen Beitrag manchmal mit dem Beitrag anderer Gruppenmitglieder?
+    - Falls ja: In welchen Situationen?
+    - Motiviert dich das, stresst es dich oder beeinflusst es dich kaum?
+
+11. Was lässt Aufgabenverteilung in einer Gruppe fair oder unfair wirken?
+    - Anzahl der Aufgaben?
+    - Schwierigkeit der Aufgaben?
+    - Benötigte Zeit?
+    - Zuverlässigkeit?
+    - Sichtbarkeit des Aufwands?
+
+12. Wie sollte eine Gruppe erkennen oder wahrnehmen, wenn jemand besonders viel beiträgt?
+    - Sollte das für alle sichtbar sein?
+    - Sollte es eher privat besprochen werden?
+    - Sollte es überhaupt eine Rolle spielen?
+
+13. Wie sollte eine Gruppe damit umgehen, wenn jemand deutlich weniger beiträgt als andere?
+    - Sollte das sichtbar sein?
+    - Sollte jemand die Person erinnern?
+    - Sollte die Gruppe Aufgaben neu verteilen?
+
+14. Welche Art von Übersicht würde einer Gruppe helfen, besser zusammenzuarbeiten?
+    - Gesamtfortschritt?
+    - Individuelle Verantwortlichkeiten?
+    - Offene Aufgaben?
+    - Blockierte Aufgaben?
+    - Anstehende Deadlines?
+
+15. Wenn du eine Sache daran verbessern könntest, wie Gruppen Aufgaben organisieren, was wäre das?
 
 
 ## Participants
