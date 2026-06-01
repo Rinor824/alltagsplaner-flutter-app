@@ -178,3 +178,14 @@ Present your persona(s).
 
 ## Scenario
 Der Student Adrian schreibt nach seinem Tag alle neue Aufgaben die er bekommen hat in Google Docs auf. Er schreibt sich auf wann seine Deadlines sind und nutzt verschiedene Farben für die wichtigkeit der Aufgabe und arbeitet erstmals an der zuerst. Nach ein paar Stunden wechselt er zu der zweitwichtigsten Aufgabe um vortschritt an mehreren Aufgaben zu machen.
+
+## Reflection
+
+### What went well?
+Sobald unsere Idee konkretisiert wurde war es einfacher Fragen und Hyphothesen zu finden die uns einen tatsächlichen Einblick geben und uns weiterhelfen
+
+### What went wrong?
+Am Anfang hatten wir Probleme zu konkretisieren was unsere App für ein Problem lösen sollte und es war viel zu Allgemein ohne eine genaue Idee was zu machen ist wodurch unsere ersten Hyphothesen und Interviewguide uns nicht so viel Einsicht gegeben haben wie sie sollten.
+
+### What suprised us?
+Einer unserer Interviewpartner hat sich nicht auf Tools verlassen sondern mehr auf allgemeine Kommunikation und hatte damit keine Probleme. Es hat uns überascht da er Student war und uns keine negativen Erlebnisse zu Gruppenarbeiten nennen konnte.
