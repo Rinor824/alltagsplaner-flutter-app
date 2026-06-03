@@ -226,7 +226,15 @@ Widerlegt. Ein faires Miteinander und kleine soziale Gesten (Kaffee spendieren) 
 
 
 ## Scenario
-Der Student Adrian schreibt nach seinem Tag alle neue Aufgaben die er bekommen hat in Google Docs auf. Er schreibt sich auf wann seine Deadlines sind und nutzt verschiedene Farben für die wichtigkeit der Aufgabe und arbeitet erstmals an der zuerst. Nach ein paar Stunden wechselt er zu der zweitwichtigsten Aufgabe um vortschritt an mehreren Aufgaben zu machen.
+
+| Element               | Beschreibung |
+| --------------------- | ------------ |
+| **Persona**           | Thomas (Selbstständiger Vater, leitet oft Projekte, will privat weniger organisieren müssen) |
+| **Kontext**           | Wochenendeinkauf und Hausputz stehen für die Familie an. |
+| **Ziel**              | Thomas möchte, dass Aufgaben rechtzeitig erledigt werden, ohne dass er als Kontrollinstanz auftreten muss. |
+| **Auslöser**          | Der Wochenendeinkauf muss erledigt werden, baut aber darauf auf, dass vorher die Pfandflaschen weggebracht wurden. |
+| **Schritte/Aktionen** | 1. Thomas trägt die Aufgabe "Einkauf" für sich selbst ein. 2. Er erstellt die Aufgabe "Pfand wegbringen" für seinen Sohn und verknüpft diese als Abhängigkeit. 3. Der Sohn erhält eine Push-Benachrichtigung auf sein Smartphone. 4. Sobald der Sohn das Pfand als "erledigt" markiert, bekommt Thomas die Meldung, dass er nun einkaufen fahren kann. |
+| **Ergebnis**          | Die Kommunikation läuft reibungslos über die App ab, ohne dass jemand persönlich ermahnt werden muss. Thomas hat eine klare Übersicht und alle Aufgaben werden pünktlich abgeschlossen. |
 
 ## Reflection
 
