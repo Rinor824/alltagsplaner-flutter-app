@@ -20,7 +20,31 @@ State the vision of the product.
 Describe the key concepts of the system.
 
 ## User Flows
-Show the main user flows.
+**Phase 1: Planung & Zuweisung (Akteur: Thomas)**
+
+1. Thomas öffnet die App und befindet sich auf dem Dashboard der Gruppe "Familie".
+2. Klick auf den Button **"Neue Aufgabe hinzufügen"**.
+3. Thomas trägt den Titel "Wocheneinkauf" ein und weist die Aufgabe sich selbst zu.
+4. Klick auf **"Speichern"**. *(Die Aufgabe ist nun in seiner Liste).*
+5. Thomas klickt erneut auf **"Neue Aufgabe hinzufügen"**.
+6. Er trägt den Titel "Pfand wegbringen" ein und wählt über das Dropdown-Menü den "Sohn" als Verantwortlichen aus.
+7. **Entscheidung/Aktion:** Thomas klickt auf die erweiterte Option **"Abhängigkeit hinzufügen"** (oder "Blockiert...").
+8. Ein Auswahlfenster öffnet sich. Thomas wählt die bestehende Aufgabe "Wocheneinkauf" aus.
+9. Klick auf **"Speichern"**.
+    - *System-Feedback:* Die Aufgabe "Wocheneinkauf" erhält das visuelle Tag "Blockiert".
+
+**Phase 2: Ausführung (Akteure: System & Sohn)** 
+
+1. *System:* Sendet sofort eine Push-Benachrichtigung an das Smartphone des Sohnes: *"Neue Aufgabe für dich: Pfand wegbringen"*. 
+2. Der Sohn tippt auf die Benachrichtigung. Die App öffnet sich direkt in der Detailansicht dieser Aufgabe. 
+3. **Entscheidung:** Hat der Sohn das Pfand weggebracht? * *Nein:* Er schließt die App wieder (Aufgabe bleibt offen). * *Ja:* Er tippt auf den Button **"Als erledigt markieren"**.
+
+**Phase 3: Auflösung & Benachrichtigung (Akteure: System & Thomas)** 
+
+1. *System:* Ändert den Status von "Pfand wegbringen" auf "Erledigt" und blendet einen grünen Haken ein. 
+2. *System (Logik-Prüfung):* Die App erkennt im Hintergrund, dass die Bedingung für "Wocheneinkauf" nun erfüllt ist. Der Status "Blockiert" wird entfernt. 
+3. *System:* Sendet automatisch eine Push-Benachrichtigung an Thomas: *"Das Pfand wurde weggebracht! Du kannst jetzt mit dem Wocheneinkauf starten."* 
+4. Thomas tippt auf die Benachrichtigung, sieht sein entblockiertes Dashboard und kann losfahren.
 
 ## MVP Scope
 Which features are included in the MVP?
