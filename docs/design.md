@@ -49,6 +49,17 @@ Akzentfarben für deine Kernkonzepte
 ## Paper Prototypes
 Show and explain the paper prototypes.
 
+### Tasks
+
+#### Aufgabe 1: Wiederkehrende WG-Aufgabe organisieren
+In eurer WG soll regelmäßig der Müll rausgebracht werden. Lege diese Aufgabe so an, dass sie wiederholt erledigt werden kann und für die WG klar ist, wer aktuell dafür verantwortlich ist.
+
+#### Aufgabe 2: Aktuellen Stand der WG-Aufgaben prüfen
+Du möchtest wissen, welche WG-Aufgaben diese Woche noch offen sind und welche bereits erledigt wurden. Verschaffe dir einen Überblick über den aktuellen Aufgabenstand in der WG.
+
+#### Aufgabe 3: Ranking und Beteiligung vergleichen
+In deiner WG gibt es Diskussionen darüber, ob sich alle ungefähr gleich viel beteiligen. Prüfe anhand der App, wie die Aufgaben aktuell verteilt sind und wie die einzelnen WG-Mitglieder im Ranking abschneiden.
+
 ## Prototype Evaluation
 Describe how the paper prototypes were tested, your tasks and what you changed afterwards.
 
