@@ -263,3 +263,10 @@ Beziehungen zwischen den Konzepten (ER-Modellierung)
 	•	Eine Aufgabe kann von einer oder mehreren anderen Aufgaben abhängen (N:M rekursive Beziehung).
 	•	Jede Aufgabe besitzt genau einen Kommunikationskanal.
 	•	Der Fortschritt des Projekts berechnet sich aggregiert aus dem Status aller zugehörigen Aufgaben.
+
+  Beziehungen zwischen den Konzepten (ER-Modellierung)
+	•	Ein Projekt beinhaltet mehrere Aufgaben (1:N) und wird von einer Gruppe bearbeitet.
+	•	Ein Nutzer erstellt das Projekt (Besitzer) und teilt anderen Nutzern (Mitgliedern) Aufgaben zu (1:1 Zuordnung der Verantwortlichkeit pro Aufgabe).
+	•	Eine Aufgabe kann von einer oder mehreren anderen Aufgaben abhängen (N:M rekursive Beziehung).
+	•	Jede Aufgabe besitzt genau einen Kommunikationskanal.
+	•	Der Fortschritt des Projekts berechnet sich aggregiert aus dem Status aller zugehörigen Aufgaben.
