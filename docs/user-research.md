@@ -276,5 +276,3 @@ Beziehungen zwischen den Konzepten (ER-Modellierung) - Ein Projekt beinhaltet me
 - Jede Aufgabe besitzt genau einen Kommunikationskanal
 
 - Der Fortschritt des Projekts berechnet sich aggregiert aus dem Status aller zugehörigen Aufgaben
-
-
