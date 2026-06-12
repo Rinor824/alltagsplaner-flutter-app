@@ -258,7 +258,7 @@ Es besitzt einen Fortschrittsstatus
 - Gruppe / Team: Nutzer, die Zugriff auf das Projekt haben
 
 
-- Nutzer: Ein Individuum mit einer spezifischen Rolle (Ersteller/Leiter oder Mitglied)
+- Nutzer: Ein Individuum mit einer spezifischen Rolle (Ersteller oder Mitglied)
 Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
 
 
