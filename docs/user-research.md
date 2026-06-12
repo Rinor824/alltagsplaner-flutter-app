@@ -249,9 +249,17 @@ Einer unserer Interviewpartner hat sich nicht auf Tools verlassen sondern mehr a
 
 ## Conceptual Models
 
-Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
+Zentrale Konzepte (Entitäten)
 
-- Aufgabe: Ein konkretes Arbeitspaket mit einer Deadline und einem Status (z. B.  Offen, In Bearbeitung, Erledigt)
+- Projekt: Die oberste Organisationseinheit, die ein bestimmtes Ziel verfolgt
+ Es besitzt einen Fortschrittsstatus
+
+- Gruppe / Team: Nutzer, die Zugriff auf das Projekt haben
+
+- Nutzer: Ein Individuum mit einer spezifischen Rolle (Ersteller/Leiter oder Mitglied)
+ Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
+
+- Aufgabe: Ein konkretes Arbeitspaket mit einer Deadline und einem Status (z. B. Offen, In Bearbeitung, Erledigt)
 
 - Abhängigkeit: Eine logische Verknüpfung zwischen zwei Aufgaben (Vorgänger/Nachfolger)
 
@@ -259,8 +267,7 @@ Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
 
 - Kommunikationskanal: Ein integrierter Chat oder Kommentarbereich, der spezifisch an ein Projekt oder eine Aufgabe gekoppelt ist
 
-Beziehungen zwischen den Konzepten (ER-Modellierung)
-- Ein Projekt beinhaltet mehrere Aufgaben (1:N) und wird von einer Gruppe bearbeitet
+Beziehungen zwischen den Konzepten (ER-Modellierung) - Ein Projekt beinhaltet mehrere Aufgaben (1:N) und wird von einer Gruppe bearbeitet
 
 - Ein Nutzer erstellt das Projekt (Besitzer) und teilt anderen Nutzern (Mitgliedern) Aufgaben zu (1:1 Zuordnung der Verantwortlichkeit pro Aufgabe)
 
