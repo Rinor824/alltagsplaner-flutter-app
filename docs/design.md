@@ -49,7 +49,11 @@ Akzentfarben für deine Kernkonzepte
 
 
 ## Paper Prototypes
-Show and explain the paper prototypes.
+### First Version
+
+### Second Version
+
+### Final Version
 
 ### Tasks
 
@@ -63,7 +67,7 @@ Du möchtest wissen, welche WG-Aufgaben diese Woche noch offen sind und welche b
 In deiner WG gibt es Diskussionen darüber, ob sich alle ungefähr gleich viel beteiligen. Prüfe anhand der App, wie die Aufgaben aktuell verteilt sind und wie die einzelnen WG-Mitglieder im Ranking abschneiden.
 
 ## Prototype Evaluation
-Describe how the paper prototypes were tested, your tasks and what you changed afterwards.
+
 
 ## Figma Prototype
 Present the digital prototype.

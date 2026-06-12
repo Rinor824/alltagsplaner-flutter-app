@@ -17,7 +17,32 @@
 State the vision of the product.
 
 ## Conceptual Model
-Describe the key concepts of the system.
+
+- Projekt: Die oberste Organisationseinheit, die ein bestimmtes Ziel verfolgt
+Es besitzt einen Fortschrittsstatus
+
+- Gruppe / Team: Nutzer, die Zugriff auf das Projekt haben
+
+- Nutzer: Ein Individuum mit einer spezifischen Rolle (Ersteller oder Mitglied)
+Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
+
+- Aufgabe: Ein konkretes Arbeitspaket mit einer Deadline und einem Status (z. B. Offen, In Bearbeitung, Erledigt)
+
+- Abhängigkeit: Eine logische Verknüpfung zwischen zwei Aufgaben (Vorgänger/Nachfolger)
+
+- Benachrichtigung: Ein automatisiertes Signal, das den Nutzer über relevante Änderungen informiert
+
+- Kommunikationskanal: Ein integrierter Chat oder Kommentarbereich, der spezifisch an ein Projekt oder eine Aufgabe gekoppelt ist
+
+Beziehungen zwischen den Konzepten (ER-Modellierung) - Ein Projekt beinhaltet mehrere Aufgaben (1:N) und wird von einer Gruppe bearbeitet
+
+- Ein Nutzer erstellt das Projekt (Besitzer) und teilt anderen Nutzern (Mitgliedern) Aufgaben zu (1:1 Zuordnung der Verantwortlichkeit pro Aufgabe)
+
+- Eine Aufgabe kann von einer oder mehreren anderen Aufgaben abhängen (N:M rekursive Beziehung)
+
+- Jede Aufgabe besitzt genau einen Kommunikationskanal
+
+- Der Fortschritt des Projekts berechnet sich aggregiert aus dem Status aller zugehörigen Aufgaben
 
 ## User Flows
 **Phase 1: Planung & Zuweisung (Akteur: Thomas)**
@@ -47,5 +72,4 @@ Describe the key concepts of the system.
 4. Thomas tippt auf die Benachrichtigung, sieht sein entblockiertes Dashboard und kann losfahren.
 
 ## MVP Scope
-Which features are included in the MVP?
-Explain why these features are prioritized.
+See Index

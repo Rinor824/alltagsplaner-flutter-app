@@ -47,7 +47,7 @@ Relevante Merkmale waren:
 ## Hypotheses
 [Research Hypotheses](https://hci-trapp.h-da.io/hci-material/theory/user_research/#research-hypotheses)
 
--- Nutzerinnen und Nutzer empfinden mehr kognitiven Stress, wenn unklar ist, welche Aufgaben besonders wichtig oder dringend sind.
+- Nutzerinnen und Nutzer empfinden mehr kognitiven Stress, wenn unklar ist, welche Aufgaben besonders wichtig oder dringend sind.
 
 - Nutzerinnen und Nutzer beginnen Aufgaben früher, wenn diese klar beschrieben sind, da sie schneller verstehen, was genau zu tun ist.
 
@@ -246,47 +246,6 @@ Am Anfang hatten wir Probleme zu konkretisieren was unsere App für ein Problem 
 
 ### What suprised us?
 Einer unserer Interviewpartner hat sich nicht auf Tools verlassen sondern mehr auf allgemeine Kommunikation und hatte damit keine Probleme. Es hat uns überascht da er Student war und uns keine negativen Erlebnisse zu Gruppenarbeiten nennen konnte.
-
-## Conceptual Models
-Zentrale Konzepte (Entitäten)
-
-
-- Projekt: Die oberste Organisationseinheit, die ein bestimmtes Ziel verfolgt
-Es besitzt einen Fortschrittsstatus
-
-
-- Gruppe / Team: Nutzer, die Zugriff auf das Projekt haben
-
-
-- Nutzer: Ein Individuum mit einer spezifischen Rolle (Ersteller oder Mitglied)
-Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
-
-
-- Aufgabe: Ein konkretes Arbeitspaket mit einer Deadline und einem Status (z. B. Offen, In Bearbeitung, Erledigt)
-
-
-- Abhängigkeit: Eine logische Verknüpfung zwischen zwei Aufgaben (Vorgänger/Nachfolger)
-
-
-- Benachrichtigung: Ein automatisiertes Signal, das den Nutzer über relevante Änderungen informiert
-
-
-- Kommunikationskanal: Ein integrierter Chat oder Kommentarbereich, der spezifisch an ein Projekt oder eine Aufgabe gekoppelt ist
-
-
-Beziehungen zwischen den Konzepten (ER-Modellierung) - Ein Projekt beinhaltet mehrere Aufgaben (1:N) und wird von einer Gruppe bearbeitet
-
-
-- Ein Nutzer erstellt das Projekt (Besitzer) und teilt anderen Nutzern (Mitgliedern) Aufgaben zu (1:1 Zuordnung der Verantwortlichkeit pro Aufgabe)
-
-
-- Eine Aufgabe kann von einer oder mehreren anderen Aufgaben abhängen (N:M rekursive Beziehung)
-
-
-- Jede Aufgabe besitzt genau einen Kommunikationskanal
-
-
-- Der Fortschritt des Projekts berechnet sich aggregiert aus dem Status aller zugehörigen Aufgaben
 
 
 
