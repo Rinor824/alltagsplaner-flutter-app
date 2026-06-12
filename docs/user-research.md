@@ -249,15 +249,7 @@ Einer unserer Interviewpartner hat sich nicht auf Tools verlassen sondern mehr a
 
 ## Conceptual Models
 
-Zentrale Konzepte (Entitäten)
-
-- Projekt: Die oberste Organisationseinheit, die ein bestimmtes Ziel verfolgt.
-  Es besitzt einen Fortschrittsstatus
-
-- Gruppe / Team: Nutzer, die Zugriff auf das Projekt haben
-
-- Nutzer: Ein Individuum mit einer spezifischen Rolle (Ersteller oder Mitglied)
- Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
+Der Nutzer hat individuelle Präferenzen für Benachrichtigungen
 
 - Aufgabe: Ein konkretes Arbeitspaket mit einer Deadline und einem Status (z. B.  Offen, In Bearbeitung, Erledigt)
 
@@ -277,3 +269,5 @@ Beziehungen zwischen den Konzepten (ER-Modellierung)
 - Jede Aufgabe besitzt genau einen Kommunikationskanal
 
 - Der Fortschritt des Projekts berechnet sich aggregiert aus dem Status aller zugehörigen Aufgaben
+
+
