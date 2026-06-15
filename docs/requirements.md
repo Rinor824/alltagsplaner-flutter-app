@@ -14,7 +14,7 @@
     Cross-reference:[Requirements Engineering](https://hci-trapp.h-da.io/hci-material/theory/requirement_engineering/)
 
 ## Product Vision
-State the vision of the product.
+Unser Gruppenplaner richtet sich an Familien, Freundesgruppen und andere private Gemeinschaften, die Schwierigkeiten haben, Aufgaben fair zu verteilen, Prioritäten zu erkennen und den Überblick über gemeinsame Projekte zu behalten. Als digitale Anwendung zur Gruppenorganisation hilft er dabei, Aufgaben transparent zu verwalten, Fortschritte sichtbar zu machen und die Motivation durch ein Punktesystem zu steigern. Im Gegensatz zu herkömmlichen To-do-Listen kombiniert unser Produkt Priorisierung, transparente Verantwortlichkeiten und spielerische Wettbewerbsmechanismen, um die Zusammenarbeit einfacher, fairer und motivierender zu gestalten.
 
 ## Conceptual Model
 
