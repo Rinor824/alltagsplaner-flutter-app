@@ -223,6 +223,115 @@ Bestätigt. Persona wünscht sich intelligente und automatisierte Benachrichtigu
 Hypothese 4: Materielle oder monetäre Belohnungssysteme sind entscheidend für die Tool-Nutzung
 Widerlegt. Ein faires Miteinander und kleine soziale Gesten (Kaffee spendieren) sind völlig ausreichend; digitale Belohnungen sind nur Nice to Have
 
+### Persona 2
+# Persona: Hans der organisierte Alltagskoordinator
+
+## Demographics
+
+* **Age:** 28–35 Jahre
+* **Role:** Grafikdesigner (Selbstständig & Angestellter)
+* **Experience:** Erfahrung in der Organisation von Familien-, Freizeit- und Gruppenaktivitäten
+* **Location:** Zuhause, unterwegs und gelegentlich im Büro
+* **Tech Proficiency:** ⭐⭐⭐⭐⭐
+
+## Quote
+
+> „Wenn jeder weiß, was zu tun ist und man den Fortschritt sieht, läuft alles deutlich entspannter.“
+
+## Background
+
+Hans ist verheiratet und Vater. Neben seinem Beruf organisiert er regelmäßig Aufgaben im Familienalltag sowie gemeinsame Aktivitäten mit Freunden, beispielsweise Grillabende, Ausflüge oder Spieleabende. Dabei legt er Wert auf klare Absprachen und möchte vermeiden, dass Aufgaben vergessen oder unfair verteilt werden.
+
+## Goals
+
+1. Aufgaben innerhalb der Gruppe fair verteilen.
+2. Wichtige Aufgaben schnell erkennen können.
+3. Den Überblick über den Fortschritt gemeinsamer Aktivitäten behalten.
+4. Sicherstellen, dass nichts vergessen wird.
+
+## Pain Points (Current System)
+
+1. Es ist oft unklar, welche Aufgaben am wichtigsten oder dringendsten sind.
+2. Gruppenmitglieder vergessen Aufgaben oder übernehmen zu wenig Verantwortung.
+3. Der aktuelle Fortschritt gemeinsamer Vorhaben ist nicht immer sichtbar.
+4. Aufgaben werden häufig über verschiedene Chats verteilt und gehen dadurch verloren.
+5. Zu viele Nachrichten und Erinnerungen erschweren die Übersicht.
+
+## Context of Use
+
+* **When:** Täglich oder mehrmals pro Woche
+* **Where:** Zuhause oder unterwegs
+* **With:** Familie, Freunde oder kleine Gruppen
+* **Devices:** Smartphone und Laptop
+* **Connectivity:** Meist online
+
+## Current Behavior (Task-Related)
+
+* Organisiert Aufgaben über Messenger-Gruppen, Kalender und Notiz-Apps.
+* Fragt häufig nach dem aktuellen Stand von Aufgaben.
+* Erinnert Gruppenmitglieder manuell an offene Aufgaben.
+* Vergleicht unbewusst den eigenen Beitrag mit dem anderer Personen.
+
+## Mental Model
+
+### Expects
+
+* Aufgaben sollten nach Wichtigkeit sortiert sein.
+* Jeder sollte sehen können, wer für welche Aufgabe verantwortlich ist.
+* Der Fortschritt der Gruppe sollte jederzeit sichtbar sein.
+* Erinnerungen sollten hilfreich und nicht störend sein.
+
+### Misconceptions
+
+* Geht davon aus, dass andere Gruppenmitglieder Aufgaben genauso ernst nehmen und regelmäßig überprüfen wie er selbst.
+
+## Needs from Product
+
+### ✅ Must Have
+
+* Priorisierung von Aufgaben
+* Klare Verantwortlichkeiten
+* Sichtbarer Gruppenfortschritt
+* Erinnerungen an wichtige Aufgaben
+
+### 📌 Important
+
+* Faire Aufgabenverteilung
+* Übersicht über Beiträge aller Gruppenmitglieder
+* Vorschläge für sinnvolle nächste Schritte
+
+### 💡 Nice to Have
+
+* Punktesystem für erledigte Aufgaben
+* Rangliste innerhalb der Gruppe
+* Statistiken über persönliche Beiträge
+
+## Hypothesis Validation
+
+### H1: Nutzerinnen und Nutzer empfinden mehr kognitiven Stress, wenn unklar ist, welche Aufgaben besonders wichtig oder dringend sind.
+
+✅ Confirmed – Hans möchte wichtige Aufgaben sofort erkennen und priorisieren können.
+
+### H2: Nutzerinnen und Nutzer beginnen Aufgaben früher, wenn diese klar beschrieben sind.
+
+✅ Confirmed – Klare Aufgaben und Zuständigkeiten helfen ihm, schneller zu handeln.
+
+### H3: Nutzerinnen und Nutzer erledigen mehr Aufgaben, wenn sie den Gesamtfortschritt eines Projekts sehen können.
+
+✅ Confirmed – Sichtbarer Fortschritt motiviert ihn und schafft Orientierung.
+
+### H4: Gruppen mit transparenter Aufgabenverteilung verteilen Arbeit fairer als Gruppen ohne sichtbare Zuständigkeiten.
+
+✅ Confirmed – Hans legt großen Wert auf nachvollziehbare Verantwortlichkeiten.
+
+### H5: Nutzerinnen und Nutzer vergessen weniger Folgeaufgaben, wenn ihnen automatisch passende nächste Schritte vorgeschlagen werden.
+
+⚠️ Partial – Hans nutzt bereits Listen und Erinnerungen, würde aber von intelligenten Vorschlägen profitieren.
+
+### H6: Nutzerinnen und Nutzer ignorieren Benachrichtigungen eher, wenn sie zu viele davon erhalten.
+
+⚠️ Partial – Erinnerungen sind hilfreich, sollten jedoch gezielt und relevant sein.
+
 
 
 ## Scenario
