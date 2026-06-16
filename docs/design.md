@@ -68,6 +68,7 @@ In deiner WG gibt es Diskussionen darüber, ob sich alle ungefähr gleich viel b
 
 ## Prototype Evaluation
 
+### Prototypen
 2 ganz verschiedene Prototypes unserer App mit unterschiedlichem Layout. Beide Prototypen wurden mit Stift gezeichnet. Für beide Prototypen wurden alle Screens gezeichnet.
 
 ### Testdurchführung & Abläufe
