@@ -35,14 +35,18 @@ Akzentfarben für deine Kernkonzepte
 
 ![Paperprototyp 1](PP1.jpg) 
 
-Diese Skizzen zeigen einen Designansatz, bei dem die App primär in eine Gruppenübersicht und eine zeitlich sortierte Aufgabenliste unterteilt ist. Für die Darstellung der Gruppenstruktur werden hier bereits einklappbare Drop-down-Menüs genutzt, während neue Aufgaben über ein detailliertes Formular mit Punktesystemen angelegt werden.
+In diesem ersten Entwurf liegt der Fokus auf der Aufteilung in eine Gruppenübersicht und eine zeitlich sortierte To-do-Liste. Hier haben wir bereits mit einklappbaren Drop-down-Menüs für die Gruppen gearbeitet, während neue Aufgaben über ein detailliertes Formular mit einem Punktesystem angelegt werden.
+
+---
 
 ### Prototyp 2
 
 ![Paperprototyp 2](PP2-1.png)
 ![Paperprototype 2.1](PP2-2.png)
 
-Dieser separate Entwurf basiert auf einer festen, dreiteiligen Bottom-Navigation (Home, Hinzufügen, Gruppen) und legt den Fokus stark auf das WG-Leben. Die Aufgaben werden hier nach Prioritäten wie „Dringend & Fokus“ oder „Quick Wins“ gefiltert, wobei auch Abhängigkeiten zwischen Aufgaben, eine Kalenderübersicht am oberen Rand sowie eine visuelle „Fairness-Statistik“ der Mitglieder dargestellt werden.
+Dieser separate Ansatz wurde speziell für den WG-Alltag entworfen und führt eine feste, dreiteilige Navigation am unteren Bildschirmrand ein. Die Aufgaben werden hier nicht nach Tagen, sondern nach Kategorien wie „Dringend & Fokus“ oder „Quick Wins“ sortiert. Zudem gibt es eine Kalenderleiste am oberen Rand sowie eine Fairness-Statistik für die Gruppenmitglieder.
+
+---
 
 ### Paperprototyp Final
 
@@ -51,7 +55,9 @@ Dieser separate Entwurf basiert auf einer festen, dreiteiligen Bottom-Navigation
 ![Paperprototype Final3](PPF2.jpg)
 ![Paperprototype Final1](PPF.png)
 
-Das finale Design nutzt die dreiteilige Bottom-Navigation für den schnellen Wechsel zwischen den Hauptbereichen und setzt in den Ansichten konsequent auf einklappbare Akkordeon-Listen für Rankings und Aufgaben. Zudem wurde die Kalenderübersicht für die Tage am oberen Bildschirmrand aus Konzept 2 übernommen und das Ganze um eine visuelle Fortschrittsanzeige sowie ein Einstellungsmenü ergänzt.
+Für das finale Design haben wir Elemente aus beiden Konzepten kombiniert. Die App übernimmt die strukturierte Bottom-Navigation und die Kalenderübersicht aus dem zweiten Entwurf. Gleichzeitig sorgen die einklappbaren Drop-down-Listen aus dem ersten Konzept dafür, dass die Aufgaben und Rankings übersichtlich bleiben. Ergänzt wurde das Ganze durch eine Fortschrittsanzeige und ein Einstellungsmenü.
+
+> **Designentscheidung:** Wir haben uns für diese Kombination entschieden, weil der Mix aus der dreiteiligen Navigation und den einklappbaren Menüs die beste Balance zwischen einer schnellen Bedienung und einer aufgeräumten Benutzeroberfläche bietet.
 ### Tasks
 
 #### Aufgabe 1: Wiederkehrende WG-Aufgabe organisieren
