@@ -23,25 +23,27 @@
 
 Für den Hellmodus
 
-	- Haupttext / Überschriften: Ein dunkles Anthrazit
+   - Haupttext / Überschriften: Ein dunkles Anthrazit
 
-	- Fließtext / Details: Ein mittleres Dunkelgrau, um visuelle Hierarchie zu schaffen
+   - Fließtext / Details: Ein mittleres Dunkelgrau, um visuelle Hierarchie zu schaffen
 
-	- Hintergrund: Ein sanftes Off-White
+   - Hintergrund: Ein sanftes Off-White
 
 Für den Dunkelmodus
 
-	- Haupttext: Ein weiches, helles Grau
+   - Haupttext: Ein weiches, helles Grau
 
-	- Hintergrund: Ein tiefes Dunkelgrau, kein reines Schwarz
+   - Hintergrund: Ein tiefes Dunkelgrau, kein reines Schwarz
 
 Akzentfarben für deine Kernkonzepte
 
-	- Fortschritt/Erledigt: Ein ruhiges, gedecktes Grün, signalisiert Erfolg
+   - Fortschritt/Erledigt: Ein ruhiges, gedecktes Grün, signalisiert Erfolg
 
-	- Wichtig / Deadline droht: Orange, das erinnert, ohne Panik auszulösen
+   - Wichtig / Deadline droht: Orange, das erinnert, ohne Panik auszulösen
 
-	- Abhängigkeiten: Ein klares, fokussiertes Blau, das für den Kommunikationskanal und neue Aufgabenbereitschaft genutzt wird
+   - Abhängigkeiten: Ein klares, fokussiertes Blau, das für den Kommunikationskanal und neue Aufgabenbereitschaft genutzt wird
+
+
 
 
 
