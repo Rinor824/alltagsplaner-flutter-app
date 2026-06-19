@@ -15,5 +15,4 @@ Sobald unsere Idee konkretisiert wurde, fiel es uns deutlich leichter, passende 
 
 ### Was wir verbessern würden (Unsere Learnings)
 * **Fokus auf einen klaren Use Case:** Aufgrund dieser Erkenntnisse haben wir uns vom allgemeinen Gruppenplaner distanziert und uns fest auf WGs fokussiert. Während Anforderungen bei temporären Uni-Projekten und dauerhaftem Zusammenleben zu weit auseinandergehen, bietet die WG einen klaren, alltäglichen Kontext. Hier gibt es feste Teams und wiederkehrende Aufgaben (Putzen, Einkaufen, Müll), bei denen die identifizierten Probleme wie unklare Zuständigkeiten oder mangelnde Fairness am stärksten wiegen.
-* **Abgrenzung vom Markt durch Gamification:** Um uns von klassischen Projektmanagement-Tools abzuheben, haben wir uns für einen spielerischen Ansatz mit einem Punktesystem entschieden. Erledigte Arbeit wird dadurch visuell sichtbar und belohnt – gerade bei den ungeliebten, alltäglichen WG-Aufgaben.
 * **Fazit für die Zukunft:** In einer zukünftigen Iteration würden wir uns von Tag eins an auf einen spezifischen Use Case festlegen, anstatt den Umweg über einen zu breit gefächerten Ansatz zu wählen.
