@@ -44,7 +44,18 @@ Du möchtest wissen, welche WG-Aufgaben diese Woche noch offen sind und welche b
 In deiner WG gibt es Diskussionen darüber, ob sich alle ungefähr gleich viel beteiligen. Prüfe anhand der App, wie die Aufgaben aktuell verteilt sind und wie die einzelnen WG-Mitglieder im Ranking abschneiden.
 
 ## Prototype Evaluation
-Describe how the paper prototypes were tested, your tasks and what you changed afterwards.
+
+### Prototypen
+2 ganz verschiedene Prototypes unserer App mit unterschiedlichem Layout. Beide Prototypen wurden mit Stift gezeichnet. Für beide Prototypen wurden alle Screens gezeichnet.
+
+### Testdurchführung & Abläufe
+Unser App-Tester hat 3 Aufgaben bekommen, das unsere Prototypen auf Usability prüft. Die Aufgabe an unsere App-Tester war, mit möglichst wenigen Klicks die Aufgabe zu erfüllen. Die erste Aufgabe war es, eine Aufgabe in unserer App zu erstellen. Die zweite Aufgabe sich einen Überblick zu bekommen, wie viele Aufgaben bereits in einer WG abgeschlossen wurden und welche noch offen sind. Die dritte Aufgabe war, das Ranking aller Mitglieder der WG anzugucken. Das Ranking richtet sich an den erledigten Aufgaben und den dadurch vergebenen Punkten.
+
+### Ergebnisse & Beobachtungen
+Die Ergebnisse sind erwartungsgemäß sehr positiv. Beide Prototype waren intuitiv. Aufgaben wurden in wenigen Klicks gelöst. Es gab keine Schwierigkeiten sich in der App zurecht zufinden. Alle Konzepte wurden verstanden.
+
+### Verbesserungsideen
+In unserem finalen Prototypen haben Shortcuts implementiert, so können User direkt zum Ziel ohne unnötige Navigationswege, zum Beispiel von Home Screen aus, kann der User direkt zu Screen mit den Aufgaben mit nur einem Klick.
 
 ## Figma Prototype
 ![Prototypen und Flüsse](image-2.png) ![Komponenten](image-1.png)
