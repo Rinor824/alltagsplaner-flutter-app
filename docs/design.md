@@ -31,12 +31,17 @@ Akzentfarben für deine Kernkonzepte
 
 ## Paper Prototypes
 
-## Prototyp 1
+### Prototyp 1
+
 ![Paperprototyp 1](PP1.jpg) 
-## Prototyp 2
+
+### Prototyp 2
+
 ![Paperprototyp 2](PP2-1.png)
 ![Paperprototype 2.1](PP2-2.png)
-## Paperprototyp Final
+
+### Paperprototyp Final
+
 ![Paperprototype Final](PPFScreens.jpg)
 ![Paperprototype Final2](PPF1.jpg)
 ![Paperprototype Final3](PPF2.jpg)
