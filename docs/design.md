@@ -30,10 +30,12 @@ Akzentfarben für deine Kernkonzepte
    - Abhängigkeiten: Ein klares, fokussiertes Blau, das für den Kommunikationskanal und neue Aufgabenbereitschaft genutzt wird
 
 ## Paper Prototypes
-Show and explain the paper prototypes.
 
-![Paperprototype 1](PP1.jpg) 
-![Paperprototype 2](PP2-1.png)(PP2-1.png)
+## Prototyp 1
+![Paperprototyp 1](PP1.jpg) 
+## Prototyp 2
+![Paperprototyp 2](PP2-1.png)(PP2-1.png)
+## Paperprototyp Final
 ![Paperprototype Final] (PPF Screens.jpg)(PPF.png)(PPF1.jpg)(PPF2.jpg)
 ### Tasks
 
