@@ -32,6 +32,9 @@ Akzentfarben für deine Kernkonzepte
 ## Paper Prototypes
 Show and explain the paper prototypes.
 
+![Paperprototype 1](PP1.jpg) 
+![Paperprototype 2](PP2-1.png)(PP2-1.png)
+![Paperprototype Final] (PPF Screens.jpg)(PPF.png)(PPF1.jpg)(PPF2.jpg)
 ### Tasks
 
 #### Aufgabe 1: Wiederkehrende WG-Aufgabe organisieren
