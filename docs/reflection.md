@@ -1,14 +1,19 @@
 # Reflection
+## Reflexion & Learnings
 
-## Was Funktionierte gut
-Sobald unsere Idee konkretisiert wurde, war es einfacher, passende Fragen und Hypothesen zu finden, die uns einen tatsächlichen Einblick geben und uns inhaltlich weiterhelfen. Die Interviews und die daraus abgeleiteten Personas haben uns gezeigt, welche Bedürfnisse (klare Verantwortlichkeiten, Priorisierung, Fairness, sichtbarer Fortschritt) über verschiedene Gruppenkontexte hinweg immer wieder auftauchen.
+### Was funktionierte gut?
+Sobald unsere Idee konkretisiert wurde, fiel es uns deutlich leichter, passende Fragen und Hypothesen zu formulieren, die uns echte qualitative Einblicke gaben. Die Interviews und die daraus abgeleiteten Personas haben uns klar gezeigt, welche Kernbedürfnisse (wie klare Verantwortlichkeiten, Priorisierung, Fairness und sichtbarer Fortschritt) über verschiedene Gruppenkontexte hinweg immer wieder auftauchen.
 
-## Was war schwierig
-Am Anfang wollten wir eigentlich einen Gruppenplaner bauen, der für so ziemlich alles funktioniert, Uni-Projekte, WG, Familie, Freunde, alles eben. Das Problem: Wir wussten selbst nicht so genau, was unsere App jetzt konkret lösen soll. Dadurch waren unsere ersten Hypothesen und auch der Interviewguide ziemlich vage und haben uns am Ende nicht so viel gebracht, wie wir gehofft hatten.
-Das hat sich dann auch in den Interviews bestätigt. Unsere zwei Personen, der Student und der Familienvater, hatten zwar im Grunde ähnliche Bedürfnisse, aber komplett unterschiedliche Situationen, in denen sie das brauchen. Ein Tool, das das alles gleichzeitig gut abdeckt, ist halt schwer zu bauen, ohne dass es am Ende irgendwie nirgendwo richtig passt.
-Überrascht hat uns außerdem, dass einer unserer Interviewpartner gar kein Tool nutzt, sondern einfach nur redet, und damit offenbar überhaupt keine Probleme hat. Fanden wir spannend, weil er Student war und uns auf Nachfrage auch keine schlechten Erfahrungen mit Gruppenarbeit erzählen konnte. Hat uns nochmal gezeigt, wie unterschiedlich der Bedarf je nach Person und Situation eigentlich ist.
+---
 
-## Was wir verbessern würden
-Genau deswegen sind wir vom allgemeinen Gruppenplaner weg und haben uns auf WGs fokussiert. Ein Tool für alle möglichen Gruppensituationen zu bauen, ist einfach zu unscharf, die Anforderungen bei einem einmaligen Uni-Projekt und einem dauerhaften Zusammenleben sind einfach zu unterschiedlich. Eine WG dagegen ist ein klarer, alltäglicher Kontext mit immer denselben Leuten und wiederkehrenden Aufgaben wie Einkaufen, Putzen oder Müll rausbringen, genau da, wo die Probleme aus unseren Interviews, unklare Zuständigkeiten, Vergesslichkeit, Fairness-Thema, am stärksten auftauchen.
-Uns war außerdem wichtig, uns von bestehenden Lösungen abzugrenzen, denn Projekttools gibt es ja schon genug auf dem Markt. Deshalb haben wir uns für eine etwas spielerischere Lösung entschieden und ein Punktesystem eingebaut. So soll erledigte Arbeit nicht nur sichtbar werden, sondern sich auch ein bisschen wie eine Belohnung anfühlen, gerade bei den nervigen, immer wiederkehrenden WG-Aufgaben, die sonst keiner gerne macht.
-Für eine zukünftige Iteration würden wir uns wahrscheinlich gleich von Anfang an auf so einen konkreten Use Case festlegen, statt erst über den Umweg eines viel zu breiten Gruppenplaners draufzukommen, dass die ursprüngliche Idee einfach zu allgemein war.
+### Was war schwierig?
+* **Zu breiter Fokus zu Beginn:** Anfangs wollten wir einen universellen Gruppenplaner für alle Lebensbereiche bauen – von Uni-Projekten über WGs und Familien bis hin zu Freundeskreisen. Da wir selbst noch keine konkrete Problemstellung definiert hatten, blieben unsere ersten Hypothesen und der Interviewguide zu vage, was den Erkenntnisgewinn zunächst schmälerte.
+* **Unterschiedliche Lebenswelten:** Die Interviews bestätigten diese Unschärfe. Die befragten Personen (ein Student und ein Familienvater) hatten zwar ähnliche Grundbedürfnisse, lebten aber in völlig unterschiedlichen Alltagssituationen. Ein einziges Tool zu entwickeln, das all diese Kontexte gleichzeitig abdeckt, ohne überladen zu wirken, erwies sich als kaum umsetzbar.
+* **Überraschende Erkenntnis:** Spannend war für uns die Erfahrung mit einem studentischen Interviewpartner, der komplett ohne digitale Tools auskommt und durch reine Absprachen keine Probleme bei Gruppenarbeiten hatte. Das hat uns noch einmal vor Augen geführt, wie stark der tatsächliche Bedarf je nach Person und Situation variiert.
+
+---
+
+### Was wir verbessern würden (Unsere Learnings)
+* **Fokus auf einen klaren Use Case:** Aufgrund dieser Erkenntnisse haben wir uns vom allgemeinen Gruppenplaner distanziert und uns fest auf WGs fokussiert. Während Anforderungen bei temporären Uni-Projekten und dauerhaftem Zusammenleben zu weit auseinandergehen, bietet die WG einen klaren, alltäglichen Kontext. Hier gibt es feste Teams und wiederkehrende Aufgaben (Putzen, Einkaufen, Müll), bei denen die identifizierten Probleme wie unklare Zuständigkeiten oder mangelnde Fairness am stärksten wiegen.
+* **Abgrenzung vom Markt durch Gamification:** Um uns von klassischen Projektmanagement-Tools abzuheben, haben wir uns für einen spielerischen Ansatz mit einem Punktesystem entschieden. Erledigte Arbeit wird dadurch visuell sichtbar und belohnt – gerade bei den ungeliebten, alltäglichen WG-Aufgaben.
+* **Fazit für die Zukunft:** In einer zukünftigen Iteration würden wir uns von Tag eins an auf einen spezifischen Use Case festlegen, anstatt den Umweg über einen zu breit gefächerten Ansatz zu wählen.
