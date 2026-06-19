@@ -1,19 +1,5 @@
 # User Research
 
-!!! abstract "TL;DR"
-
-    This page documents how you learned from users.
-
-    Include
-
-    - your interview guide
-    - participants
-    - key findings
-    - personas
-    - scenario
-
-    Cross-reference:
-    - interviews, funnel technique, personas, scenarios → [User Research](https://hci-trapp.h-da.io/hci-material/theory/user_research/)
 
 ## Users
 [Selecting Participants](https://hci-trapp.h-da.io/hci-material/theory/user_research/#selecting-participants)
@@ -383,17 +369,6 @@ Hans ist verheiratet und Vater. Neben seinem Beruf organisiert er regelmäßig A
 | **Auslöser**          | Der Wochenendeinkauf muss erledigt werden, baut aber darauf auf, dass vorher die Pfandflaschen weggebracht wurden. |
 | **Schritte/Aktionen** | 1. Thomas trägt die Aufgabe "Einkauf" für sich selbst ein. 2. Er erstellt die Aufgabe "Pfand wegbringen" für seinen Sohn und verknüpft diese als Abhängigkeit. 3. Der Sohn erhält eine Push-Benachrichtigung auf sein Smartphone. 4. Sobald der Sohn das Pfand als "erledigt" markiert, bekommt Thomas die Meldung, dass er nun einkaufen fahren kann. |
 | **Ergebnis**          | Die Kommunikation läuft reibungslos über die App ab, ohne dass jemand persönlich ermahnt werden muss. Thomas hat eine klare Übersicht und alle Aufgaben werden pünktlich abgeschlossen. |
-
-## Reflection
-
-### What went well?
-Sobald unsere Idee konkretisiert wurde war es einfacher Fragen und Hyphothesen zu finden die uns einen tatsächlichen Einblick geben und uns weiterhelfen
-
-### What went wrong?
-Am Anfang hatten wir Probleme zu konkretisieren was unsere App für ein Problem lösen sollte und es war viel zu Allgemein ohne eine genaue Idee was zu machen ist wodurch unsere ersten Hyphothesen und Interviewguide uns nicht so viel Einsicht gegeben haben wie sie sollten.
-
-### What suprised us?
-Einer unserer Interviewpartner hat sich nicht auf Tools verlassen sondern mehr auf allgemeine Kommunikation und hatte damit keine Probleme. Es hat uns überascht da er Student war und uns keine negativen Erlebnisse zu Gruppenarbeiten nennen konnte.
 
 
 
