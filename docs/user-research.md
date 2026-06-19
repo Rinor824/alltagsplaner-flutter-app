@@ -177,6 +177,18 @@ Relevante Merkmale waren:
 
 ### Persona 1
 
+## Demographics
+
+* **Age:** 30 Jahre
+* **Role:** Student
+* **Experience:** Erfahrung in der Organisation von Freizeit- und Gruppenaktivitäten
+* **Location:** Zuhause und unterwegs
+* **Tech Proficiency:** ⭐⭐⭐⭐⭐
+
+## Background
+
+Die Persona ist Student und lebt bei seiner Familie. Der Alltag ist geprägt von Vorlesungen, Gruppenarbeiten und Prüfungsphasen. Die Kommunikation über verschiedene Chats und Zettel ist einfach, aber eine App hilft ihm, einen Überblick zu bekommen und den Organisationsaufwand zu minimieren.
+
 ## Goals
 
 Homogene Aufgabenallokation zur Vermeidung von Überlastung und Trittbrettfahrer-Effekten.
