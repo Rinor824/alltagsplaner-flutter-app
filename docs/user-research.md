@@ -218,7 +218,7 @@ Explizite Trias aus Aufgabe, Person und Deadline.
 Unterstützung kompetenzbasierter Aufgabenverteilung.
 Auf einen Blick erfassbarer Gesamtforschrittsindikator.
 
-### 💡 Nice to Have
+### 💡 Nice to Have 
 
 Digitale Abbildung von Mikrogatifikationen (z. B. Kaffeegutscheine).
 Komplexe Features für den privaten Kontext (da informelle Absprachen dort genügen).
