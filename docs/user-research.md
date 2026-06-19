@@ -176,52 +176,79 @@ Relevante Merkmale waren:
 ## Personas
 
 ### Persona 1
-Goals (Zielsetzungen)
+
+## Goals
+
 Homogene Aufgabenallokation zur Vermeidung von Überlastung und Trittbrettfahrer-Effekten.
 Absolute Klarheit über Zuständigkeiten, Deadlines und Aufgabenstatus.
 Prävention von Versäumnissen bei Projektabgaben durch eindeutige Zuordnungen.
 Sicherung der eigenen Leistungsbereitschaft durch ein engagiertes Teamgefüge.
 
-Pain Points (Schmerzpunkte)
+## Pain Points
+
 Unfair verteilte Aufgaben und mangelndes Engagement Einzelner.
 Unklare Schnittstellen, die zu Projektfehlern führen.
 
-Context of Use (Nutzungskontext)
+## Context of Use
+
 Where / When: Hochschulraum und Homeoffice; kontinuierlich im Semester mit Peak-Phasen vor Deadlines.
 With / Connectivity: Interaktion mit studentischen Peers; permanente Datensynchronisation (Pull-Prinzip bevorzugt).
 
-Current Behavior (Gegenwärtiges Verhalten)
+## Current Behavior
+
 Kommunikation mit Fokus auf WhatsApp, Telefonie und den persönlichen Diskurs.
 
-Expectations (Erwartungshaltungen)
+## Mentale Modell
+
+### Expectations
+
 Erwartung einer klaren, linearen Visualisierung des Projektstands.
 Informationsbereitstellung primär auf Anfrage statt Mikromanagement.
 
-Systemanforderungen
-Must-Have:
+## Needs from Product
+
+### ✅ Must-Have
+
 Granulares Status-Tracking (Zustand der Aufgabe).
 Regulierung und Limitierung der Benachrichtigungsfrequenz.
 Explizite Trias aus Aufgabe, Person und Deadline.
 
-Important:
+### 📌 Important
+
 Unterstützung kompetenzbasierter Aufgabenverteilung.
 Auf einen Blick erfassbarer Gesamtforschrittsindikator.
 
-Nice to Have:
+### 💡 Nice to Have
+
 Digitale Abbildung von Mikrogatifikationen (z. B. Kaffeegutscheine).
 Komplexe Features für den privaten Kontext (da informelle Absprachen dort genügen).
 
-Hypothese 1: Nutzer benötigen im privaten Kontext genauso strikte Projektstrukturen wie im akademischen
-Widerlegt. Im Privaten herrscht hohe Gelassenheit
+## Hypothesenvalidierung
 
- Hypothese 2: Eine ungleiche Arbeitslastverteilung senkt die Motivation
-Bestätigt. Persona ist motivierter, wenn alle mitziehen
+### Hypothese 1: Nutzerinnen und Nutzer empfinden mehr kognitiven Stress, wenn unklar ist, welche Aufgaben besonders wichtig oder dringend sind
 
-Hypothese 3: Nutzer wünschen sich permanente, automatisierte Updates per Push-Nachricht
-Bestätigt. Persona wünscht sich intelligente und automatisierte Benachrichtigungen
+✅ Bestätigt. Die Priorisierung von Aufgaben helfen ihm.
 
-Hypothese 4: Materielle oder monetäre Belohnungssysteme sind entscheidend für die Tool-Nutzung
-Widerlegt. Ein faires Miteinander und kleine soziale Gesten (Kaffee spendieren) sind völlig ausreichend; digitale Belohnungen sind nur Nice to Have
+### Hypothese 2: Nutzerinnen und Nutzer beginnen Aufgaben früher, wenn diese klar beschrieben sind, da sie schneller verstehen, was genau zu tun ist
+
+✅ Bestätigt. Klare Struktur und Besprechung von Aufgaben sind entscheidend für die Planung des Projektes.
+
+### Hypothese 3: Nutzerinnen und Nutzer erledigen mehr Aufgaben, wenn sie den Gesamtfortschritt eines Projekts sehen können, da die Auswirkungen ihrer eigenen Arbeit sichtbarer werden.
+
+⚠️ Widerlegt. Der Einblick über den Gesamtfortschritt vom Projekt macht eine App attraktiver, ist allerdings nicht essenziell.
+
+### Hypothese 4: Gruppen mit transparenter Aufgabenverteilung verteilen Arbeit fairer als Gruppen ohne sichtbare Zuständigkeiten, da klar erkennbar ist, wer welche Aufgabe übernimmt.
+
+✅ Bestätigt. Ihm sind klare Verantwortlichkeiten wichtig.
+
+### Hypothese 5: Nutzerinnen und Nutzer vergessen weniger Folgeaufgaben, wenn ihnen automatisch passende nächste Schritte vorgeschlagen werden.
+
+⚠️ Widerlegt. Erinnerungen für Folgeaufgaben sind wichtig, aber nicht essenziell.
+
+### Hypothese 6: Nutzerinnen und Nutzer ignorieren Benachrichtigungen eher, wenn sie zu viele davon erhalten, da einzelne Erinnerungen dadurch weniger wichtig wirken.
+
+✅ Bestätigt. Wenige und relevante Erinnerungen sind wichtig.  
+
 
 ### Persona 2
 # Persona: Hans der organisierte Alltagskoordinator
