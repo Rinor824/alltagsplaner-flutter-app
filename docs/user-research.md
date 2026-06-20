@@ -213,7 +213,7 @@ Informationsbereitstellung primär auf Anfrage statt Mikromanagement.
 
 ### 📌 Important
 
-* Benutzerfreundliche UI
+* Positive UX Design
 * Faire Aufgabenverteilung
 * Übersicht über Beiträge aller Gruppenmitglieder
 * Vorschläge für sinnvolle nächste Schritte
@@ -237,7 +237,7 @@ Informationsbereitstellung primär auf Anfrage statt Mikromanagement.
 
 ### Hypothese 3: Nutzerinnen und Nutzer erledigen mehr Aufgaben, wenn sie den Gesamtfortschritt eines Projekts sehen können, da die Auswirkungen ihrer eigenen Arbeit sichtbarer werden.
 
-⚠️ Widerlegt. Der Einblick über den Gesamtfortschritt vom Projekt macht eine App attraktiver, aber ist für die Bearbeitung von Aufgaben nicht wichtig. 
+✅ Bestätigt. Der Einblick über den Gesamtfortschritt vom Projekt macht eine App attraktiver, ist motivierend und schafft Orientierung.
 
 ### Hypothese 4: Gruppen mit transparenter Aufgabenverteilung verteilen Arbeit fairer als Gruppen ohne sichtbare Zuständigkeiten, da klar erkennbar ist, wer welche Aufgabe übernimmt.
 
@@ -245,11 +245,11 @@ Informationsbereitstellung primär auf Anfrage statt Mikromanagement.
 
 ### Hypothese 5: Nutzerinnen und Nutzer vergessen weniger Folgeaufgaben, wenn ihnen automatisch passende nächste Schritte vorgeschlagen werden.
 
-⚠️ Widerlegt. Erinnerungen für Folgeaufgaben sind wichtig, aber nicht essenziell.
+⚠️ Partial. Erinnerungen für Folgeaufgaben sind wichtig, aber nicht essenziell.
 
 ### Hypothese 6: Nutzerinnen und Nutzer ignorieren Benachrichtigungen eher, wenn sie zu viele davon erhalten, da einzelne Erinnerungen dadurch weniger wichtig wirken.
 
-✅ Bestätigt. Wenige und relevante Erinnerungen sind wichtig.  
+⚠️ Partial. Wenige und relevante Erinnerungen sind wichtig.  
 
 
 ### Persona 2
