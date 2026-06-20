@@ -177,20 +177,19 @@ Die Persona ist Student und lebt bei seiner Familie. Der Alltag ist geprägt von
 
 ## Goals
 
-Homogene Aufgabenallokation zur Vermeidung von Überlastung und Trittbrettfahrer-Effekten.
-Absolute Klarheit über Zuständigkeiten, Deadlines und Aufgabenstatus.
+Gleiche und faire Verteilung von Aufgaben.
+Überblick über Zuständigkeiten, Deadlines und Aufgabenstatus.
 Prävention von Versäumnissen bei Projektabgaben durch eindeutige Zuordnungen.
-Sicherung der eigenen Leistungsbereitschaft durch ein engagiertes Teamgefüge.
 
 ## Pain Points
 
-Unfair verteilte Aufgaben und mangelndes Engagement Einzelner.
+Unfair verteilte Aufgaben.
 Unklare Schnittstellen, die zu Projektfehlern führen.
 
 ## Context of Use
 
-Where / When: Hochschulraum und Homeoffice; kontinuierlich im Semester mit Peak-Phasen vor Deadlines.
-With / Connectivity: Interaktion mit studentischen Peers; permanente Datensynchronisation (Pull-Prinzip bevorzugt).
+Where / When: Im Studium und in privatem Umfeld: kontinuierlich im Semester mit Peak-Phasen vor Deadlines.
+With / Connectivity: Interaktion mit beteiligten Perosnen am Projekt; permanente Datensynchronisation.
 
 ## Current Behavior
 
@@ -207,19 +206,24 @@ Informationsbereitstellung primär auf Anfrage statt Mikromanagement.
 
 ### ✅ Must-Have
 
-Granulares Status-Tracking (Zustand der Aufgabe).
-Regulierung und Limitierung der Benachrichtigungsfrequenz.
-Explizite Trias aus Aufgabe, Person und Deadline.
+* Priorisierung von Aufgaben
+* Klare Verantwortlichkeiten
+* Der Einblick über den Gesamtfortschritt vom Projekt
+* Erinnerungen an wichtige Aufgaben
 
 ### 📌 Important
 
-Unterstützung kompetenzbasierter Aufgabenverteilung.
-Auf einen Blick erfassbarer Gesamtforschrittsindikator.
+* Benutzerfreundliche UI
+* Faire Aufgabenverteilung
+* Übersicht über Beiträge aller Gruppenmitglieder
+* Vorschläge für sinnvolle nächste Schritte
+* Abhängigkeiten hervorheben
 
 ### 💡 Nice to Have 
 
-Digitale Abbildung von Mikrogatifikationen (z. B. Kaffeegutscheine).
-Komplexe Features für den privaten Kontext (da informelle Absprachen dort genügen).
+* Digitale Belohnungssysteme
+* Punktesystem für erledigte Aufgaben
+* Rangliste innerhalb der Gruppe
 
 ## Hypothesenvalidierung
 
@@ -233,7 +237,7 @@ Komplexe Features für den privaten Kontext (da informelle Absprachen dort genü
 
 ### Hypothese 3: Nutzerinnen und Nutzer erledigen mehr Aufgaben, wenn sie den Gesamtfortschritt eines Projekts sehen können, da die Auswirkungen ihrer eigenen Arbeit sichtbarer werden.
 
-⚠️ Widerlegt. Der Einblick über den Gesamtfortschritt vom Projekt macht eine App attraktiver, ist allerdings nicht essenziell.
+⚠️ Widerlegt. Der Einblick über den Gesamtfortschritt vom Projekt macht eine App attraktiver, aber ist für die Bearbeitung von Aufgaben nicht wichtig. 
 
 ### Hypothese 4: Gruppen mit transparenter Aufgabenverteilung verteilen Arbeit fairer als Gruppen ohne sichtbare Zuständigkeiten, da klar erkennbar ist, wer welche Aufgabe übernimmt.
 
