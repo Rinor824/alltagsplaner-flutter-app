@@ -1,12 +1,5 @@
 # Problem
 
-!!! abstract "TL;DR"
-
-    This page explains **what problem you address** and **why it matters**.
-
-    Cross-reference:
-    - course framing and [Introduction to Human-Computer Interaction](https://hci-trapp.h-da.io/hci-material/theory/intro/)
-
 ## Problem Description
 Viele Menschen haben Schwierigkeiten, Aufgaben im Alltag oder in Gruppen klar zu organisieren. Besonders in Gruppenprojekten ist oft unklar, wer für welche Aufgabe verantwortlich ist, welche Aufgaben bereits erledigt wurden und welche nächsten Schritte folgen.
 

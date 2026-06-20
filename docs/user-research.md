@@ -1,19 +1,5 @@
 # User Research
 
-!!! abstract "TL;DR"
-
-    This page documents how you learned from users.
-
-    Include
-
-    - your interview guide
-    - participants
-    - key findings
-    - personas
-    - scenario
-
-    Cross-reference:
-    - interviews, funnel technique, personas, scenarios → [User Research](https://hci-trapp.h-da.io/hci-material/theory/user_research/)
 
 ## Users
 [Selecting Participants](https://hci-trapp.h-da.io/hci-material/theory/user_research/#selecting-participants)
@@ -191,20 +177,19 @@ Die Persona ist Student und lebt bei seiner Familie. Der Alltag ist geprägt von
 
 ## Goals
 
-Homogene Aufgabenallokation zur Vermeidung von Überlastung und Trittbrettfahrer-Effekten.
-Absolute Klarheit über Zuständigkeiten, Deadlines und Aufgabenstatus.
+Gleiche und faire Verteilung von Aufgaben.
+Überblick über Zuständigkeiten, Deadlines und Aufgabenstatus.
 Prävention von Versäumnissen bei Projektabgaben durch eindeutige Zuordnungen.
-Sicherung der eigenen Leistungsbereitschaft durch ein engagiertes Teamgefüge.
 
 ## Pain Points
 
-Unfair verteilte Aufgaben und mangelndes Engagement Einzelner.
+Unfair verteilte Aufgaben.
 Unklare Schnittstellen, die zu Projektfehlern führen.
 
 ## Context of Use
 
-Where / When: Hochschulraum und Homeoffice; kontinuierlich im Semester mit Peak-Phasen vor Deadlines.
-With / Connectivity: Interaktion mit studentischen Peers; permanente Datensynchronisation (Pull-Prinzip bevorzugt).
+Where / When: Im Studium und in privatem Umfeld: kontinuierlich im Semester mit Peak-Phasen vor Deadlines.
+With / Connectivity: Interaktion mit beteiligten Perosnen am Projekt; permanente Datensynchronisation.
 
 ## Current Behavior
 
@@ -221,19 +206,24 @@ Informationsbereitstellung primär auf Anfrage statt Mikromanagement.
 
 ### ✅ Must-Have
 
-Granulares Status-Tracking (Zustand der Aufgabe).
-Regulierung und Limitierung der Benachrichtigungsfrequenz.
-Explizite Trias aus Aufgabe, Person und Deadline.
+* Priorisierung von Aufgaben
+* Klare Verantwortlichkeiten
+* Der Einblick über den Gesamtfortschritt vom Projekt
+* Erinnerungen an wichtige Aufgaben
 
 ### 📌 Important
 
-Unterstützung kompetenzbasierter Aufgabenverteilung.
-Auf einen Blick erfassbarer Gesamtforschrittsindikator.
+* Positive UX Design
+* Faire Aufgabenverteilung
+* Übersicht über Beiträge aller Gruppenmitglieder
+* Vorschläge für sinnvolle nächste Schritte
+* Abhängigkeiten hervorheben
 
 ### 💡 Nice to Have 
 
-Digitale Abbildung von Mikrogatifikationen (z. B. Kaffeegutscheine).
-Komplexe Features für den privaten Kontext (da informelle Absprachen dort genügen).
+* Digitale Belohnungssysteme
+* Punktesystem für erledigte Aufgaben
+* Rangliste innerhalb der Gruppe
 
 ## Hypothesenvalidierung
 
@@ -247,7 +237,7 @@ Komplexe Features für den privaten Kontext (da informelle Absprachen dort genü
 
 ### Hypothese 3: Nutzerinnen und Nutzer erledigen mehr Aufgaben, wenn sie den Gesamtfortschritt eines Projekts sehen können, da die Auswirkungen ihrer eigenen Arbeit sichtbarer werden.
 
-⚠️ Widerlegt. Der Einblick über den Gesamtfortschritt vom Projekt macht eine App attraktiver, ist allerdings nicht essenziell.
+✅ Bestätigt. Der Einblick über den Gesamtfortschritt vom Projekt macht eine App attraktiver, ist motivierend und schafft Orientierung.
 
 ### Hypothese 4: Gruppen mit transparenter Aufgabenverteilung verteilen Arbeit fairer als Gruppen ohne sichtbare Zuständigkeiten, da klar erkennbar ist, wer welche Aufgabe übernimmt.
 
@@ -255,11 +245,11 @@ Komplexe Features für den privaten Kontext (da informelle Absprachen dort genü
 
 ### Hypothese 5: Nutzerinnen und Nutzer vergessen weniger Folgeaufgaben, wenn ihnen automatisch passende nächste Schritte vorgeschlagen werden.
 
-⚠️ Widerlegt. Erinnerungen für Folgeaufgaben sind wichtig, aber nicht essenziell.
+⚠️ Partial. Erinnerungen für Folgeaufgaben sind wichtig, aber nicht essenziell.
 
 ### Hypothese 6: Nutzerinnen und Nutzer ignorieren Benachrichtigungen eher, wenn sie zu viele davon erhalten, da einzelne Erinnerungen dadurch weniger wichtig wirken.
 
-✅ Bestätigt. Wenige und relevante Erinnerungen sind wichtig.  
+⚠️ Partial. Wenige und relevante Erinnerungen sind wichtig.  
 
 
 ### Persona 2
@@ -383,17 +373,6 @@ Hans ist verheiratet und Vater. Neben seinem Beruf organisiert er regelmäßig A
 | **Auslöser**          | Der Wochenendeinkauf muss erledigt werden, baut aber darauf auf, dass vorher die Pfandflaschen weggebracht wurden. |
 | **Schritte/Aktionen** | 1. Thomas trägt die Aufgabe "Einkauf" für sich selbst ein. 2. Er erstellt die Aufgabe "Pfand wegbringen" für seinen Sohn und verknüpft diese als Abhängigkeit. 3. Der Sohn erhält eine Push-Benachrichtigung auf sein Smartphone. 4. Sobald der Sohn das Pfand als "erledigt" markiert, bekommt Thomas die Meldung, dass er nun einkaufen fahren kann. |
 | **Ergebnis**          | Die Kommunikation läuft reibungslos über die App ab, ohne dass jemand persönlich ermahnt werden muss. Thomas hat eine klare Übersicht und alle Aufgaben werden pünktlich abgeschlossen. |
-
-## Reflection
-
-### What went well?
-Sobald unsere Idee konkretisiert wurde war es einfacher Fragen und Hyphothesen zu finden die uns einen tatsächlichen Einblick geben und uns weiterhelfen
-
-### What went wrong?
-Am Anfang hatten wir Probleme zu konkretisieren was unsere App für ein Problem lösen sollte und es war viel zu Allgemein ohne eine genaue Idee was zu machen ist wodurch unsere ersten Hyphothesen und Interviewguide uns nicht so viel Einsicht gegeben haben wie sie sollten.
-
-### What suprised us?
-Einer unserer Interviewpartner hat sich nicht auf Tools verlassen sondern mehr auf allgemeine Kommunikation und hatte damit keine Probleme. Es hat uns überascht da er Student war und uns keine negativen Erlebnisse zu Gruppenarbeiten nennen konnte.
 
 
 

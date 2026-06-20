@@ -30,8 +30,34 @@ Akzentfarben für deine Kernkonzepte
    - Abhängigkeiten: Ein klares, fokussiertes Blau, das für den Kommunikationskanal und neue Aufgabenbereitschaft genutzt wird
 
 ## Paper Prototypes
-Show and explain the paper prototypes.
 
+### Prototyp 1
+
+![Paperprototyp 1](PP1.jpg) 
+
+In diesem ersten Entwurf liegt der Fokus auf der Aufteilung in eine Gruppenübersicht und eine zeitlich sortierte To-do-Liste. Hier haben wir bereits mit einklappbaren Drop-down-Menüs für die Gruppen gearbeitet, während neue Aufgaben über ein detailliertes Formular mit einem Punktesystem angelegt werden.
+
+---
+
+### Prototyp 2
+
+![Paperprototyp 2](PP2-1.png)
+![Paperprototype 2.1](PP2-2.png)
+
+Dieser separate Ansatz wurde speziell für den WG-Alltag entworfen und führt eine feste, dreiteilige Navigation am unteren Bildschirmrand ein. Die Aufgaben werden hier nicht nach Tagen, sondern nach Kategorien wie „Dringend & Fokus“ oder „Quick Wins“ sortiert. Zudem gibt es eine Kalenderleiste am oberen Rand sowie eine Fairness-Statistik für die Gruppenmitglieder.
+
+---
+
+### Paperprototyp Final
+
+![Paperprototype Final](PPFScreens.jpg)
+![Paperprototype Final2](PPF1.jpg)
+![Paperprototype Final3](PPF2.jpg)
+![Paperprototype Final1](PPF.png)
+
+Für das finale Design haben wir Elemente aus beiden Konzepten kombiniert. Die App übernimmt die strukturierte Bottom-Navigation und die Kalenderübersicht aus dem zweiten Entwurf. Gleichzeitig sorgen die einklappbaren Drop-down-Listen aus dem ersten Konzept dafür, dass die Aufgaben und Rankings übersichtlich bleiben. Ergänzt wurde das Ganze durch eine Fortschrittsanzeige und ein Einstellungsmenü.
+
+> **Designentscheidung:** Wir haben uns für diese Kombination entschieden, weil der Mix aus der dreiteiligen Navigation und den einklappbaren Menüs die beste Balance zwischen einer schnellen Bedienung und einer aufgeräumten Benutzeroberfläche bietet.
 ### Tasks
 
 #### Aufgabe 1: Wiederkehrende WG-Aufgabe organisieren
