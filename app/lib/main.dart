@@ -1,3 +1,5 @@
+import 'package:alltagsplaner/screens/create_group_screen.dart';
+import 'package:alltagsplaner/screens/create_task_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -30,7 +32,8 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const CreateGroupScreen(),
+      //home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
 }
