@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme.dart';
+ import '../screens/home_screen.dart';
+// import '../screens/group_screen.dart';
+// import '../screens/settings_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -11,34 +15,47 @@ class _MainNavigationState extends State<MainNavigation> {
   int _selectedIndex = 0;
 
   final List<Widget> _screens = const [
-   // HomeScreen(),
-    // TodoScreen(),
+    HomeScreen(),
+    //GroupScreen(),
+    //SettingsScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens.isNotEmpty ? _screens[_selectedIndex] : const SizedBox(),
+      backgroundColor: AppColors.background,
+
+      body: _screens[_selectedIndex],
+
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
+        backgroundColor: AppColors.surface,
+        indicatorColor: AppColors.primary.withValues(alpha: 0.15),
+
         onDestinationSelected: (index) {
           setState(() {
             _selectedIndex = index;
           });
         },
+
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.check), label: 'Todo'),
+          NavigationDestination(
+            selectedIcon: Icon(Icons.home_rounded),
+            icon: Icon(Icons.home_outlined),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            selectedIcon: Icon(Icons.check_circle_rounded),
+            icon: Icon(Icons.check_circle_outline_rounded),
+            label: 'Todo',
+          ),
+          NavigationDestination(
+            selectedIcon: Icon(Icons.settings_rounded),
+            icon: Icon(Icons.settings_outlined),
+            label: 'Settings',
+          ),
         ],
       ),
     );
   }
-}
-
-class TodoScreen {
-  const TodoScreen();
-}
-
-class HomeScreen {
-  const HomeScreen();
 }
