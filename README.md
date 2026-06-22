@@ -15,10 +15,10 @@ Please review [CONTRIBUTING.md](CONTRIBUTING.md) and [teamwork](https://hci-trap
 
 Please complete the following list according to the instructions provided in the "Grading" section on [Moodle](https://lernen.h-da.de/course/view.php?id=25765) before Fachgespräch 2.
 
-- User Research & Requirement Engineering: (18%), [10-30%]: ??? %
-- Prototype, Design, UX: (25%), [15-35%] : ??? %
-- Implementation (45%), [35-55%] : ??? %
-- UX-Evaluation: (12%), [5-20%]: ??? %
+- User Research & Requirement Engineering: (18%), [10-30%]: 10 %
+- Prototype, Design, UX: (25%), [15-35%] : 30 %
+- Implementation (45%), [35-55%] :  %
+- UX-Evaluation: (12%), [5-20%]:  %
 
 
 Your final submission is a **GitLab Pages website generated from this repository**.
