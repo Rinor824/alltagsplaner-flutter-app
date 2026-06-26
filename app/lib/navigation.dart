@@ -18,6 +18,9 @@ class _MainNavigationState extends State<MainNavigation> {
     HomeScreen(),
     //GroupScreen(),
     //SettingsScreen(),
+    // Platzhalter, damit die Navigation nicht crasht:
+    Center(child: Text('Gruppen')),
+    Center(child: Text('Einstellungen')),
   ];
 
   @override
@@ -45,9 +48,9 @@ class _MainNavigationState extends State<MainNavigation> {
             label: 'Home',
           ),
           NavigationDestination(
-            selectedIcon: Icon(Icons.check_circle_rounded),
-            icon: Icon(Icons.check_circle_outline_rounded),
-            label: 'Todo',
+            selectedIcon: Icon(Icons.groups_rounded),
+            icon: Icon(Icons.groups_outlined),
+            label: 'Group',
           ),
           NavigationDestination(
             selectedIcon: Icon(Icons.settings_rounded),

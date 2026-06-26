@@ -13,25 +13,134 @@ class HomeScreen extends StatelessWidget {
           children: [
             const SizedBox(height: AppSpacing.l),
 
+            //Titel
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'FairTask',
-                    style: AppTextStyles.headline,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: const[
+                  DateBox(
+                    dayLabel: 'MO',
+                    date: '03.06',
                   ),
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.notifications_none),
+                  DateBox(
+                    dayLabel: 'Heute',
+                    date: '04.06',
                   ),
-                ],
+                  DateBox(
+                    dayLabel: 'MI',
+                    date: '05.06',
+                  ),
+                ]
               ),
             ),
+
+            const SizedBox(height: AppSpacing.m,),
+
+            //Trennbereich / Inhalt
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                color: AppColors.surface,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.m),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Heutige Aufgaben:',
+                    style: AppTextStyles.sectionTitle,
+                    ),
+
+                    SizedBox(height: AppSpacing.s),
+
+                    TaskCard(
+                      title: 'WG: Miete überweisen',
+                    ),
+                  ],
+                  )
+                  )
+                ),
+                )
           ],
         ),
       ),
     );
   }
 }
+class DateBox extends StatelessWidget {
+  final String dayLabel;
+  final String date;
+  final bool isSelected;
+
+  const DateBox({
+    super.key,
+    required this.dayLabel,
+    required this.date,
+    this.isSelected = false,
+  });
+
+    @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 58,
+      height: 58,
+      decoration: BoxDecoration(
+        color: isSelected ? AppColors.primaryLight : AppColors.surface,
+        border: Border.all(
+          color: isSelected ? AppColors.primary : AppColors.border,
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            dayLabel,
+            style: AppTextStyles.small,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            date,
+            style: AppTextStyles.small,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class TaskCard extends StatelessWidget {
+  final String title;
+
+  const TaskCard({
+    super.key,
+    required this.title,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 36,
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              title,
+              style: AppTextStyles.body,
+            ),
+          ),
+          const Icon(
+            Icons.chevron_right,
+            size: 20,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
