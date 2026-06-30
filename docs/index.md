@@ -27,3 +27,9 @@ Ein Ranking zeigt, wer wie viele Aufgaben erledigt hat. Dadurch wird Beteiligung
 Eine zentrale Übersicht zeigt anstehende, wichtige und wiederkehrende Aufgaben der WG.
 - Erinnerungen an offene Aufgaben
 Nutzer können an fällige oder bald fällige Aufgaben erinnert werden, damit Aufgaben nicht vergessen werden.
+
+## KI Nutzung
+### Allgemeine KI Nutzung
+
+
+### Recraft.ai
