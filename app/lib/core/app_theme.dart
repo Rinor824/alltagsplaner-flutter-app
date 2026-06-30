@@ -20,7 +20,7 @@ class AppColors {
   static const pointsBackground = Color(0xFFFFE7B8);
   static const pointsText = Color(0xFF8A5A00);
 
-  static const grey = Color.fromARGB(255, 108, 107, 107);
+  static const grey = Color(0x7A7A7A7A);
 }
 
 class AppSpacing {

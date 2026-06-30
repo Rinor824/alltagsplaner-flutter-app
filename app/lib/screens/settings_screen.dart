@@ -16,7 +16,7 @@ class SettingsScreen extends StatelessWidget {
               title: const Text('Sprache', style: AppTextStyles.cardTitle),
               trailing: Text('Deutsch', style: AppTextStyles.body),
               leading: IconButton(
-                icon: Icon(Icons.arrow_drop_down, color:AppColors.grey), 
+                icon: Icon(Icons.arrow_right, color:AppColors.grey), 
                 onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const Sprachaenderung()),
                   );
@@ -27,7 +27,7 @@ class SettingsScreen extends StatelessWidget {
               title: const Text('Darstellung', style: AppTextStyles.cardTitle),
               trailing: Text('Hell', style: AppTextStyles.body),
               leading: IconButton(
-                icon: Icon(Icons.arrow_drop_down, color:AppColors.grey),
+                icon: Icon(Icons.arrow_right, color:AppColors.grey),
                 onPressed:(){
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const Darstellungaendern()),
                   );
@@ -51,13 +51,12 @@ class Sprachaenderung extends StatelessWidget {
          body: ListView(
           children: [
             ListTile(
-              title: const Text('Deutsch', style: AppTextStyles.body),
-              leading: IconButton(
-                icon: Icon(Icons.circle, color: AppColors.textSecondary),
+              leading: TextButton.icon(
                 onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()),
                   );
                 },
+                label: const Text('Deutsch', style: AppTextStyles.body),
               ),
             ),
           ]
@@ -78,23 +77,21 @@ class Darstellungaendern extends StatelessWidget {
          body: ListView(
           children: [
             ListTile(
-              title: const Text('Hell', style: AppTextStyles.body),
-              leading: IconButton(
-                icon: Icon(Icons.circle, color: AppColors.textSecondary),
+              leading: TextButton.icon(                
                 onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()),
                   );
                 },
+                label: const Text('Hell', style: AppTextStyles.body),
               ),
             ),
           ListTile(
-              title: const Text('Dunkel', style: AppTextStyles.body),
-              leading: IconButton(
-                icon: Icon(Icons.circle, color: AppColors.textSecondary),
+              leading: TextButton.icon(
                 onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()),
                   );
                 },
+                label: const Text('Dunkel', style: AppTextStyles.body),
               ),
             )
           ]
