@@ -19,8 +19,6 @@ class _MainNavigationState extends State<MainNavigation> {
     GroupScreen(),
     //SettingsScreen(),
     // Platzhalter, damit die Navigation nicht crasht:
-    Center(child: Text('Gruppen')),
-    Center(child: Text('Einstellungen')),
   ];
 
   @override
