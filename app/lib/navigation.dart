@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
  import '../screens/home_screen.dart';
 import '../screens/group_screen.dart';
+import '../screens/settings_screen.dart';
 // import '../screens/settings_screen.dart';
 
 class MainNavigation extends StatefulWidget {
@@ -17,6 +18,7 @@ class _MainNavigationState extends State<MainNavigation> {
   final List<Widget> _screens = const [
     HomeScreen(),
     GroupScreen(),
+    SettingsScreen()
     //SettingsScreen(),
     // Platzhalter, damit die Navigation nicht crasht:
   ];
