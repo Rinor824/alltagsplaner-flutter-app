@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme.dart';
 
 class CreateTaskScreen extends StatelessWidget {
   const CreateTaskScreen({super.key});
@@ -6,9 +7,9 @@ class CreateTaskScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8), // Helles Grau aus Figma
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F8F8),
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
@@ -16,18 +17,18 @@ class CreateTaskScreen extends StatelessWidget {
         ),
         title: const Text(
           'Neue Aufgabe',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: AppTextStyles.sectionTitle,
         ),
         centerTitle: true,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: Colors.grey[300], height: 1.0),
+          child: Container(color: AppColors.border, height: 1.0),
         ),
       ),
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.all(AppSpacing.xxl),
             child: Column(
               children: [
                 _buildRow('Name:', const TextField(
@@ -52,19 +53,19 @@ class CreateTaskScreen extends StatelessWidget {
                 const SizedBox(height: 32),
                 _buildRow('Deadline:', Row(
                   children: [
-                    _buildGrayPill('Apr 1, 2025'),
-                    const SizedBox(width: 8),
-                    _buildGrayPill('9:41 AM'),
+                    _buildPill('Apr 1, 2025', false),
+                    const SizedBox(width: AppSpacing.s),
+                    _buildPill('9:41 AM', false),
                   ],
                 )),
                 const SizedBox(height: 32),
                 _buildRow('Punkte:', Row(
                   children: [
-                    _buildCirclePoint('2', Colors.green),
+                    _buildCirclePoint('2', AppColors.success),
                     const SizedBox(width: 16),
-                    _buildCirclePoint('4', Colors.amber),
+                    _buildCirclePoint('4', AppColors.warning),
                     const SizedBox(width: 16),
-                    _buildCirclePoint('8', Colors.red),
+                    _buildCirclePoint('8', Colors.red[400]!),
                   ],
                 )),
                 const SizedBox(height: 32),
@@ -72,9 +73,9 @@ class CreateTaskScreen extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _buildPurplePill('nur einmal'),
-                    _buildPurplePill('jeden Tag'),
-                    _buildPurplePill('wöchentlich'),
+                    _buildPill('nur einmal', true),
+                    _buildPill('jeden Tag', true),
+                    _buildPill('wöchentlich', true),
                   ],
                 )),
                 const SizedBox(height: 32),
@@ -115,7 +116,7 @@ class CreateTaskScreen extends StatelessWidget {
                 FloatingActionButton(
                   heroTag: 'saveTask',
                   onPressed: () {},
-                  backgroundColor: Colors.green[400],
+                  backgroundColor: AppColors.success,
                   elevation: 0,
                   child: const Icon(Icons.check, color: Colors.black),
                 ),
@@ -136,7 +137,7 @@ class CreateTaskScreen extends StatelessWidget {
           width: 120,
           child: Text(
             label,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: AppTextStyles.cardTitle,
           ),
         ),
         Expanded(child: child),
@@ -144,27 +145,23 @@ class CreateTaskScreen extends StatelessWidget {
     );
   }
 
-  // Hilfs-Widget für graue Datum-Pillen
-  Widget _buildGrayPill(String text) {
+  Widget _buildPill(String text, bool isPrimary) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l, vertical: AppSpacing.s),
       decoration: BoxDecoration(
-        color: Colors.grey[300],
-        borderRadius: BorderRadius.circular(20),
+        // Nutzt euer helles Grün (primaryLight) oder ein helles Grau aus dem Theme
+        color: isPrimary ? AppColors.primaryLight : AppColors.surface,
+        border: Border.all(color: isPrimary ? AppColors.primary : AppColors.border),
+        borderRadius: BorderRadius.circular(AppRadius.round),
       ),
-      child: Text(text, style: const TextStyle(fontSize: 14)),
-    );
-  }
-
-  // Hilfs-Widget für die lila Häufigkeits-Pillen
-  Widget _buildPurplePill(String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.purple[100]?.withValues(alpha:0.5),
-        borderRadius: BorderRadius.circular(20),
+      child: Text(
+        text, 
+        style: TextStyle(
+          fontSize: 14, 
+          // Euer primaryDark für akzentuierte Pillen, sonst normaler Text
+          color: isPrimary ? AppColors.primaryDark : AppColors.textPrimary,
+        )
       ),
-      child: Text(text, style: const TextStyle(fontSize: 12, color: Colors.black87)),
     );
   }
 

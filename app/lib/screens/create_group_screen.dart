@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme.dart';
 
 class CreateGroupScreen extends StatelessWidget {
   const CreateGroupScreen({super.key});
@@ -6,7 +7,7 @@ class CreateGroupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: const Color(0xFFF8F8F8),
         elevation: 0,
@@ -16,18 +17,18 @@ class CreateGroupScreen extends StatelessWidget {
         ),
         title: const Text(
           'Neue Gruppe',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: AppTextStyles.sectionTitle,
         ),
         centerTitle: true,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: Colors.grey[300], height: 1.0),
+          child: Container(color: AppColors.border, height: 1.0),
         ),
       ),
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.all(AppSpacing.xxl),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -51,7 +52,7 @@ class CreateGroupScreen extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Colors.blue[100],
+                          color: AppColors.primaryLight,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.add, color: Colors.blue),
@@ -82,7 +83,7 @@ class CreateGroupScreen extends StatelessWidget {
                 FloatingActionButton(
                   heroTag: 'saveGroup',
                   onPressed: () {},
-                  backgroundColor: Colors.green[400],
+                  backgroundColor: AppColors.success,
                   elevation: 0,
                   child: const Icon(Icons.check, color: Colors.black),
                 ),
