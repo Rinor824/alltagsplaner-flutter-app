@@ -1,0 +1,48 @@
+import 'package:alltagsplaner/screens/home_screen.dart';
+import 'package:flutter/material.dart';
+import'../core/app_theme.dart';
+
+class Task extends StatelessWidget {
+  const Task ({super.key});
+
+    @override
+    Widget build(BuildContext context) {
+      return Scaffold(
+        appBar: AppBar(title: Text('Aufgabe', style: AppTextStyles.sectionTitle)),
+        backgroundColor: AppColors.background,
+        body: ListView(
+          children: [
+            ListTile(
+              title: const Text("Beschreibung:", style: AppTextStyles.cardTitle),
+              subtitle: Text("Die Miete an den Vermieter überweisen", style: AppTextStyles.body)
+            ),
+            ListTile(
+              title: const Text("Deadline:", style: AppTextStyles.cardTitle),
+              subtitle: Text("02.06.2026", style: AppTextStyles.body)
+            ),
+            ListTile(
+              title: const Text("Punkte:", style: AppTextStyles.cardTitle),
+              subtitle: Text("4", style: AppTextStyles.body)
+            ),
+            ListTile(
+              title: const Text("Häufigkeit", style: AppTextStyles.cardTitle),
+              subtitle: Text("Einmal im Monat", style: AppTextStyles.body)
+            ),
+            ListTile(
+              title: const Text("Zuständigkeit: ", style: AppTextStyles.cardTitle),
+              subtitle: Text("Mark", style: AppTextStyles.body)
+            ),
+            ListTile(
+              trailing: IconButton(
+              icon: Icon(Icons.circle, color: AppColors.success,  size: 40),
+              onPressed:(){
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeScreen()),
+                  );
+              }
+            )
+           )
+          ],
+        )
+      ); 
+    }
+}

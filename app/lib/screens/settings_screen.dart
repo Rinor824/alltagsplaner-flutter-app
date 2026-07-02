@@ -14,9 +14,9 @@ class Settings extends StatelessWidget {
           children: [
             ListTile(
               title: const Text('Sprache', style: AppTextStyles.cardTitle),
-              trailing: Text('Deutsch', style: AppTextStyles.body),
-              leading: IconButton(
-                icon: Icon(Icons.arrow_right, color:AppColors.grey), 
+              subtitle: Text('Deutsch', style: AppTextStyles.body),
+              trailing: IconButton(
+                icon: Icon(Icons.arrow_drop_down, color:AppColors.grey),
                 onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const Sprachaenderung()),
                   );
@@ -25,9 +25,9 @@ class Settings extends StatelessWidget {
             ),
             ListTile(
               title: const Text('Darstellung', style: AppTextStyles.cardTitle),
-              trailing: Text('Hell', style: AppTextStyles.body),
-              leading: IconButton(
-                icon: Icon(Icons.arrow_right, color:AppColors.grey),
+              subtitle: Text('Hell', style: AppTextStyles.body),
+              trailing: IconButton(
+                icon: Icon(Icons.arrow_drop_down, color:AppColors.grey),
                 onPressed:(){
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const Darstellungaendern()),
                   );
