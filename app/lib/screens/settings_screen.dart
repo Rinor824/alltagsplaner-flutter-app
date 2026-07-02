@@ -13,25 +13,31 @@ class Settings extends StatelessWidget {
           children: [
             ListTile(
               title: const Text('Sprache', style: AppTextStyles.cardTitle),
-              subtitle: Text('Deutsch', style: AppTextStyles.body),
-              trailing: IconButton(
-                icon: Icon(Icons.arrow_drop_down, color:AppColors.grey),
+              leading: IconButton(
+                icon: Icon(Icons.arrow_right, color:AppColors.grey),
                 onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const Sprachaenderung()),
+                  );                },
+              ),
+              trailing: Text('Deutsch', style: AppTextStyles.body),
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const Sprachaenderung()),
                   );
-                },
-              )
+              },
             ),
             ListTile(
               title: const Text('Darstellung', style: AppTextStyles.cardTitle),
-              subtitle: Text('Hell', style: AppTextStyles.body),
-              trailing: IconButton(
-                icon: Icon(Icons.arrow_drop_down, color:AppColors.grey),
+              leading: IconButton(
+                icon: Icon(Icons.arrow_right, color:AppColors.grey),
                 onPressed:(){
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const Darstellungaendern()),
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => const Sprachaenderung()),
+                  );                }
+              ),
+              trailing: Text('Hell', style: AppTextStyles.body),
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const Darstellungaendern()),
                   );
-                }
-              )
+              },
             )
           ]
         ),
@@ -76,13 +82,11 @@ class Sprachaenderung extends StatelessWidget {
          body: ListView(
           children: [
             ListTile(
-              leading: TextButton.icon(
-                onPressed: () {
+              leading: const Text('Deutsch', style: AppTextStyles.body),
+              onTap: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()),
-                  );
-                },
-                label: const Text('Deutsch', style: AppTextStyles.body),
-              ),
+                  );  
+              },
             ),
           ]
          )
@@ -101,22 +105,18 @@ class Darstellungaendern extends StatelessWidget {
          body: ListView(
           children: [
             ListTile(
-              leading: TextButton.icon(                
-                onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                  );
-                },
-                label: const Text('Hell', style: AppTextStyles.body),
-              ),
+              leading: const Text('Hell', style: AppTextStyles.body),
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                  );  
+              },
             ),
           ListTile(
-              leading: TextButton.icon(
-                onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                  );
-                },
-                label: const Text('Dunkel', style: AppTextStyles.body),
-              ),
+              leading: const Text('Dunkel', style: AppTextStyles.body),
+              onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                  );  
+              },
             )
           ]
          )
