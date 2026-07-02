@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CreateGroupScreen extends StatelessWidget {
-  const CreateGroupScreen({Key? key}) : super(key: key);
+  const CreateGroupScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

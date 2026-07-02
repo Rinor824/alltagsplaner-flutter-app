@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CreateTaskScreen extends StatelessWidget {
-  const CreateTaskScreen({Key? key}) : super(key: key);
+  const CreateTaskScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +161,7 @@ class CreateTaskScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.purple[100]?.withOpacity(0.5),
+        color: Colors.purple[100]?.withValues(alpha:0.5),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(text, style: const TextStyle(fontSize: 12, color: Colors.black87)),

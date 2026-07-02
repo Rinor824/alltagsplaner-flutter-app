@@ -74,7 +74,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                     left: 10,
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back, color: Colors.black),
-                      onPressed: () => print("Haupt-Zurück"),
+                      onPressed: () => debugPrint("Haupt-Zurück"),
                     ),
                   ),
                   const Text(
@@ -119,7 +119,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                       backgroundColor: greenColor,
                       child: IconButton(
                         icon: const Icon(Icons.add, color: Colors.black, size: 30),
-                        onPressed: () => print("Hinzufügen geklickt"),
+                        onPressed: () => debugPrint("Hinzufügen geklickt"),
                       ),
                     ),
                   ],

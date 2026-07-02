@@ -1,5 +1,4 @@
 import'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import'../core/app_theme.dart';
 
 class Settings extends StatelessWidget {
