@@ -64,6 +64,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     const Color greenColor = Color(0xFF67B26F);
     const Color greyColor = Color(0xFFD9D9D9);
+    final groupName = context.watch<GroupState>().group?.name ?? 'Gruppenname';
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -87,9 +88,9 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                       onPressed: () => debugPrint("Haupt-Zurück"),
                     ),
                   ),
-                  const Text(
-                    "Gruppenname",
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black),
+                  Text(
+                    groupName,
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
                 ],
               ),
