@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'create_task_screen.dart';
 import 'package:provider/provider.dart';
 import '../states/task_state.dart';
+import '../states/group_state.dart';
+import 'create_group_screen.dart';
 
 // =========================================================================
 // 1. ARCHITEKTUR: DER INTERNE NAVIGATOR FÜR DEN AUFGABEN-TAB
@@ -11,9 +13,14 @@ import '../states/task_state.dart';
 // damit MainNavigation den Screen direkt importieren kann.
 class GroupScreen extends StatelessWidget {
   const GroupScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
+    final groupState = context.watch<GroupState>();
+
+    if (groupState.group == null) {
+      return const CreateGroupScreen();
+    }
+
     return Navigator(
       key: GlobalKey<NavigatorState>(),
       initialRoute: '/',
@@ -57,6 +64,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     const Color greenColor = Color(0xFF67B26F);
     const Color greyColor = Color(0xFFD9D9D9);
+    final groupName = context.watch<GroupState>().group?.name ?? 'Gruppenname';
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -80,9 +88,9 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                       onPressed: () => debugPrint("Haupt-Zurück"),
                     ),
                   ),
-                  const Text(
-                    "Gruppenname",
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black),
+                  Text(
+                    groupName,
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
                 ],
               ),

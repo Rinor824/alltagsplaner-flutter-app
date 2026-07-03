@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/task.dart';
 import '../states/task_state.dart';
+import '../states/group_state.dart';
 
 class CreateTaskScreen extends StatefulWidget {
   const CreateTaskScreen({super.key});
@@ -16,6 +17,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
   DateTime _dueDate = DateTime.now();
   int _selectedPoints = 2;
+  String? _assignedUserId;
 
   @override
   void dispose() {
@@ -52,21 +54,30 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   }
 
   void _saveTask() {
-    if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte einen Namen eingeben')),
-      );
-      return;
-    }
-
-    final newTask = Task(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      title: _titleController.text.trim(),
-      description: _descriptionController.text.trim(),
-      groupId: 'temp_group', // TODO: echte Gruppen-ID, sobald GroupState existiert
-      dueDate: _dueDate,
-      points: _selectedPoints,
+  if (_titleController.text.trim().isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Bitte einen Namen eingeben')),
     );
+    return;
+  }
+
+  final currentGroup = context.read<GroupState>().group;
+  if (currentGroup == null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Keine Gruppe gefunden')),
+    );
+    return;
+  }
+
+  final newTask = Task(
+    id: DateTime.now().millisecondsSinceEpoch.toString(),
+    title: _titleController.text.trim(),
+    description: _descriptionController.text.trim(),
+    groupId: currentGroup.id,
+    assignedUserId: _assignedUserId,
+    dueDate: _dueDate,
+    points: _selectedPoints,
+  );
 
     context.read<TaskState>().addTask(newTask);
 
@@ -77,6 +88,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final groupMembers = context.watch<GroupState>().group?.memberIds ?? [];
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
@@ -145,6 +157,23 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       ),
                     );
                   }).toList(),
+                )),
+                const SizedBox(height: 32),
+                _buildRow('Zuständig:', DropdownButton<String?>(
+                  value: _assignedUserId,
+                  hint: const Text('Niemand', style: TextStyle(color: Colors.grey)),
+                  isExpanded: true,
+                  items: [
+                    const DropdownMenuItem<String?>(
+                      value: null,
+                      child: Text('Niemand'),
+                    ),
+                    ...groupMembers.map((memberId) => DropdownMenuItem<String?>(
+                      value: memberId,
+                      child: Text(memberId),
+                    )),
+                  ],
+                  onChanged: (value) => setState(() => _assignedUserId = value),
                 )),
                 const SizedBox(height: 100),
               ],

@@ -5,6 +5,8 @@ import 'package:firebase_core/firebase_core.dart';
 
 import 'repositories/task_repository.dart';
 import 'states/task_state.dart';
+import 'repositories/group_repository.dart';
+import 'states/group_state.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -21,10 +23,14 @@ void main() async {
           create: (_) => TaskRepository(),
         ),
         ChangeNotifierProvider<TaskState>(
-          create: (context) => TaskState(
-            taskRepository: context.read<TaskRepository>(),
-          ),
+          create: (context) => TaskState(taskRepository: context.read<TaskRepository>()),
         ),
+        Provider<GroupRepository>(create: (_) => GroupRepository()),
+        ChangeNotifierProvider<GroupState>(
+          create: (context) => GroupState(
+          groupRepository: context.read<GroupRepository>(),
+      ),
+      ),
       ],
       child: const AlltagsplanerApp(),
     ),

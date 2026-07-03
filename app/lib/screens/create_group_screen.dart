@@ -1,39 +1,82 @@
 import 'package:flutter/material.dart';
-import '../core/app_theme.dart';
+import 'package:provider/provider.dart';
+import '../models/group.dart';
+import '../states/group_state.dart';
 
-class CreateGroupScreen extends StatelessWidget {
+class CreateGroupScreen extends StatefulWidget {
   const CreateGroupScreen({super.key});
+
+  @override
+  State<CreateGroupScreen> createState() => _CreateGroupScreenState();
+}
+
+class _CreateGroupScreenState extends State<CreateGroupScreen> {
+  final _nameController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  void _saveGroup() {
+    if (_nameController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Bitte einen Gruppennamen eingeben')),
+      );
+      return;
+    }
+
+    const currentUserId = 'current_user'; // TODO: echte User-ID, sobald es Login gibt
+
+    final newGroup = Group(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      name: _nameController.text.trim(),
+      memberIds: [currentUserId],
+      taskIds: const [],
+      punkte: {currentUserId: 0},
+    );
+
+    context.read<GroupState>().addGroup(newGroup);
+
+    final messenger = ScaffoldMessenger.of(context);
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
+    }
+    messenger.showSnackBar(const SnackBar(content: Text('Gruppe erstellt ✓')));
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: const Color(0xFFF8F8F8),
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+          },
         ),
-        title: const Text(
-          'Neue Gruppe',
-          style: AppTextStyles.sectionTitle,
-        ),
+        title: const Text('Neue Gruppe',
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
         centerTitle: true,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: AppColors.border, height: 1.0),
+          child: Container(color: Colors.grey[300], height: 1.0),
         ),
       ),
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.xxl),
+            padding: const EdgeInsets.all(24.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildRow('Gruppenname:', const TextField(
-                  decoration: InputDecoration(
+                _buildRow('Gruppenname:', TextField(
+                  controller: _nameController,
+                  decoration: const InputDecoration(
                     hintText: 'Name',
                     hintStyle: TextStyle(color: Colors.grey),
                     enabledBorder: UnderlineInputBorder(
@@ -41,32 +84,10 @@ class CreateGroupScreen extends StatelessWidget {
                     ),
                   ),
                 )),
-                const SizedBox(height: 40),
-                _buildRow('Mitglieder:', Row(
-                  children: [
-                    // Hier ist der hinzugefügte Plus-Button
-                    InkWell(
-                      onTap: () {
-                        // Später: Dialog öffnen, um Mitglieder hinzuzufügen
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryLight,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.add, color: Colors.blue),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const Text('Mitglied hinzufügen', style: TextStyle(color: Colors.grey)),
-                  ],
-                )),
                 const SizedBox(height: 100),
               ],
             ),
           ),
-          // Die zwei Buttons unten rechts
           Positioned(
             bottom: 24,
             right: 24,
@@ -74,7 +95,9 @@ class CreateGroupScreen extends StatelessWidget {
               children: [
                 FloatingActionButton(
                   heroTag: 'cancelGroup',
-                  onPressed: () {},
+                  onPressed: () {
+                    if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+                  },
                   backgroundColor: Colors.red[400],
                   elevation: 0,
                   child: const Icon(Icons.close, color: Colors.black),
@@ -82,8 +105,8 @@ class CreateGroupScreen extends StatelessWidget {
                 const SizedBox(width: 16),
                 FloatingActionButton(
                   heroTag: 'saveGroup',
-                  onPressed: () {},
-                  backgroundColor: AppColors.success,
+                  onPressed: _saveGroup,
+                  backgroundColor: Colors.green[400],
                   elevation: 0,
                   child: const Icon(Icons.check, color: Colors.black),
                 ),
@@ -99,13 +122,8 @@ class CreateGroupScreen extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(
-          width: 120,
-          child: Text(
-            label,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-        ),
+        SizedBox(width: 120, child: Text(label,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
         Expanded(child: child),
       ],
     );
