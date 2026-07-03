@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'create_task_screen.dart';
+import 'package:provider/provider.dart';
+import '../states/task_state.dart';
 
 // =========================================================================
 // 1. ARCHITEKTUR: DER INTERNE NAVIGATOR FÜR DEN AUFGABEN-TAB
@@ -207,13 +209,16 @@ class OffeneAufgabenScreen extends StatelessWidget {
   const OffeneAufgabenScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final openTasks = context.watch<TaskState>().tasks
+        .where((t) => !t.isCompleted)
+        .toList();
+
     return _SubScreenScaffold(
       title: "Offene Aufgaben",
       child: Column(
-        children: [
-          _buildTaskRow("Müll rausbringen", true),
-          _buildTaskRow("Miete überweisen", true),
-        ],
+        children: openTasks.isEmpty
+            ? [const Text("Keine offenen Aufgaben")]
+            : openTasks.map((t) => _buildTaskRow(t.title, true)).toList(),
       ),
     );
   }
