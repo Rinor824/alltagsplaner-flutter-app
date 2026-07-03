@@ -1,38 +1,108 @@
 import 'package:flutter/material.dart';
-import '../core/app_theme.dart';
+import 'package:provider/provider.dart';
+import '../models/task.dart';
+import '../states/task_state.dart';
 
-class CreateTaskScreen extends StatelessWidget {
+class CreateTaskScreen extends StatefulWidget {
   const CreateTaskScreen({super.key});
+
+  @override
+  State<CreateTaskScreen> createState() => _CreateTaskScreenState();
+}
+
+class _CreateTaskScreenState extends State<CreateTaskScreen> {
+  final _titleController = TextEditingController();
+  final _descriptionController = TextEditingController();
+
+  DateTime _dueDate = DateTime.now();
+  int _selectedPoints = 2;
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _descriptionController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDate() async {
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: _dueDate,
+      firstDate: DateTime.now(),
+      lastDate: DateTime(2100),
+    );
+    if (pickedDate == null) return;
+
+    if (!mounted) return;
+    final pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_dueDate),
+    );
+    if (pickedTime == null) return;
+
+    setState(() {
+      _dueDate = DateTime(
+        pickedDate.year,
+        pickedDate.month,
+        pickedDate.day,
+        pickedTime.hour,
+        pickedTime.minute,
+      );
+    });
+  }
+
+  void _saveTask() {
+    if (_titleController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Bitte einen Namen eingeben')),
+      );
+      return;
+    }
+
+    final newTask = Task(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      title: _titleController.text.trim(),
+      description: _descriptionController.text.trim(),
+      groupId: 'temp_group', // TODO: echte Gruppen-ID, sobald GroupState existiert
+      dueDate: _dueDate,
+      points: _selectedPoints,
+    );
+
+    context.read<TaskState>().addTask(newTask);
+
+    final messenger = ScaffoldMessenger.of(context);
+    Navigator.of(context).pop();
+    messenger.showSnackBar(const SnackBar(content: Text('Aufgabe erstellt ✓')));
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: const Color(0xFFF8F8F8),
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text(
-          'Neue Aufgabe',
-          style: AppTextStyles.sectionTitle,
-        ),
+        title: const Text('Neue Aufgabe',
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
         centerTitle: true,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: AppColors.border, height: 1.0),
+          child: Container(color: Colors.grey[300], height: 1.0),
         ),
       ),
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.xxl),
+            padding: const EdgeInsets.all(24.0),
             child: Column(
               children: [
-                _buildRow('Name:', const TextField(
-                  decoration: InputDecoration(
+                _buildRow('Name:', TextField(
+                  controller: _titleController,
+                  decoration: const InputDecoration(
                     hintText: 'Name',
                     hintStyle: TextStyle(color: Colors.grey),
                     enabledBorder: UnderlineInputBorder(
@@ -41,8 +111,9 @@ class CreateTaskScreen extends StatelessWidget {
                   ),
                 )),
                 const SizedBox(height: 24),
-                _buildRow('Beschreibung:', const TextField(
-                  decoration: InputDecoration(
+                _buildRow('Beschreibung:', TextField(
+                  controller: _descriptionController,
+                  decoration: const InputDecoration(
                     hintText: 'Beschreibung',
                     hintStyle: TextStyle(color: Colors.grey),
                     enabledBorder: UnderlineInputBorder(
@@ -51,55 +122,34 @@ class CreateTaskScreen extends StatelessWidget {
                   ),
                 )),
                 const SizedBox(height: 32),
-                _buildRow('Deadline:', Row(
-                  children: [
-                    _buildPill('Apr 1, 2025', false),
-                    const SizedBox(width: AppSpacing.s),
-                    _buildPill('9:41 AM', false),
-                  ],
+                _buildRow('Deadline:', GestureDetector(
+                  onTap: _pickDate,
+                  child: Row(
+                    children: [
+                      _buildGrayPill('${_dueDate.day}.${_dueDate.month}.${_dueDate.year}'),
+                      const SizedBox(width: 8),
+                      _buildGrayPill('${_dueDate.hour}:${_dueDate.minute.toString().padLeft(2, '0')}'),
+                    ],
+                  ),
                 )),
                 const SizedBox(height: 32),
                 _buildRow('Punkte:', Row(
-                  children: [
-                    _buildCirclePoint('2', AppColors.success),
-                    const SizedBox(width: 16),
-                    _buildCirclePoint('4', AppColors.warning),
-                    const SizedBox(width: 16),
-                    _buildCirclePoint('8', Colors.red[400]!),
-                  ],
-                )),
-                const SizedBox(height: 32),
-                _buildRow('Häufigkeit:', Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _buildPill('nur einmal', true),
-                    _buildPill('jeden Tag', true),
-                    _buildPill('wöchentlich', true),
-                  ],
-                )),
-                const SizedBox(height: 32),
-                _buildRow('Zuständigkeit:', Row(
-                  children: [
-                    const Icon(Icons.account_circle_outlined, color: Colors.black54),
-                    const SizedBox(width: 8),
-                    const Text('Personen', style: TextStyle(fontSize: 16)),
-                    const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[300],
-                        shape: BoxShape.circle,
+                  children: [2, 4, 8].map((value) {
+                    final isSelected = _selectedPoints == value;
+                    final color = value == 2 ? Colors.green : value == 4 ? Colors.amber : Colors.red;
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: GestureDetector(
+                        onTap: () => setState(() => _selectedPoints = value),
+                        child: _buildCirclePoint('$value', color, isSelected),
                       ),
-                      child: const Icon(Icons.keyboard_arrow_down, size: 20),
-                    )
-                  ],
+                    );
+                  }).toList(),
                 )),
-                const SizedBox(height: 100), // Platz für die Buttons unten
+                const SizedBox(height: 100),
               ],
             ),
           ),
-          // Die zwei Buttons unten rechts
           Positioned(
             bottom: 24,
             right: 24,
@@ -107,7 +157,7 @@ class CreateTaskScreen extends StatelessWidget {
               children: [
                 FloatingActionButton(
                   heroTag: 'cancelTask',
-                  onPressed: () {},
+                  onPressed: () => Navigator.of(context).pop(),
                   backgroundColor: Colors.red[400],
                   elevation: 0,
                   child: const Icon(Icons.close, color: Colors.black),
@@ -115,8 +165,8 @@ class CreateTaskScreen extends StatelessWidget {
                 const SizedBox(width: 16),
                 FloatingActionButton(
                   heroTag: 'saveTask',
-                  onPressed: () {},
-                  backgroundColor: AppColors.success,
+                  onPressed: _saveTask,
+                  backgroundColor: Colors.green[400],
                   elevation: 0,
                   child: const Icon(Icons.check, color: Colors.black),
                 ),
@@ -128,57 +178,35 @@ class CreateTaskScreen extends StatelessWidget {
     );
   }
 
-  // Hilfs-Widget für die Zeilen (Label links, Inhalt rechts)
   Widget _buildRow(String label, Widget child) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(
-          width: 120,
-          child: Text(
-            label,
-            style: AppTextStyles.cardTitle,
-          ),
-        ),
+        SizedBox(width: 120, child: Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
         Expanded(child: child),
       ],
     );
   }
 
-  Widget _buildPill(String text, bool isPrimary) {
+  Widget _buildGrayPill(String text) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l, vertical: AppSpacing.s),
-      decoration: BoxDecoration(
-        // Nutzt euer helles Grün (primaryLight) oder ein helles Grau aus dem Theme
-        color: isPrimary ? AppColors.primaryLight : AppColors.surface,
-        border: Border.all(color: isPrimary ? AppColors.primary : AppColors.border),
-        borderRadius: BorderRadius.circular(AppRadius.round),
-      ),
-      child: Text(
-        text, 
-        style: TextStyle(
-          fontSize: 14, 
-          // Euer primaryDark für akzentuierte Pillen, sonst normaler Text
-          color: isPrimary ? AppColors.primaryDark : AppColors.textPrimary,
-        )
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(20)),
+      child: Text(text, style: const TextStyle(fontSize: 14)),
     );
   }
 
-  // Hilfs-Widget für die Punkte-Kreise
-  Widget _buildCirclePoint(String text, Color color) {
+  Widget _buildCirclePoint(String text, Color color, bool isSelected) {
     return Container(
       width: 40,
       height: 40,
       decoration: BoxDecoration(
         color: color,
         shape: BoxShape.circle,
+        border: isSelected ? Border.all(color: Colors.black, width: 3) : null,
       ),
       alignment: Alignment.center,
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-      ),
+      child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
     );
   }
 }

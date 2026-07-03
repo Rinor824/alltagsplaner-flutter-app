@@ -1,10 +1,23 @@
 import 'package:alltagsplaner/navigation.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'repositories/task_repository.dart';
+import 'states/task_state.dart';
+
 
 void main() {
-  runApp(const AlltagsplanerApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider<TaskRepository>(create: (_) => TaskRepository()),
+        ChangeNotifierProvider<TaskState>(
+          create: (context) => TaskState(taskRepository: context.read<TaskRepository>()),
+        ),
+      ],
+      child: const AlltagsplanerApp(),
+    ),
+  );
 }
-
 class AlltagsplanerApp extends StatelessWidget {
   const AlltagsplanerApp({super.key});
 
