@@ -17,9 +17,7 @@ class _MainNavigationState extends State<MainNavigation> {
   final List<Widget> _screens = const [
     HomeScreen(),
     GroupScreen(),
-    SettingsScreen()
-    //SettingsScreen(),
-    // Platzhalter, damit die Navigation nicht crasht:
+    SettingsScreen(),
   ];
 
   @override
