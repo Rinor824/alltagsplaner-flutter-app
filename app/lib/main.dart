@@ -8,6 +8,7 @@ import 'states/task_state.dart';
 import 'repositories/group_repository.dart';
 import 'states/group_state.dart';
 import 'firebase_options.dart';
+import 'services/firestore_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +20,9 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
+        Provider<FirestoreService>(
+          create: (_) => FirestoreService(),
+          ),
         Provider<TaskRepository>(
           create: (_) => TaskRepository(),
         ),
