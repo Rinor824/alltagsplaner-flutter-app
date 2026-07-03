@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/task.dart';
 import '../states/task_state.dart';
+import '../states/group_state.dart';
 
 class CreateTaskScreen extends StatefulWidget {
   const CreateTaskScreen({super.key});
@@ -52,21 +53,29 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   }
 
   void _saveTask() {
-    if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte einen Namen eingeben')),
-      );
-      return;
-    }
-
-    final newTask = Task(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      title: _titleController.text.trim(),
-      description: _descriptionController.text.trim(),
-      groupId: 'temp_group', // TODO: echte Gruppen-ID, sobald GroupState existiert
-      dueDate: _dueDate,
-      points: _selectedPoints,
+  if (_titleController.text.trim().isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Bitte einen Namen eingeben')),
     );
+    return;
+  }
+
+  final currentGroup = context.read<GroupState>().group;
+  if (currentGroup == null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Keine Gruppe gefunden')),
+    );
+    return;
+  }
+
+  final newTask = Task(
+    id: DateTime.now().millisecondsSinceEpoch.toString(),
+    title: _titleController.text.trim(),
+    description: _descriptionController.text.trim(),
+    groupId: currentGroup.id,
+    dueDate: _dueDate,
+    points: _selectedPoints,
+  );
 
     context.read<TaskState>().addTask(newTask);
 
