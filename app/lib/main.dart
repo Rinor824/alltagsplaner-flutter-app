@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'repositories/task_repository.dart';
 import 'states/task_state.dart';
-
+import 'repositories/group_repository.dart';
+import 'states/group_state.dart';
 
 void main() {
   runApp(
@@ -13,6 +14,12 @@ void main() {
         ChangeNotifierProvider<TaskState>(
           create: (context) => TaskState(taskRepository: context.read<TaskRepository>()),
         ),
+        Provider<GroupRepository>(create: (_) => GroupRepository()),
+        ChangeNotifierProvider<GroupState>(
+          create: (context) => GroupState(
+          groupRepository: context.read<GroupRepository>(),
+      ),
+      ),
       ],
       child: const AlltagsplanerApp(),
     ),

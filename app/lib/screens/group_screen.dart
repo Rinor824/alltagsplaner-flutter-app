@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'create_task_screen.dart';
 import 'package:provider/provider.dart';
 import '../states/task_state.dart';
+import '../states/group_state.dart';
+import 'create_group_screen.dart';
 
 // =========================================================================
 // 1. ARCHITEKTUR: DER INTERNE NAVIGATOR FÜR DEN AUFGABEN-TAB
@@ -11,9 +13,14 @@ import '../states/task_state.dart';
 // damit MainNavigation den Screen direkt importieren kann.
 class GroupScreen extends StatelessWidget {
   const GroupScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
+    final groupState = context.watch<GroupState>();
+
+    if (groupState.group == null) {
+      return const CreateGroupScreen();
+    }
+
     return Navigator(
       key: GlobalKey<NavigatorState>(),
       initialRoute: '/',
