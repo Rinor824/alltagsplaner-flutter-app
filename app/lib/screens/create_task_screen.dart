@@ -17,6 +17,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
   DateTime _dueDate = DateTime.now();
   int _selectedPoints = 2;
+  String? _assignedUserId;
 
   @override
   void dispose() {
@@ -73,6 +74,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
     title: _titleController.text.trim(),
     description: _descriptionController.text.trim(),
     groupId: currentGroup.id,
+    assignedUserId: _assignedUserId,
     dueDate: _dueDate,
     points: _selectedPoints,
   );
@@ -86,6 +88,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final groupMembers = context.watch<GroupState>().group?.memberIds ?? [];
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
@@ -154,6 +157,23 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       ),
                     );
                   }).toList(),
+                )),
+                const SizedBox(height: 32),
+                _buildRow('Zuständig:', DropdownButton<String?>(
+                  value: _assignedUserId,
+                  hint: const Text('Niemand', style: TextStyle(color: Colors.grey)),
+                  isExpanded: true,
+                  items: [
+                    const DropdownMenuItem<String?>(
+                      value: null,
+                      child: Text('Niemand'),
+                    ),
+                    ...groupMembers.map((memberId) => DropdownMenuItem<String?>(
+                      value: memberId,
+                      child: Text(memberId),
+                    )),
+                  ],
+                  onChanged: (value) => setState(() => _assignedUserId = value),
                 )),
                 const SizedBox(height: 100),
               ],
