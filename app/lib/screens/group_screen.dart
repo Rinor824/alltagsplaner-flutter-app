@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'create_task_screen.dart';
 
 // =========================================================================
 // 1. ARCHITEKTUR: DER INTERNE NAVIGATOR FÜR DEN AUFGABEN-TAB
@@ -119,7 +120,11 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                       backgroundColor: greenColor,
                       child: IconButton(
                         icon: const Icon(Icons.add, color: Colors.black, size: 30),
-                        onPressed: () => debugPrint("Hinzufügen geklickt"),
+                        onPressed: () {
+                          Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const CreateTaskScreen()),
+                          );
+                        },
                       ),
                     ),
                   ],
