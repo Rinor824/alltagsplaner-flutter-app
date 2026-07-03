@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "764292681895",
+    "project_id": "alltagsplaner-81666",
+    "storage_bucket": "alltagsplaner-81666.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:764292681895:android:46202b4a259377d8664b82",
+        "android_client_info": {
+          "package_name": "de.hda.fbi.hci.alltagsplaner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7UF5wQFWWHkOCugste8kjwHB-2CoSCzA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,23 +1,36 @@
 import 'package:alltagsplaner/navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+
 import 'repositories/task_repository.dart';
 import 'states/task_state.dart';
+import 'firebase_options.dart';
 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(
     MultiProvider(
       providers: [
-        Provider<TaskRepository>(create: (_) => TaskRepository()),
+        Provider<TaskRepository>(
+          create: (_) => TaskRepository(),
+        ),
         ChangeNotifierProvider<TaskState>(
-          create: (context) => TaskState(taskRepository: context.read<TaskRepository>()),
+          create: (context) => TaskState(
+            taskRepository: context.read<TaskRepository>(),
+          ),
         ),
       ],
       child: const AlltagsplanerApp(),
     ),
   );
 }
+
 class AlltagsplanerApp extends StatelessWidget {
   const AlltagsplanerApp({super.key});
 
