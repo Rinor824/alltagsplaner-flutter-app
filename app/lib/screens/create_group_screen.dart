@@ -34,7 +34,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
       name: _nameController.text.trim(),
       memberIds: [currentUserId],
       taskIds: const [],
-      punkte: {currentUserId: 0},
+      points: {currentUserId: 0},
     );
 
     context.read<GroupState>().addGroup(newGroup);

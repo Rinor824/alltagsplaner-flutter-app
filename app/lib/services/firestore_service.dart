@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/task.dart';
+import '../models/app_user.dart';
+import '../models/group.dart';
 
 class FirestoreService {
   final FirebaseFirestore _firestore;
@@ -13,39 +15,35 @@ class FirestoreService {
 
   CollectionReference<Map<String, dynamic>> get _tasks => _firestore.collection('tasks');
 
-  Future<void> createUser({
-    required String userId,
-    required String name,
-  }) async {
-    await _users.doc(userId).set({
-      'name': name,
-      'points': 0,
-      'groupIds': <String>[],
-    });
+ Future<void> createUser(AppUser user) async {
+  await _users.doc(user.id).set(user.toMap());
+}
+
+Future<AppUser?> getUser(String userId) async {
+  final document = await _users.doc(userId).get();
+
+  if (!document.exists || document.data() == null) {
+    return null;
   }
 
-  Future<DocumentSnapshot<Map<String, dynamic>>> getUser(String userId) async {
-    return _users.doc(userId).get();
-  }
+  return AppUser.fromMap(document.id, document.data()!);
+}
 
   
-  Future<String> createGroup({
-    required String name,
-    required String joinCode,
-    required List<String> memberIds,
-  }) async {
-    final document = await _groups.add({
-      'name': name,
-      'joinCode': joinCode,
-      'memberIds': memberIds,
-    });
+ Future<String> createGroup(Group group) async {
+  final document = await _groups.add(group.toMap());
+  return document.id;
+}
 
-    return document.id;
+Future<Group?> getGroup(String groupId) async {
+  final document = await _groups.doc(groupId).get();
+
+  if (!document.exists || document.data() == null) {
+    return null;
   }
 
-  Future<DocumentSnapshot<Map<String, dynamic>>> getGroup(String groupId) async {
-    return _groups.doc(groupId).get();
-  }
+  return Group.fromMap(document.id, document.data()!);
+}
 
   Future<String> createTask(Task task) async {
     final document = await _firestore.collection('tasks').add(task.toMap());
