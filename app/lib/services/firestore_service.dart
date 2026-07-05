@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../models/task.dart';
 
 class FirestoreService {
   final FirebaseFirestore _firestore;
@@ -46,30 +47,8 @@ class FirestoreService {
     return _groups.doc(groupId).get();
   }
 
-  Future<String> createTask({
-    required String title,
-    required String description,
-    required String groupId,
-    required String assignedUserId,
-    required String createdByUserId,
-    required DateTime dueDate,
-    required int points,
-    String repeatType = 'none',
-  }) async {
-    final document = await _tasks.add({
-      'title': title,
-      'description': description,
-      'groupId': groupId,
-      'assignedUserId': assignedUserId,
-      'createdByUserId': createdByUserId,
-      'isCompleted': false,
-      'dueDate': Timestamp.fromDate(dueDate),
-      'points': points,
-      'repeatType': repeatType,
-      'createdAt': FieldValue.serverTimestamp(),
-      'completedAt': null,
-    });
-
+  Future<String> createTask(Task task) async {
+    final document = await _firestore.collection('tasks').add(task.toMap());
     return document.id;
   }
 
