@@ -2,17 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
-import '../states/task_state.dart';
 import '../core/date_utils.dart';
+import '../states/task_state.dart';
 import '../widgets/home_task_list.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  DateTime _selectedDate = DateTime.now();
+
+  void _changeSelectedDate(DateTime date) {
+    setState(() {
+      _selectedDate = date;
+    });
+  }
+
+  String _dayLabel(DateTime date) {
+    if (AppDateUtils.isSameDay(date, DateTime.now())) {
+      return 'Heute';
+    }
+
+    const weekdays = ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'];
+    return weekdays[date.weekday - 1];
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final today = DateTime.now();
-    final todayTasks = context.watch<TaskState>().todaysTasks;
+    final previousDate = _selectedDate.subtract(const Duration(days: 1));
+    final nextDate = _selectedDate.add(const Duration(days: 1));
+
+    final selectedTasks =
+        context.watch<TaskState>().tasksForDate(_selectedDate);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -27,24 +52,20 @@ class HomeScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   DateBox(
-                    dayLabel: 'Gestern',
-                    date: AppDateUtils.formatDayMonth(
-                      today.subtract(const Duration(days: 1)),
-                    ),
-                    onTap: () {},
+                    dayLabel: _dayLabel(previousDate),
+                    date: AppDateUtils.formatDayMonth(previousDate),
+                    onTap: () => _changeSelectedDate(previousDate),
                   ),
                   DateBox(
-                    dayLabel: 'Heute',
-                    date: AppDateUtils.formatDayMonth(today),
+                    dayLabel: _dayLabel(_selectedDate),
+                    date: AppDateUtils.formatDayMonth(_selectedDate),
                     isSelected: true,
                     onTap: () {},
                   ),
                   DateBox(
-                    dayLabel: 'Morgen',
-                    date: AppDateUtils.formatDayMonth(
-                      today.add(const Duration(days: 1)),
-                    ),
-                    onTap: () {},
+                    dayLabel: _dayLabel(nextDate),
+                    date: AppDateUtils.formatDayMonth(nextDate),
+                    onTap: () => _changeSelectedDate(nextDate),
                   ),
                 ],
               ),
@@ -62,12 +83,12 @@ class HomeScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Heutige Aufgaben:',
+                        'Aufgaben am ${AppDateUtils.formatDayMonth(_selectedDate)}:',
                         style: AppTextStyles.sectionTitle,
                       ),
                       const SizedBox(height: AppSpacing.s),
                       Expanded(
-                        child: HomeTaskList(tasks: todayTasks),
+                        child: HomeTaskList(tasks: selectedTasks),
                       ),
                     ],
                   ),
