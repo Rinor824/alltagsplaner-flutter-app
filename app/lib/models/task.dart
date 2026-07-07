@@ -6,12 +6,12 @@ class Task {
   final String description;
   final String groupId;
   final String? assignedUserId;
-  bool isCompleted;
+  final bool isCompleted;
   final DateTime dueDate;
   final int points;
 
-  Task({
-    required this.id,
+  const Task({
+    this.id,
     required this.title,
     required this.description,
     required this.groupId,
@@ -21,14 +21,14 @@ class Task {
     required this.points,
   });
 
-  Map<String, dynamic> toMap(){
-    return{
+  Map<String, dynamic> toMap() {
+    return {
       'title': title,
       'description': description,
-      'groupID': groupId,
+      'groupId': groupId,
       'assignedUserId': assignedUserId,
       'isCompleted': isCompleted,
-      'dueDate': dueDate,
+      'dueDate': Timestamp.fromDate(dueDate),
       'points': points,
     };
   }
@@ -43,6 +43,28 @@ class Task {
       isCompleted: map['isCompleted'] ?? false,
       dueDate: (map['dueDate'] as Timestamp).toDate(),
       points: map['points'] ?? 0,
-      );
+    );
+  }
+
+  Task copyWith({
+    String? id,
+    String? title,
+    String? description,
+    String? groupId,
+    String? assignedUserId,
+    bool? isCompleted,
+    DateTime? dueDate,
+    int? points,
+  }) {
+    return Task(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      groupId: groupId ?? this.groupId,
+      assignedUserId: assignedUserId ?? this.assignedUserId,
+      isCompleted: isCompleted ?? this.isCompleted,
+      dueDate: dueDate ?? this.dueDate,
+      points: points ?? this.points,
+    );
   }
 }

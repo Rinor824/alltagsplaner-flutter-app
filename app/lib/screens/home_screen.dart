@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../core/app_theme.dart';
-import '../screens/task_screen.dart';
+import '../states/task_state.dart';
+import '../core/date_utils.dart';
+import '../widgets/home_task_list.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final today = DateTime.now();
+    final todayTasks = context.watch<TaskState>().todaysTasks;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -14,22 +21,37 @@ class HomeScreen extends StatelessWidget {
           children: [
             const SizedBox(height: AppSpacing.l),
 
-            //Titel
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  DateBox(dayLabel: 'MO', date: '03.06', onTap: () {}),
-                  DateBox(dayLabel: 'Heute', date: '04.06', onTap: () {}),
-                  DateBox(dayLabel: 'MI', date: '05.06', onTap: () {}),
+                  DateBox(
+                    dayLabel: 'Gestern',
+                    date: AppDateUtils.formatDayMonth(
+                      today.subtract(const Duration(days: 1)),
+                    ),
+                    onTap: () {},
+                  ),
+                  DateBox(
+                    dayLabel: 'Heute',
+                    date: AppDateUtils.formatDayMonth(today),
+                    isSelected: true,
+                    onTap: () {},
+                  ),
+                  DateBox(
+                    dayLabel: 'Morgen',
+                    date: AppDateUtils.formatDayMonth(
+                      today.add(const Duration(days: 1)),
+                    ),
+                    onTap: () {},
+                  ),
                 ],
               ),
             ),
 
             const SizedBox(height: AppSpacing.m),
 
-            //Trennbereich / Inhalt
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -43,19 +65,9 @@ class HomeScreen extends StatelessWidget {
                         'Heutige Aufgaben:',
                         style: AppTextStyles.sectionTitle,
                       ),
-
-                      SizedBox(height: AppSpacing.s),
-
-                      TaskCard(
-                        title: 'WG: Miete überweisen',
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const Task(),
-                            ),
-                          );
-                        },
+                      const SizedBox(height: AppSpacing.s),
+                      Expanded(
+                        child: HomeTaskList(tasks: todayTasks),
                       ),
                     ],
                   ),
@@ -102,35 +114,6 @@ class DateBox extends StatelessWidget {
             Text(dayLabel, style: AppTextStyles.small),
             const SizedBox(height: 4),
             Text(date, style: AppTextStyles.small),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class TaskCard extends StatelessWidget {
-  final String title;
-  final VoidCallback onTap;
-
-  const TaskCard({super.key, required this.title, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        height: 36,
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          children: [
-            Expanded(child: Text(title, style: AppTextStyles.body)),
-            const Icon(Icons.chevron_right, size: 20),
           ],
         ),
       ),

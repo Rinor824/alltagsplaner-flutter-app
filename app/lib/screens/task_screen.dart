@@ -2,8 +2,8 @@ import 'package:alltagsplaner/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import'../core/app_theme.dart';
 
-class Task extends StatelessWidget {
-  const Task ({super.key});
+class TaskScreen extends StatelessWidget {
+  const TaskScreen ({super.key});
 
     @override
     Widget build(BuildContext context) {
