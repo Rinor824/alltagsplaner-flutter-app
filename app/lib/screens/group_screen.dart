@@ -81,13 +81,6 @@ class AufgabenUebersichtScreen extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  Positioned(
-                    left: 10,
-                    child: IconButton(
-                      icon: const Icon(Icons.arrow_back, color: Colors.black),
-                      onPressed: () => debugPrint("Haupt-Zurück"),
-                    ),
-                  ),
                   Text(
                     groupName,
                     style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black),
