@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import '../screens/home_screen.dart';
 import '../screens/group_screen.dart';
 import '../screens/settings_screen.dart';
@@ -22,6 +24,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
 
@@ -38,21 +41,21 @@ class _MainNavigationState extends State<MainNavigation> {
           });
         },
 
-        destinations: const [
+        destinations:[
           NavigationDestination(
-            selectedIcon: Icon(Icons.home_rounded),
-            icon: Icon(Icons.home_outlined),
-            label: 'Home',
+            selectedIcon: const Icon(Icons.home_rounded),
+            icon: const Icon(Icons.home_outlined),
+            label: l10n.home,
           ),
           NavigationDestination(
-            selectedIcon: Icon(Icons.groups_rounded),
-            icon: Icon(Icons.groups_outlined),
-            label: 'Group',
+            selectedIcon: const Icon(Icons.groups_rounded),
+            icon: const Icon(Icons.groups_outlined),
+            label: l10n.group,
           ),
           NavigationDestination(
-            selectedIcon: Icon(Icons.settings_rounded),
-            icon: Icon(Icons.settings_outlined),
-            label: 'Settings',
+            selectedIcon: const Icon(Icons.settings_rounded),
+            icon: const Icon(Icons.settings_outlined),
+            label: l10n.settings,
           ),
         ],
       ),

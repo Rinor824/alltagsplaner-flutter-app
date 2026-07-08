@@ -1,6 +1,10 @@
+import 'dart:collection';
+
 import 'package:flutter/material.dart';
-import 'create_task_screen.dart';
 import 'package:provider/provider.dart';
+
+import '../l10n/app_localizations.dart';
+import 'create_task_screen.dart';
 import '../states/task_state.dart';
 import '../states/group_state.dart';
 import 'create_group_screen.dart';
@@ -64,7 +68,8 @@ class AufgabenUebersichtScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     const Color greenColor = Color(0xFF67B26F);
     const Color greyColor = Color(0xFFD9D9D9);
-    final groupName = context.watch<GroupState>().group?.name ?? 'Gruppenname';
+    final l10n = AppLocalizations.of(context)!;
+    final groupName = context.watch<GroupState>().group?.name ?? l10n.groupName;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -94,11 +99,11 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
                 child: Column(
                   children: [
-                    _buildTile(context, "Ranking:", '/ranking'),
-                    _buildTile(context, "Mitglieder:", '/mitglieder'),
-                    _buildTile(context, "Offene Aufgaben:", '/offene_aufgaben'),
-                    _buildTile(context, "Zugewiesene Aufgaben:", '/zugewiesene_aufgaben'),
-                    _buildTile(context, "Erledigte Aufgaben:", '/erledigte_aufgaben'),
+                    _buildTile(context, l10n.ranking, '/ranking'),
+                    _buildTile(context, l10n.members, '/mitglieder'),
+                    _buildTile(context, l10n.openTasks, '/offene_aufgaben'),
+                    _buildTile(context, l10n.assignedTasks, '/zugewiesene_aufgaben'),
+                    _buildTile(context, l10n.closedTasks, '/erledigte_aufgaben'),
                     const SizedBox(height: 40),
                     // Fortschrittsbalken (30/100)
                     Container(
@@ -174,13 +179,14 @@ class RankingScreen extends StatelessWidget {
   const RankingScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return _SubScreenScaffold(
-      title: "Ranking",
+      title: l10n.ranking,
       child: Column(
         children: [
-          _buildRow("Platz 1:", "User 1 (12 Punkte)"),
-          _buildRow("Platz 2:", "User 2 (9 Punkte)"),
-          _buildRow("Platz 3:", "User 3 (6 Punkte)"),
+          _buildRow('${l10n.rank} 1:', 'User 1 (12 ${l10n.points})'),
+          _buildRow('${l10n.rank} 2:', 'User 2 (9 ${l10n.points})'),
+          _buildRow('${l10n.rank} 3:', 'User 3 (6 ${l10n.points})'),
         ],
       ),
     );
@@ -192,8 +198,9 @@ class MitgliederScreen extends StatelessWidget {
   const MitgliederScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return _SubScreenScaffold(
-      title: "Mitglieder",
+      title: l10n.members,
       child: Column(
         children: [
           _buildRow("Nutzer 1", ""),
@@ -210,15 +217,16 @@ class OffeneAufgabenScreen extends StatelessWidget {
   const OffeneAufgabenScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final openTasks = context.watch<TaskState>().tasks
         .where((t) => !t.isCompleted)
         .toList();
 
     return _SubScreenScaffold(
-      title: "Offene Aufgaben",
+      title: l10n.openTasks,
       child: Column(
         children: openTasks.isEmpty
-            ? [const Text("Keine offenen Aufgaben")]
+            ? [Text(l10n.noOpenTask)]
             : openTasks.map((t) => _buildTaskRow(t.title, true)).toList(),
       ),
     );
@@ -230,8 +238,9 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
   const ZugewieseneAufgabenScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return _SubScreenScaffold(
-      title: "Zugewiesene Aufgaben",
+      title: l10n.assignedTasks,
       child: Column(
         children: [
           _buildTaskRow("Miete überweisen (B, K, B, L)", false),
@@ -247,8 +256,9 @@ class ErledigteAufgabenScreen extends StatelessWidget {
   const ErledigteAufgabenScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return _SubScreenScaffold(
-      title: "Erledigte Aufgaben",
+      title: l10n.closedTasks,
       child: Column(
         children: [
           _buildDoneTask("Task 1", "Datum * Name * Punkte"),

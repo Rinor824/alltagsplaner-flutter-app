@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import '../core/date_utils.dart';
 import '../states/task_state.dart';
 import '../widgets/date_selector.dart';
@@ -25,6 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final selectedTasks =
         context.watch<TaskState>().tasksForDate(_selectedDate);
 
@@ -52,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Aufgaben am ${AppDateUtils.formatDayMonth(_selectedDate)}:',
+                        '${l10n.taskAt} ${AppDateUtils.formatDayMonth(_selectedDate)}:',
                         style: AppTextStyles.sectionTitle,
                       ),
                       const SizedBox(height: AppSpacing.s),
