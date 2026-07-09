@@ -19,8 +19,21 @@ class TaskState extends ChangeNotifier {
     return tasksForDate(DateTime.now());
   }
 
-  void addTask(Task task) {
-    _taskRepository.addTask(task);
+  Future<void> addTask(Task task) async {
+    await _taskRepository.addTask(task);
     notifyListeners();
+  }
+
+  Future<void> loadTasksForGroup(String groupId) async {
+    await _taskRepository.loadTasksForGroup(groupId);
+    notifyListeners();
+  }
+
+  bool _hasLoaded = false;
+
+  Future<void> loadTasksForGroupOnce(String groupId) async {
+    if (_hasLoaded) return;
+    _hasLoaded = true;
+    await loadTasksForGroup(groupId);
   }
 }

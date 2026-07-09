@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
 import 'l10n/app_localizations.dart';
 import 'repositories/task_repository.dart';
 import 'states/task_state.dart';
@@ -30,7 +29,9 @@ void main() async {
           create: (_) => FirestoreService(),
         ),
         Provider<TaskRepository>(
-          create: (_) => TaskRepository(),
+          create: (context) => TaskRepository(
+            firestoreService: context.read<FirestoreService>()
+          ),
         ),
         ChangeNotifierProvider<TaskState>(
           create: (context) => TaskState(

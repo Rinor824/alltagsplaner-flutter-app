@@ -1,3 +1,4 @@
+//import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -19,10 +20,13 @@ class GroupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final groupState = context.watch<GroupState>();
+    final group = groupState.group;
 
-    if (groupState.group == null) {
+    if (group == null) {
       return const CreateGroupScreen();
     }
+
+    context.read<TaskState>().loadTasksForGroupOnce(group.id);
 
     return Navigator(
       key: GlobalKey<NavigatorState>(),
