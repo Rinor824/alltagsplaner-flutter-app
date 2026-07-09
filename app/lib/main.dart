@@ -11,6 +11,8 @@ import 'states/group_state.dart';
 import 'states/settings_state.dart';
 import 'firebase_options.dart';
 import 'services/firestore_service.dart';
+import 'repositories/user_repository.dart';
+import 'states/user_state.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,6 +52,16 @@ void main() async {
         ),
         ChangeNotifierProvider<SettingsState>.value(
           value: settingsState,
+        ),
+        Provider<UserRepository>(
+          create: (context) => UserRepository(
+            firestoreService: context.read<FirestoreService>(),
+          ),
+        ),
+        ChangeNotifierProvider<UserState>(
+          create: (context) => UserState(
+            userRepository: context.read<UserRepository>(),
+          )..loadSavedUser(),
         ),
       ],
       child: const AlltagsplanerApp(),

@@ -23,7 +23,7 @@ class AppUser{
     return AppUser(
       id: id,
       name: map['name'] ?? '',
-      taskIds: List<String>.from(map['groupId'] ?? ''),
+      taskIds: List<String>.from(map['taskIds'] ?? []),
       points: map['points'] ?? 0,
       );
   }
