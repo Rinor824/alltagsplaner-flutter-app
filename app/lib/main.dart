@@ -38,12 +38,14 @@ void main() async {
           ),
         ),
         Provider<GroupRepository>(
-          create: (_) => GroupRepository(),
+          create: (context) => GroupRepository(
+            firestoreService: context.read<FirestoreService>(),
+          ),
         ),
         ChangeNotifierProvider<GroupState>(
           create: (context) => GroupState(
             groupRepository: context.read<GroupRepository>(),
-          ),
+          )..loadGroup(),
         ),
         ChangeNotifierProvider<SettingsState>.value(
           value: settingsState,

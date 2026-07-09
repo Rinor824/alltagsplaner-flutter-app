@@ -35,14 +35,13 @@ Future<AppUser?> getUser(String userId) async {
   return document.id;
 }
 
-Future<Group?> getGroup(String groupId) async {
-  final document = await _groups.doc(groupId).get();
-
-  if (!document.exists || document.data() == null) {
+Future<Group?> getFirstGroup() async {
+  final snapshot = await _groups.limit(1).get();
+  if (snapshot.docs.isEmpty) {
     return null;
   }
-
-  return Group.fromMap(document.id, document.data()!);
+  final document = snapshot.docs.first;
+  return Group.fromMap(document.id, document.data());
 }
 
   Future<String> createTask(Task task) async {

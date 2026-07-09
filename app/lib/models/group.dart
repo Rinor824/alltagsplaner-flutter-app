@@ -28,7 +28,7 @@ class Group {
       name: map['name'] ?? '',
       memberIds: List<String>.from(map['memberIds'] ?? ''),
       taskIds: List<String>.from(map['taskIds'] ?? ''),
-      points: map['points'] ?? 0,
+      points: Map<String, int>.from(map['points'] ?? {}),
       );
   }
 }

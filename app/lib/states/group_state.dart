@@ -10,8 +10,13 @@ class GroupState extends ChangeNotifier {
 
   Group? get group => _groupRepository.getGroup();
 
-  void addGroup(Group group) {
-    _groupRepository.addGroup(group);
+  Future<void> addGroup(Group group) async {
+    await _groupRepository.addGroup(group);
+    notifyListeners();
+  }
+
+  Future<void> loadGroup() async {
+    await _groupRepository.loadGroup();
     notifyListeners();
   }
 }
