@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import '../models/task.dart';
 import '../screens/task_screen.dart';
 import 'task_card.dart';
@@ -48,9 +49,11 @@ class EmptyTaskState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Center(
       child: Text(
-        'Für heute gibt es keine Aufgaben.',
+        l10n.noTasksForSelectedDate,
         style: AppTextStyles.body,
         textAlign: TextAlign.center,
       ),

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../models/task.dart';
 import '../states/task_state.dart';
 import '../states/group_state.dart';
+
 
 class CreateTaskScreen extends StatefulWidget {
   const CreateTaskScreen({super.key});
@@ -54,9 +56,10 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   }
 
   void _saveTask() {
+    final l10n = AppLocalizations.of(context)!;
   if (_titleController.text.trim().isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Bitte einen Namen eingeben')),
+      SnackBar(content: Text(l10n.taskNameRequired)),
     );
     return;
   }
@@ -64,7 +67,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   final currentGroup = context.read<GroupState>().group;
   if (currentGroup == null) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Keine Gruppe gefunden')),
+      SnackBar(content: Text(l10n.groupNotFound)),
     );
     return;
   }
@@ -83,11 +86,12 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
     final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
-    messenger.showSnackBar(const SnackBar(content: Text('Aufgabe erstellt ✓')));
+    messenger.showSnackBar(SnackBar(content: Text(l10n.taskCreatedConfirmation)));
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final groupMembers = context.watch<GroupState>().group?.memberIds ?? [];
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
@@ -98,7 +102,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text('Neue Aufgabe',
+        title: Text(l10n.newTask,
             style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
         centerTitle: true,
         bottom: PreferredSize(
@@ -112,21 +116,21 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
             padding: const EdgeInsets.all(24.0),
             child: Column(
               children: [
-                _buildRow('Name:', TextField(
+                _buildRow('${l10n.name}:', TextField(
                   controller: _titleController,
-                  decoration: const InputDecoration(
-                    hintText: 'Name',
+                  decoration: InputDecoration(
+                    hintText: l10n.name,
                     hintStyle: TextStyle(color: Colors.grey),
                     enabledBorder: UnderlineInputBorder(
                       borderSide: BorderSide(color: Colors.grey, width: 0.5),
                     ),
                   ),
                 )),
-                const SizedBox(height: 24),
-                _buildRow('Beschreibung:', TextField(
+                SizedBox(height: 24),
+                _buildRow('${l10n.description}:', TextField(
                   controller: _descriptionController,
-                  decoration: const InputDecoration(
-                    hintText: 'Beschreibung',
+                  decoration: InputDecoration(
+                    hintText: l10n.description,
                     hintStyle: TextStyle(color: Colors.grey),
                     enabledBorder: UnderlineInputBorder(
                       borderSide: BorderSide(color: Colors.grey, width: 0.5),
@@ -134,7 +138,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   ),
                 )),
                 const SizedBox(height: 32),
-                _buildRow('Deadline:', GestureDetector(
+                _buildRow('${l10n.deadline}:', GestureDetector(
                   onTap: _pickDate,
                   child: Row(
                     children: [
@@ -145,7 +149,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   ),
                 )),
                 const SizedBox(height: 32),
-                _buildRow('Punkte:', Row(
+                _buildRow('${l10n.points}:', Row(
                   children: [2, 4, 8].map((value) {
                     final isSelected = _selectedPoints == value;
                     final color = value == 2 ? Colors.green : value == 4 ? Colors.amber : Colors.red;
@@ -159,14 +163,14 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   }).toList(),
                 )),
                 const SizedBox(height: 32),
-                _buildRow('Zuständig:', DropdownButton<String?>(
+                _buildRow('${l10n.responsibility}:', DropdownButton<String?>(
                   value: _assignedUserId,
                   hint: const Text('Niemand', style: TextStyle(color: Colors.grey)),
                   isExpanded: true,
                   items: [
-                    const DropdownMenuItem<String?>(
+                    DropdownMenuItem<String?>(
                       value: null,
-                      child: Text('Niemand'),
+                      child: Text(l10n.nobody),
                     ),
                     ...groupMembers.map((memberId) => DropdownMenuItem<String?>(
                       value: memberId,

@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class TaskScreen extends StatelessWidget {
   const TaskScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Aufgabe',
+          'l10n.task',
           style: AppTextStyles.sectionTitle,
         ),
       ),
@@ -18,8 +20,8 @@ class TaskScreen extends StatelessWidget {
       body: ListView(
         children: [
           ListTile(
-            leading: const Text(
-              "Beschreibung:",
+            leading: Text(
+              '${l10n.description}:',
               style: AppTextStyles.cardTitle,
             ),
             trailing: Text(
@@ -28,8 +30,8 @@ class TaskScreen extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: const Text(
-              "Deadline:",
+            leading: Text(
+              '${l10n.deadline}:',
               style: AppTextStyles.cardTitle,
             ),
             trailing: Text(
@@ -38,8 +40,8 @@ class TaskScreen extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: const Text(
-              "Punkte:",
+            leading: Text(
+              '${l10n.points}:',
               style: AppTextStyles.cardTitle,
             ),
             trailing: Text(
@@ -48,8 +50,8 @@ class TaskScreen extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: const Text(
-              "Häufigkeit",
+            leading: Text(
+              l10n.frequency,
               style: AppTextStyles.cardTitle,
             ),
             trailing: Text(
@@ -58,8 +60,8 @@ class TaskScreen extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: const Text(
-              "Zuständigkeit:",
+            leading: Text(
+              '${l10n.responsibility}:',
               style: AppTextStyles.cardTitle,
             ),
             trailing: Text(

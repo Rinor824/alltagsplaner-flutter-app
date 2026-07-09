@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
 import '../core/date_utils.dart';
+import '../l10n/app_localizations.dart';
 import 'date_box.dart';
 
 class DateSelector extends StatelessWidget {
@@ -14,13 +15,31 @@ class DateSelector extends StatelessWidget {
     required this.onDateSelected,
   });
 
-  String _dayLabel(DateTime date) {
+  String _dayLabel(BuildContext context, DateTime date) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (AppDateUtils.isSameDay(date, DateTime.now())) {
-      return 'Heute';
+      return l10n.today;
     }
 
-    const weekdays = ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'];
-    return weekdays[date.weekday - 1];
+    switch (date.weekday) {
+      case DateTime.monday:
+        return l10n.monday;
+      case DateTime.tuesday:
+        return l10n.tuesday;
+      case DateTime.wednesday:
+        return l10n.wednesday;
+      case DateTime.thursday:
+        return l10n.thursday;
+      case DateTime.friday:
+        return l10n.friday;
+      case DateTime.saturday:
+        return l10n.saturday;
+      case DateTime.sunday:
+        return l10n.sunday;
+      default:
+        return '';
+    }
   }
 
   @override
@@ -34,18 +53,18 @@ class DateSelector extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           DateBox(
-            dayLabel: _dayLabel(previousDate),
+            dayLabel: _dayLabel(context, previousDate),
             date: AppDateUtils.formatDayMonth(previousDate),
             onTap: () => onDateSelected(previousDate),
           ),
           DateBox(
-            dayLabel: _dayLabel(selectedDate),
+            dayLabel: _dayLabel(context, selectedDate),
             date: AppDateUtils.formatDayMonth(selectedDate),
             isSelected: true,
             onTap: () => onDateSelected(selectedDate),
           ),
           DateBox(
-            dayLabel: _dayLabel(nextDate),
+            dayLabel: _dayLabel(context, nextDate),
             date: AppDateUtils.formatDayMonth(nextDate),
             onTap: () => onDateSelected(nextDate),
           ),

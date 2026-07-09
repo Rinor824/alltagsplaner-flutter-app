@@ -307,6 +307,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get english;
+
+  /// No description provided for @groupNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a group name'**
+  String get groupNameRequired;
+
+  /// No description provided for @groupCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Group created ✓'**
+  String get groupCreated;
+
+  /// No description provided for @taskNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get taskNameRequired;
+
+  /// No description provided for @groupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No group found'**
+  String get groupNotFound;
+
+  /// No description provided for @taskCreatedConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Task created ✓'**
+  String get taskCreatedConfirmation;
+
+  /// No description provided for @task.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get task;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequency;
+
+  /// No description provided for @noTasksForSelectedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no tasks for this day.'**
+  String get noTasksForSelectedDate;
 }
 
 class _AppLocalizationsDelegate

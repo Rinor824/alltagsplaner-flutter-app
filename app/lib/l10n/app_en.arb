@@ -34,5 +34,13 @@
   "taskCreated": "Task created",
   "language": "Language",
   "german": "German",
-  "english": "English"
+  "english": "English",
+  "groupNameRequired": "Please enter a group name",
+  "groupCreated": "Group created ✓",
+  "taskNameRequired": "Please enter a name",
+  "groupNotFound": "No group found",
+  "taskCreatedConfirmation": "Task created ✓",
+  "task": "Task",
+  "frequency": "Frequency",
+  "noTasksForSelectedDate": "There are no tasks for this day."
 }

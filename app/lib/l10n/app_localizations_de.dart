@@ -112,4 +112,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get english => 'Englisch';
+
+  @override
+  String get groupNameRequired => 'Bitte einen Gruppennamen eingeben';
+
+  @override
+  String get groupCreated => 'Gruppe erstellt ✓';
+
+  @override
+  String get taskNameRequired => 'Bitte einen Namen eingeben';
+
+  @override
+  String get groupNotFound => 'Keine Gruppe gefunden';
+
+  @override
+  String get taskCreatedConfirmation => 'Aufgabe erstellt ✓';
+
+  @override
+  String get task => 'Aufgabe';
+
+  @override
+  String get frequency => 'Häufigkeit';
+
+  @override
+  String get noTasksForSelectedDate => 'Für diesen Tag gibt es keine Aufgaben.';
 }

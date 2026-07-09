@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../l10n/app_localizations.dart';
 import '../models/group.dart';
 import '../states/group_state.dart';
 
@@ -20,9 +22,13 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
   }
 
   void _saveGroup() {
+    final l10n = AppLocalizations.of(context)!;
+
     if (_nameController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte einen Gruppennamen eingeben')),
+        SnackBar(
+          content: Text(l10n.groupNameRequired),
+        ),
       );
       return;
     }
@@ -40,31 +46,47 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     context.read<GroupState>().addGroup(newGroup);
 
     final messenger = ScaffoldMessenger.of(context);
+
     if (Navigator.of(context).canPop()) {
       Navigator.of(context).pop();
     }
-    messenger.showSnackBar(const SnackBar(content: Text('Gruppe erstellt ✓')));
+
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.groupCreated),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: const Color(0xFFF8F8F8),
         elevation: 0,
         leading: Navigator.of(context).canPop()
-        ? IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.black),
-            onPressed: () => Navigator.of(context).pop(),
-          )
-        : null,
-        title: const Text('Neue Gruppe',
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.black),
+                onPressed: () => Navigator.of(context).pop(),
+              )
+            : null,
+        title: Text(
+          l10n.newGroup,
+          style: const TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         centerTitle: true,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: Colors.grey[300], height: 1.0),
+          child: Container(
+            color: Colors.grey[300],
+            height: 1.0,
+          ),
         ),
       ),
       body: Stack(
@@ -74,16 +96,22 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildRow('Gruppenname:', TextField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    hintText: 'Name',
-                    hintStyle: TextStyle(color: Colors.grey),
-                    enabledBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey, width: 0.5),
+                _buildRow(
+                  '${l10n.groupName}:',
+                  TextField(
+                    controller: _nameController,
+                    decoration: InputDecoration(
+                      hintText: l10n.name,
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      enabledBorder: const UnderlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Colors.grey,
+                          width: 0.5,
+                        ),
+                      ),
                     ),
                   ),
-                )),
+                ),
                 const SizedBox(height: 100),
               ],
             ),
@@ -96,7 +124,9 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                 FloatingActionButton(
                   heroTag: 'cancelGroup',
                   onPressed: () {
-                    if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+                    if (Navigator.of(context).canPop()) {
+                      Navigator.of(context).pop();
+                    }
                   },
                   backgroundColor: Colors.red[400],
                   elevation: 0,
@@ -122,8 +152,16 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(width: 120, child: Text(label,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
+        SizedBox(
+          width: 120,
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
         Expanded(child: child),
       ],
     );

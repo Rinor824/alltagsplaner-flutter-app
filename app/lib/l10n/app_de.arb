@@ -34,5 +34,13 @@
   "taskCreated": "Aufgabe erstellt",
   "language": "Sprache",
   "german": "Deutsch",
-  "english": "Englisch"
+  "english": "Englisch",
+  "groupNameRequired": "Bitte einen Gruppennamen eingeben",
+  "groupCreated": "Gruppe erstellt ✓",
+  "taskNameRequired": "Bitte einen Namen eingeben",
+  "groupNotFound": "Keine Gruppe gefunden",
+  "taskCreatedConfirmation": "Aufgabe erstellt ✓",
+  "task": "Aufgabe",
+  "frequency": "Häufigkeit",
+  "noTasksForSelectedDate": "Für diesen Tag gibt es keine Aufgaben."
 }
