@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../models/group.dart';
 import '../states/group_state.dart';
+import '../states/user_state.dart';
 
 class CreateGroupScreen extends StatefulWidget {
   const CreateGroupScreen({super.key});
@@ -32,7 +33,15 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
       return;
     }
 
-    const currentUserId = 'current_user'; // TODO: echte User-ID, sobald es Login gibt
+    final currentUser = context.read<UserState>().user;
+    if (currentUser == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Kein angemeldeter Nutzer gefunden')),
+      );
+      return;
+    }
+
+    final currentUserId = currentUser.id;
 
     final newGroup = Group(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
