@@ -102,4 +102,31 @@ class FirestoreService {
       'points': FieldValue.increment(points),
     });
   }
+   // ===== MITGLIEDER =====
+  
+  // Mitglied zur Gruppe hinzufügen
+  Future<void> addMemberToGroup(String groupId, String userId) async {
+    await _groups.doc(groupId).update({
+      'memberIds': FieldValue.arrayUnion([userId]),
+    });
+  }
+
+  // ===== AUFGABEN =====
+  
+  // Aufgabe einem User zuweisen
+  Future<void> assignTaskToUser(String taskId, String userId) async {
+    await _tasks.doc(taskId).update({
+      'assignedUserId': userId,
+    });
+  }
+    // 🔥 Stream für die erste Gruppe (Echtzeit)
+  Stream<Group?> watchFirstGroup() {
+    return _groups.limit(1).snapshots().map((snapshot) {
+      if (snapshot.docs.isEmpty) {
+        return null;
+      }
+      final doc = snapshot.docs.first;
+      return Group.fromMap(doc.id, doc.data());
+    });
+  }
 }

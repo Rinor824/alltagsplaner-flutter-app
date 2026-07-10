@@ -33,6 +33,7 @@ class UserState extends ChangeNotifier {
     notifyListeners();
   }
 
+
   List<AppUser> get users => _users;
 
   AppUser? getUserById(String id) {
@@ -69,4 +70,6 @@ class UserState extends ChangeNotifier {
   Future<void> addPointsToUser(String userId, int points) async {
     await _userRepository.addPointsToUser(userId, points);
   }
+
+
 }

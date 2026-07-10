@@ -1,5 +1,3 @@
-//import 'dart:collection';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -28,10 +26,8 @@ class GroupScreen extends StatelessWidget {
       return const CreateGroupScreen();
     }
 
-    final groupId = groupState.group!.id;
     final allTasks = taskState.tasks;
-    
-    final groupTasks = allTasks.where((task) => task.groupId == groupId).toList();
+    final groupTasks = allTasks.where((task) => task.groupId == group.id).toList();
     final completedTasks = groupTasks.where((task) => task.isCompleted).toList();
     
     final totalPoints = completedTasks.fold(0, (sum, task) => sum + task.points);
@@ -46,7 +42,8 @@ class GroupScreen extends StatelessWidget {
         switch (settings.name) {
           case '/':
             page = AufgabenUebersichtScreen(
-              groupName: groupState.group!.name,
+              groupName: group.name,
+              groupId: group.id,
               progress: progress,
               totalPoints: totalPoints,
               maxPoints: maxPoints,
@@ -71,7 +68,8 @@ class GroupScreen extends StatelessWidget {
             break;
           default:
             page = AufgabenUebersichtScreen(
-              groupName: groupState.group!.name,
+              groupName: group.name,
+              groupId: group.id,
               progress: progress,
               totalPoints: totalPoints,
               maxPoints: maxPoints,
@@ -86,10 +84,11 @@ class GroupScreen extends StatelessWidget {
 }
 
 // =========================================================================
-// 2. HAUPTSCREEN: AUFGABEN-ÜBERSICHT (Kollegen-Version + l10n)
+// 2. HAUPTSCREEN: AUFGABEN-ÜBERSICHT
 // =========================================================================
 class AufgabenUebersichtScreen extends StatelessWidget {
   final String groupName;
+  final String groupId;
   final double progress;
   final int totalPoints;
   final int maxPoints;
@@ -99,6 +98,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
   const AufgabenUebersichtScreen({
     super.key,
     required this.groupName,
+    required this.groupId,
     required this.progress,
     required this.totalPoints,
     required this.maxPoints,
@@ -111,28 +111,116 @@ class AufgabenUebersichtScreen extends StatelessWidget {
     const Color greenColor = Color(0xFF67B26F);
     const Color greyColor = Color(0xFFD9D9D9);
     final l10n = AppLocalizations.of(context)!;
+    final userState = context.watch<UserState>();
+    final userName = userState.user?.name ?? 'Benutzer';
+    final userId = userState.user?.id ?? '';
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        titleSpacing: 0,
+        title: Row(
           children: [
+            // 👤 LINKER TEIL: Benutzername + ID
             Container(
-              height: 90,
-              decoration: const BoxDecoration(
-                border: Border(bottom: BorderSide(color: greyColor, width: 1.0)),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(16),
               ),
-              child: Stack(
-                alignment: Alignment.center,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 12,
+                        backgroundColor: Colors.blue.shade100,
+                        child: Text(
+                          userName.isNotEmpty ? userName[0].toUpperCase() : '?',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue.shade700,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        userName,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                  ),
                   Text(
-                    groupName,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black),
+                    'ID: $userId',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: Colors.grey,
+                    ),
                   ),
                 ],
               ),
             ),
+            const Spacer(),
+            // 📌 RECHTERTEIL: Gruppenname + ID
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.green.shade100,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.group,
+                        color: Colors.green,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        groupName,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    'ID: $groupId',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+          ],
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1.0),
+          child: Container(color: greyColor, height: 1.0),
+        ),
+      ),
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
@@ -273,10 +361,8 @@ class AufgabenUebersichtScreen extends StatelessWidget {
 }
 
 // =========================================================================
-// 3. DIE UNTER-SCREENS (Kollegen-Version + l10n)
+// 3. RANKING - NUR USER DER AKTUELLEN GRUPPE
 // =========================================================================
-
-// --- RANKING MIT ECHTEN DATEN ---
 class RankingScreen extends StatelessWidget {
   const RankingScreen({super.key});
 
@@ -284,9 +370,13 @@ class RankingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final userState = context.watch<UserState>();
-    final users = userState.users;
+    final groupState = context.watch<GroupState>();
     
-    // Nach Punkten sortieren
+    final groupMembers = groupState.group?.memberIds ?? [];
+    final users = userState.users
+        .where((user) => groupMembers.contains(user.id))
+        .toList();
+    
     final sortedUsers = List<AppUser>.from(users)
       ..sort((a, b) => b.points.compareTo(a.points));
 
@@ -295,7 +385,7 @@ class RankingScreen extends StatelessWidget {
       child: sortedUsers.isEmpty
           ? const Center(
               child: Text(
-                "Keine Mitglieder vorhanden",
+                "Keine Mitglieder in dieser Gruppe",
                 style: TextStyle(color: Colors.grey),
               ),
             )
@@ -427,64 +517,252 @@ class RankingScreen extends StatelessWidget {
   }
 }
 
-// --- MITGLIEDER MIT ECHTEN DATEN ---
+// =========================================================================
+// 4. MITGLIEDER - MIT SUCHFUNKTION + FIRESTORE-SPEICHERUNG
+// =========================================================================
 class MitgliederScreen extends StatelessWidget {
   const MitgliederScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final userState = context.watch<UserState>();
     final taskState = context.watch<TaskState>();
     final groupState = context.watch<GroupState>();
     
     final users = userState.users;
-    //final groupId = groupState.group?.id ?? '';
-    final groupMembers = groupState.group?.memberIds ?? [];
+    final group = groupState.group;
+    final groupName = group?.name ?? '';
+    final groupId = group?.id ?? '';
+    final groupMembers = group?.memberIds ?? [];
     
-    // Nur User die in der Gruppe sind (über memberIds)
     final groupUsers = users.where((user) => 
       groupMembers.contains(user.id)
     ).toList();
 
-    // Nach Punkten sortieren
     final sortedUsers = List<AppUser>.from(groupUsers)
       ..sort((a, b) => b.points.compareTo(a.points));
 
-    return _SubScreenScaffold(
-      title: l10n.members,
-      child: sortedUsers.isEmpty
-          ? const Center(
-              child: Text(
-                "Keine Mitglieder in dieser Gruppe",
-                style: TextStyle(color: Colors.grey),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              groupName,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
               ),
-            )
-          : ListView(
-              children: sortedUsers.asMap().entries.map((entry) {
-                final index = entry.key;
-                final user = entry.value;
-                final rank = index + 1;
-                
-                final userTasks = taskState.tasks
-                    .where((task) => user.taskIds.contains(task.id))
-                    .toList();
-                final completedTasks = userTasks
-                    .where((task) => task.isCompleted)
-                    .length;
-                final openTasks = userTasks.length - completedTasks;
-                
-                return _buildMemberRow(
-                  rank: rank,
-                  user: user,
-                  points: user.points,
-                  completedTasks: completedTasks,
-                  openTasks: openTasks,
-                  totalTasks: userTasks.length,
-                );
-              }).toList(),
             ),
+            Text(
+              'ID: $groupId',
+              style: const TextStyle(
+                fontSize: 11,
+                color: Colors.grey,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1.0),
+          child: Container(color: const Color(0xFFD9D9D9), height: 1.0),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: sortedUsers.isEmpty
+            ? const Center(
+                child: Text(
+                  "Keine Mitglieder in dieser Gruppe",
+                  style: TextStyle(color: Colors.grey),
+                ),
+              )
+            : Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      children: sortedUsers.asMap().entries.map((entry) {
+                        final index = entry.key;
+                        final user = entry.value;
+                        final rank = index + 1;
+                        
+                        final userTasks = taskState.tasks
+                            .where((task) => user.taskIds.contains(task.id))
+                            .toList();
+                        final completedTasks = userTasks
+                            .where((task) => task.isCompleted)
+                            .length;
+                        final openTasks = userTasks.length - completedTasks;
+                        
+                        return _buildMemberRow(
+                          rank: rank,
+                          user: user,
+                          points: user.points,
+                          completedTasks: completedTasks,
+                          openTasks: openTasks,
+                          totalTasks: userTasks.length,
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: ElevatedButton.icon(
+                      onPressed: () => _showAddMemberDialog(context),
+                      icon: const Icon(Icons.person_add),
+                      label: const Text('Mitglied hinzufügen'),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 50),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
     );
+  }
+
+  void _showAddMemberDialog(BuildContext context) {
+    final userState = context.read<UserState>();
+    final groupState = context.read<GroupState>();
+    final groupMembers = groupState.group?.memberIds ?? [];
+    
+    final availableUsers = userState.users
+        .where((user) => !groupMembers.contains(user.id))
+        .toList();
+
+    showDialog(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) {
+          String searchQuery = '';
+          List<AppUser> filteredUsers = availableUsers;
+
+          return AlertDialog(
+            title: const Text('Mitglied hinzufügen'),
+            content: SizedBox(
+              width: double.maxFinite,
+              height: 400,
+              child: Column(
+                children: [
+                  TextField(
+                    decoration: const InputDecoration(
+                      hintText: 'Benutzer suchen...',
+                      prefixIcon: Icon(Icons.search),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                      ),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        searchQuery = value.toLowerCase();
+                        filteredUsers = availableUsers.where((user) =>
+                          user.name.toLowerCase().contains(searchQuery) ||
+                          user.id.toLowerCase().contains(searchQuery)
+                        ).toList();
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: availableUsers.isEmpty
+                        ? const Center(
+                            child: Text(
+                              'Alle User sind bereits in dieser Gruppe',
+                              style: TextStyle(color: Colors.grey),
+                            ),
+                          )
+                        : filteredUsers.isEmpty
+                            ? const Center(
+                                child: Text(
+                                  'Keine User gefunden',
+                                  style: TextStyle(color: Colors.grey),
+                                ),
+                              )
+                            : ListView.builder(
+                                itemCount: filteredUsers.length,
+                                itemBuilder: (context, index) {
+                                  final user = filteredUsers[index];
+                                  return ListTile(
+                                    leading: CircleAvatar(
+                                      backgroundColor: Colors.blue.shade100,
+                                      child: Text(
+                                        user.name.isNotEmpty 
+                                            ? user.name[0].toUpperCase() 
+                                            : '?',
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.blue.shade700,
+                                        ),
+                                      ),
+                                    ),
+                                    title: Text(user.name),
+                                    subtitle: Text('ID: ${user.id}'),
+                                    trailing: const Icon(
+                                      Icons.add_circle_outline,
+                                      color: Colors.blue,
+                                    ),
+                                    onTap: () => _addMemberToGroup(context, user.id),
+                                  );
+                                },
+                              ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Schließen'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _addMemberToGroup(BuildContext context, String userId) async {
+    try {
+      final groupState = context.read<GroupState>();
+      final group = groupState.group;
+      
+      if (group == null) {
+        throw Exception('Keine Gruppe gefunden');
+      }
+      
+      await groupState.addMemberToGroup(group.id, userId);
+      
+      if (context.mounted) {
+        Navigator.pop(context);
+        
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Mitglied wurde erfolgreich hinzugefügt!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Fehler beim Hinzufügen: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
   }
 
   Widget _buildMemberRow({
@@ -514,31 +792,24 @@ class MitgliederScreen extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (rank == 1)
-            const Icon(Icons.emoji_events, color: Colors.amber, size: 28)
-          else if (rank == 2)
-            Icon(Icons.emoji_events, color: Colors.grey[400], size: 28)
-          else if (rank == 3)
-            Icon(Icons.emoji_events, color: Colors.brown[300], size: 28)
-          else
-            Container(
-              width: 28,
-              height: 28,
-              decoration: BoxDecoration(
-                color: Colors.grey[200],
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Text(
-                  '$rank',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black54,
-                    fontSize: 12,
-                  ),
+          Container(
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(
+              color: rank <= 3 ? Colors.amber.shade100 : Colors.grey[200],
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: Text(
+                '$rank',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: rank <= 3 ? Colors.amber.shade800 : Colors.black54,
+                  fontSize: 14,
                 ),
               ),
             ),
+          ),
           
           const SizedBox(width: 12),
           
@@ -566,6 +837,13 @@ class MitgliederScreen extends StatelessWidget {
                     fontWeight: rank <= 3 ? FontWeight.bold : FontWeight.normal,
                     fontSize: 16,
                     color: Colors.black,
+                  ),
+                ),
+                Text(
+                  'ID: ${user.id}',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Colors.grey,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -641,8 +919,9 @@ class MitgliederScreen extends StatelessWidget {
     );
   }
 }
-
-// --- OFFENE AUFGABEN ---
+// =========================================================================
+// 5. OFFENE AUFGABEN - NUR OHNE ZUWEISUNG + ZUWEISUNGSKNOPF
+// =========================================================================
 class OffeneAufgabenScreen extends StatelessWidget {
   const OffeneAufgabenScreen({super.key});
   
@@ -653,7 +932,11 @@ class OffeneAufgabenScreen extends StatelessWidget {
     final groupId = groupState.group?.id ?? '';
     
     final openTasks = context.watch<TaskState>().tasks
-        .where((task) => task.groupId == groupId && !task.isCompleted)
+        .where((task) => 
+          task.groupId == groupId && 
+          !task.isCompleted &&
+          task.assignedUserId == null
+        )
         .toList();
 
     return _SubScreenScaffold(
@@ -661,35 +944,84 @@ class OffeneAufgabenScreen extends StatelessWidget {
       child: openTasks.isEmpty
           ? const Center(child: Text("Keine offenen Aufgaben in dieser Gruppe"))
           : ListView(
-              children: openTasks.map((task) => _buildTaskTile(
-                task.title,
-                task.description,
-                task.points,
-                task.dueDate,
-                task.assignedUserId != null,
-                false,
+              children: openTasks.map((task) => Column(
+                children: [
+                  _buildTaskTile(
+                    task.title,
+                    task.description,
+                    task.points,
+                    task.dueDate,
+                    false,
+                    false,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12.0),
+                    child: ElevatedButton.icon(
+                      onPressed: () => _assignTaskToMe(context, task.id!),
+                      icon: const Icon(Icons.person_add, size: 16),
+                      label: const Text('Mir zuweisen'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size(double.infinity, 36),
+                      ),
+                    ),
+                  ),
+                ],
               )).toList(),
             ),
     );
   }
+
+  Future<void> _assignTaskToMe(BuildContext context, String taskId) async {
+    final currentUserId = context.read<UserState>().user?.id;
+    if (currentUserId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Kein Benutzer eingeloggt')),
+      );
+      return;
+    }
+    
+    try {
+      await context.read<TaskState>().assignTaskToUser(taskId, currentUserId);
+      
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Aufgabe wurde dir erfolgreich zugewiesen!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Fehler beim Zuweisen: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
 }
 
-// --- ZUGEWIESENE AUFGABEN ---
+// =========================================================================
+// 6. ZUGEWIESENE AUFGABEN - NUR MIT ZUWEISUNG
+// =========================================================================
 class ZugewieseneAufgabenScreen extends StatelessWidget {
   const ZugewieseneAufgabenScreen({super.key});
   
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    // TODO: Ersetzen Sie mit der aktuellen User-ID aus Ihrem AuthState
-    final currentUserId = "user1";
     final groupState = context.watch<GroupState>();
     final groupId = groupState.group?.id ?? '';
     
     final assignedTasks = context.watch<TaskState>().tasks
         .where((task) => 
           task.groupId == groupId &&
-          task.assignedUserId == currentUserId && 
+          task.assignedUserId != null &&
           !task.isCompleted
         )
         .toList();
@@ -712,7 +1044,9 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
   }
 }
 
-// --- ERLEDIGTE AUFGABEN ---
+// =========================================================================
+// 7. ERLEDIGTE AUFGABEN
+// =========================================================================
 class ErledigteAufgabenScreen extends StatelessWidget {
   const ErledigteAufgabenScreen({super.key});
   
@@ -745,7 +1079,7 @@ class ErledigteAufgabenScreen extends StatelessWidget {
 }
 
 // =========================================================================
-// 4. HELPER-WIDGETS
+// 8. HELPER-WIDGETS
 // =========================================================================
 
 class _SubScreenScaffold extends StatelessWidget {
