@@ -1,5 +1,7 @@
+import 'package:alltagsplaner/screens/login_screen.dart';
+import 'package:alltagsplaner/states/user_state.dart';
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 import '../core/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../screens/home_screen.dart';
@@ -25,6 +27,10 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final userState = context.watch<UserState>();
+    if (userState.user == null) {
+      return const LoginScreen();
+    }
     return Scaffold(
       backgroundColor: AppColors.background,
 
