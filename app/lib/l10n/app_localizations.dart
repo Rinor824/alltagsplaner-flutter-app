@@ -355,6 +355,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There are no tasks for this day.'**
   String get noTasksForSelectedDate;
+
+  /// No description provided for @taskUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Task unassigned'**
+  String get taskUnassigned;
 }
 
 class _AppLocalizationsDelegate

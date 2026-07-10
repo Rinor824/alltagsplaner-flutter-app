@@ -96,7 +96,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deadline => 'Deadline';
 
   @override
-  String get responsibility => 'Verantwortung';
+  String get responsibility => 'Zuständigkeit';
 
   @override
   String get nobody => 'Niemand';
@@ -136,4 +136,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noTasksForSelectedDate => 'Für diesen Tag gibt es keine Aufgaben.';
+
+  @override
+  String get taskUnassigned => 'Aufgabe nicht zugewiesen';
 }

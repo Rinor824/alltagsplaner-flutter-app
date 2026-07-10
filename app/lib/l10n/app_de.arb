@@ -29,7 +29,7 @@
   "newTask": "Neue Aufgabe",
   "description": "Beschreibung",
   "deadline": "Deadline",
-  "responsibility": "Verantwortung",
+  "responsibility": "Zuständigkeit",
   "nobody": "Niemand",
   "taskCreated": "Aufgabe erstellt",
   "language": "Sprache",
@@ -42,5 +42,6 @@
   "taskCreatedConfirmation": "Aufgabe erstellt ✓",
   "task": "Aufgabe",
   "frequency": "Häufigkeit",
-  "noTasksForSelectedDate": "Für diesen Tag gibt es keine Aufgaben."
+  "noTasksForSelectedDate": "Für diesen Tag gibt es keine Aufgaben.",
+  "taskUnassigned": "Aufgabe nicht zugewiesen"
 }

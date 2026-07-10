@@ -9,12 +9,7 @@ class TaskScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'l10n.task',
-          style: AppTextStyles.sectionTitle,
-        ),
-      ),
+      appBar: AppBar(title: Text(l10n.task, style: AppTextStyles.sectionTitle)),
       backgroundColor: AppColors.background,
 
       body: ListView(
@@ -30,52 +25,27 @@ class TaskScreen extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: Text(
-              '${l10n.deadline}:',
-              style: AppTextStyles.cardTitle,
-            ),
-            trailing: Text(
-              "02.06.2026",
-              style: AppTextStyles.body,
-            ),
+            leading: Text('${l10n.deadline}:', style: AppTextStyles.cardTitle),
+            trailing: Text("02.06.2026", style: AppTextStyles.body),
           ),
           ListTile(
-            leading: Text(
-              '${l10n.points}:',
-              style: AppTextStyles.cardTitle,
-            ),
-            trailing: Text(
-              "4",
-              style: AppTextStyles.body,
-            ),
+            leading: Text('${l10n.points}:', style: AppTextStyles.cardTitle),
+            trailing: Text("4", style: AppTextStyles.body),
           ),
           ListTile(
-            leading: Text(
-              l10n.frequency,
-              style: AppTextStyles.cardTitle,
-            ),
-            trailing: Text(
-              "Einmal im Monat",
-              style: AppTextStyles.body,
-            ),
+            leading: Text(l10n.frequency, style: AppTextStyles.cardTitle),
+            trailing: Text("Einmal im Monat", style: AppTextStyles.body),
           ),
           ListTile(
             leading: Text(
               '${l10n.responsibility}:',
               style: AppTextStyles.cardTitle,
             ),
-            trailing: Text(
-              "Mark",
-              style: AppTextStyles.body,
-            ),
+            trailing: Text("Mark", style: AppTextStyles.body),
           ),
           ListTile(
             trailing: IconButton(
-              icon: Icon(
-                Icons.circle,
-                color: AppColors.success,
-                size: 40,
-              ),
+              icon: Icon(Icons.circle, color: AppColors.success, size: 40),
               onPressed: () {
                 Navigator.pop(context);
               },

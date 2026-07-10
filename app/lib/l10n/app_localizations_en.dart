@@ -136,4 +136,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noTasksForSelectedDate => 'There are no tasks for this day.';
+
+  @override
+  String get taskUnassigned => 'Task unassigned';
 }

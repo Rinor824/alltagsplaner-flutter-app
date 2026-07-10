@@ -3,20 +3,18 @@ import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
 import '../models/task.dart';
 import '../core/date_utils.dart';
+import '../l10n/app_localizations.dart';
 
 class TaskCard extends StatelessWidget {
   final Task task;
   final VoidCallback onTap;
 
-  const TaskCard({
-    super.key,
-    required this.task,
-    required this.onTap,
-  });
+  const TaskCard({super.key, required this.task, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final assignedText = task.assignedUserId ?? 'Nicht zugewiesen';
+    final l10n = AppLocalizations.of(context)!;
+    final assignedText = task.assignedUserId ?? l10n.taskUnassigned;
 
     return InkWell(
       onTap: onTap,
@@ -43,13 +41,10 @@ class TaskCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    task.title,
-                    style: AppTextStyles.body,
-                  ),
+                  Text(task.title, style: AppTextStyles.body),
                   const SizedBox(height: 4),
                   Text(
-                    'Fällig: ${AppDateUtils.formatDayMonth(task.dueDate)} · Zuständig: $assignedText',
+                    '${l10n.deadline} ${AppDateUtils.formatDayMonth(task.dueDate)} · ${l10n.responsibility}: $assignedText',
                     style: AppTextStyles.small,
                   ),
                 ],

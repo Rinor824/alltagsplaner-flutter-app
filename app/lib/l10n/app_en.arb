@@ -42,5 +42,6 @@
   "taskCreatedConfirmation": "Task created ✓",
   "task": "Task",
   "frequency": "Frequency",
-  "noTasksForSelectedDate": "There are no tasks for this day."
+  "noTasksForSelectedDate": "There are no tasks for this day.",
+  "taskUnassigned": "Task unassigned"
 }
