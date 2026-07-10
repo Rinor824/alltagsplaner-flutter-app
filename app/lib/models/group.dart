@@ -28,8 +28,9 @@ class Group {
     return Group(
       id: id,
       name: map['name'] ?? '',
-      memberIds: List<String>.from(map['memberIds'] ?? []),  // KORREKT: [] statt ''
-      taskIds: List<String>.from(map['taskIds'] ?? []),       // KORREKT: [] statt ''
+
+      memberIds: List<String>.from(map['memberIds'] ?? []),
+      taskIds: List<String>.from(map['taskIds'] ?? []),
       points: Map<String, int>.from(map['points'] ?? {}),
     );
   }
