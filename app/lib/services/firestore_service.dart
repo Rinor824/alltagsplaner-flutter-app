@@ -15,34 +15,33 @@ class FirestoreService {
 
   CollectionReference<Map<String, dynamic>> get _tasks => _firestore.collection('tasks');
 
- Future<void> createUser(AppUser user) async {
-  await _users.doc(user.id).set(user.toMap());
-}
-
-Future<AppUser?> getUser(String userId) async {
-  final document = await _users.doc(userId).get();
-
-  if (!document.exists || document.data() == null) {
-    return null;
+  Future<void> createUser(AppUser user) async {
+    await _users.doc(user.id).set(user.toMap());
   }
 
-  return AppUser.fromMap(document.id, document.data()!);
-}
+  Future<AppUser?> getUser(String userId) async {
+    final document = await _users.doc(userId).get();
 
-  
- Future<String> createGroup(Group group) async {
-  final document = await _groups.add(group.toMap());
-  return document.id;
-}
+    if (!document.exists || document.data() == null) {
+      return null;
+    }
 
-Future<Group?> getFirstGroup() async {
-  final snapshot = await _groups.limit(1).get();
-  if (snapshot.docs.isEmpty) {
-    return null;
+    return AppUser.fromMap(document.id, document.data()!);
   }
-  final document = snapshot.docs.first;
-  return Group.fromMap(document.id, document.data());
-}
+
+  Future<String> createGroup(Group group) async {
+    final document = await _groups.add(group.toMap());
+    return document.id;
+  }
+
+  Future<Group?> getFirstGroup() async {
+    final snapshot = await _groups.limit(1).get();
+    if (snapshot.docs.isEmpty) {
+      return null;
+    }
+    final document = snapshot.docs.first;
+    return Group.fromMap(document.id, document.data());
+  }
 
   Future<String> createTask(Task task) async {
     final document = await _firestore.collection('tasks').add(task.toMap());
@@ -75,6 +74,32 @@ Future<Group?> getFirstGroup() async {
     await _tasks.doc(taskId).update({
       'isCompleted': true,
       'completedAt': FieldValue.serverTimestamp(),
+    });
+  }
+  
+  // Alle Users als Stream (Echtzeit)
+  Stream<List<AppUser>> getUsersStream() {
+    return _users.snapshots().map((snapshot) {
+      return snapshot.docs.map((doc) {
+        return AppUser.fromMap(doc.id, doc.data());
+      }).toList();
+    });
+  }
+
+  // User aktualisieren
+  Future<void> updateUser(AppUser user) async {
+    await _users.doc(user.id).update(user.toMap());
+  }
+
+  // User löschen
+  Future<void> deleteUser(String userId) async {
+    await _users.doc(userId).delete();
+  }
+
+  // Punkte hinzufügen
+  Future<void> addPointsToUser(String userId, int points) async {
+    await _users.doc(userId).update({
+      'points': FieldValue.increment(points),
     });
   }
 }
