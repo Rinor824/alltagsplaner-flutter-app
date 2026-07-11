@@ -8,11 +8,15 @@ import 'date_box.dart';
 class DateSelector extends StatelessWidget {
   final DateTime selectedDate;
   final ValueChanged<DateTime> onDateSelected;
+  final VoidCallback onPreviousDay;
+  final VoidCallback onNextDay;
 
   const DateSelector({
     super.key,
     required this.selectedDate,
     required this.onDateSelected,
+    required this.onPreviousDay,
+    required this.onNextDay,
   });
 
   String _dayLabel(BuildContext context, DateTime date) {
@@ -44,29 +48,54 @@ class DateSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final previousDate = selectedDate.subtract(const Duration(days: 1));
-    final nextDate = selectedDate.add(const Duration(days: 1));
+    final previousDate = selectedDate.subtract(
+      const Duration(days: 1),
+    );
+
+    final nextDate = selectedDate.add(
+      const Duration(days: 1),
+    );
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.m,
+      ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          DateBox(
-            dayLabel: _dayLabel(context, previousDate),
-            date: AppDateUtils.formatDayMonth(previousDate),
-            onTap: () => onDateSelected(previousDate),
+          IconButton(
+            onPressed: onPreviousDay,
+            icon: const Icon(
+              Icons.chevron_left,
+            ),
           ),
-          DateBox(
-            dayLabel: _dayLabel(context, selectedDate),
-            date: AppDateUtils.formatDayMonth(selectedDate),
-            isSelected: true,
-            onTap: () => onDateSelected(selectedDate),
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                DateBox(
+                  dayLabel: _dayLabel(context, previousDate),
+                  date: AppDateUtils.formatDayMonth(previousDate),
+                  onTap: () => onDateSelected(previousDate),
+                ),
+                DateBox(
+                  dayLabel: _dayLabel(context, selectedDate),
+                  date: AppDateUtils.formatDayMonth(selectedDate),
+                  isSelected: true,
+                  onTap: () => onDateSelected(selectedDate),
+                ),
+                DateBox(
+                  dayLabel: _dayLabel(context, nextDate),
+                  date: AppDateUtils.formatDayMonth(nextDate),
+                  onTap: () => onDateSelected(nextDate),
+                ),
+              ],
+            ),
           ),
-          DateBox(
-            dayLabel: _dayLabel(context, nextDate),
-            date: AppDateUtils.formatDayMonth(nextDate),
-            onTap: () => onDateSelected(nextDate),
+          IconButton(
+            onPressed: onNextDay,
+            icon: const Icon(
+              Icons.chevron_right,
+            ),
           ),
         ],
       ),

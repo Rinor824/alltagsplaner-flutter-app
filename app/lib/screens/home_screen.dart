@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../core/app_theme.dart';
-import '../l10n/app_localizations.dart';
 import '../core/date_utils.dart';
+import '../l10n/app_localizations.dart';
+import '../models/task.dart';
 import '../states/task_state.dart';
+import '../states/user_state.dart';
 import '../widgets/date_selector.dart';
 import '../widgets/home_task_list.dart';
 
@@ -23,11 +26,34 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _goToPreviousDay() {
+    setState(() {
+      _selectedDate = _selectedDate.subtract(
+        const Duration(days: 1),
+      );
+    });
+  }
+
+  void _goToNextDay() {
+    setState(() {
+      _selectedDate = _selectedDate.add(
+        const Duration(days: 1),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final selectedTasks =
-        context.watch<TaskState>().tasksForDate(_selectedDate);
+    final currentUser = context.watch<UserState>().user;
+    final taskState = context.watch<TaskState>();
+
+    final List<Task> selectedTasks = currentUser == null
+        ? <Task>[]
+        : taskState.tasksForUserAndDate(
+            userId: currentUser.id,
+            date: _selectedDate,
+          );
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -39,6 +65,8 @@ class _HomeScreenState extends State<HomeScreen> {
             DateSelector(
               selectedDate: _selectedDate,
               onDateSelected: _changeSelectedDate,
+              onPreviousDay: _goToPreviousDay,
+              onNextDay: _goToNextDay,
             ),
 
             const SizedBox(height: AppSpacing.m),
@@ -53,12 +81,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${l10n.taskAt} ${AppDateUtils.formatDayMonth(_selectedDate)}:',
+                        '${l10n.taskAt} '
+                        '${AppDateUtils.formatDayMonth(_selectedDate)}:',
                         style: AppTextStyles.sectionTitle,
                       ),
                       const SizedBox(height: AppSpacing.s),
                       Expanded(
-                        child: HomeTaskList(tasks: selectedTasks),
+                        child: HomeTaskList(
+                          tasks: selectedTasks,
+                        ),
                       ),
                     ],
                   ),
