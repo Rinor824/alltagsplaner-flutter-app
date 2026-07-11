@@ -983,6 +983,7 @@ class OffeneAufgabenScreen extends StatelessWidget {
     }
     
     try {
+      // 🔥 HIER IST DER WICHTIGE CALL
       await context.read<TaskState>().assignTaskToUser(taskId, currentUserId);
       
       if (context.mounted) {

@@ -36,11 +36,18 @@ class TaskState extends ChangeNotifier {
     _hasLoaded = true;
     await loadTasksForGroup(groupId);
   }
+
     // Aufgabe einem User zuweisen
-  
   Future<void> assignTaskToUser(String taskId, String userId) async {
     await _taskRepository.assignTaskToUser(taskId, userId);
-    // Der Stream updated automatisch!
+    
+    // 🔥 Lokale Liste manuell aktualisieren
+    final tasks = _taskRepository.getTasks();
+    final index = tasks.indexWhere((task) => task.id == taskId);
+    if (index != -1) {
+      final updatedTask = tasks[index].copyWith(assignedUserId: userId);
+      tasks[index] = updatedTask;
+    }
+    notifyListeners();
   }
-  
 }
