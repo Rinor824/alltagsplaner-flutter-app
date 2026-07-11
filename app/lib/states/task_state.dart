@@ -17,6 +17,18 @@ class TaskState extends ChangeNotifier {
     return tasks.where((task) => AppDateUtils.isSameDay(task.dueDate, date)).toList();
   }
 
+  List<Task> tasksForUserAndDate({
+  required String userId,
+  required DateTime date,
+}) {
+  return tasks.where((task) {
+    final isAssignedToUser = task.assignedUserId == userId;
+    final isSameDate = AppDateUtils.isSameDay(task.dueDate, date);
+
+    return isAssignedToUser && isSameDate;
+  }).toList();
+}
+
   List<Task> get todaysTasks {
     return tasksForDate(DateTime.now());
   }
