@@ -7,7 +7,6 @@ class GroupRepository {
       : _firestoreService = firestoreService;
 
   final FirestoreService _firestoreService;
-
   Group? _group;
 
   List<AppUser> _members = [];
@@ -18,6 +17,11 @@ class GroupRepository {
 
   List<AppUser> getMembers() {
     return _members;
+  }
+
+  // 🔥 Stream für Echtzeit-Updates
+  Stream<Group?> watchGroup() {
+    return _firestoreService.watchFirstGroup();
   }
 
   Future<void> addGroup(Group group) async {
@@ -36,11 +40,15 @@ class GroupRepository {
     _group = group;
   }
 
-  Future<void> loadMembers() async {
-    if (_group == null) {
+  Future<void> addMemberToGroup(String groupId, String userId) async {
+    await _firestoreService.addMemberToGroup(groupId, userId);
+  }
+
+  Future<void> loadMembersFor(Group? group) async {
+    if (group == null) {
       _members = [];
       return;
     }
-    _members = await _firestoreService.getUsersByIds(_group!.memberIds);
+    _members = await _firestoreService.getUsersByIds(group.memberIds);
   }
 }

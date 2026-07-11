@@ -5,22 +5,34 @@ import '../models/app_user.dart';
 
 class GroupState extends ChangeNotifier {
   GroupState({required GroupRepository groupRepository})
-      : _groupRepository = groupRepository;
+      : _groupRepository = groupRepository {
+    // 🔥 Stream für Echtzeit-Updates
+    _groupRepository.watchGroup().listen((group) async {
+      _group = group;
+      await _groupRepository.loadMembersFor(group);
+      notifyListeners();
+    });
+  }
 
   final GroupRepository _groupRepository;
-
-  Group? get group => _groupRepository.getGroup();
+  Group? _group;
 
   List<AppUser> get members => _groupRepository.getMembers();
 
+  Group? get group => _group;
+
   Future<void> addGroup(Group group) async {
     await _groupRepository.addGroup(group);
-    notifyListeners();
+    // Stream updated automatisch
   }
 
   Future<void> loadGroup() async {
     await _groupRepository.loadGroup();
-    await _groupRepository.loadMembers();
-    notifyListeners();
+    // Stream updated automatisch
+  }
+
+  Future<void> addMemberToGroup(String groupId, String userId) async {
+    await _groupRepository.addMemberToGroup(groupId, userId);
+    // Stream updated automatisch!
   }
 }

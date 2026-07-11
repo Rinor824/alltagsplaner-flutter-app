@@ -24,4 +24,9 @@ class TaskRepository {
     _tasks.clear();
     _tasks.addAll(tasks);
   }
+
+  
+  Future<void> assignTaskToUser(String taskId, String userId) async {
+    await _firestoreService.assignTaskToUser(taskId, userId);
+  }
 }
