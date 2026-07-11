@@ -26,6 +26,7 @@ class GroupScreen extends StatelessWidget {
       return const CreateGroupScreen();
     }
 
+    context.read<TaskState>().loadTasksForGroup(group.id);
     final allTasks = taskState.tasks;
     final groupTasks = allTasks.where((task) => task.groupId == group.id).toList();
     final completedTasks = groupTasks.where((task) => task.isCompleted).toList();
@@ -123,7 +124,6 @@ class AufgabenUebersichtScreen extends StatelessWidget {
         titleSpacing: 0,
         title: Row(
           children: [
-            // 👤 LINKER TEIL: Benutzername + ID
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
@@ -170,7 +170,6 @@ class AufgabenUebersichtScreen extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            // 📌 RECHTERTEIL: Gruppenname + ID
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
@@ -518,7 +517,7 @@ class RankingScreen extends StatelessWidget {
 }
 
 // =========================================================================
-// 4. MITGLIEDER - MIT SUCHFUNKTION + FIRESTORE-SPEICHERUNG
+// 4. MITGLIEDER - MIT SUCHFUNKTION + FIRESTORE-SPEICHERUNG + USER-TASKS
 // =========================================================================
 class MitgliederScreen extends StatelessWidget {
   const MitgliederScreen({super.key});
@@ -596,20 +595,24 @@ class MitgliederScreen extends StatelessWidget {
                         final rank = index + 1;
                         
                         final userTasks = taskState.tasks
-                            .where((task) => user.taskIds.contains(task.id))
+                            .where((task) => task.assignedUserId == user.id)
                             .toList();
                         final completedTasks = userTasks
                             .where((task) => task.isCompleted)
                             .length;
-                        final openTasks = userTasks.length - completedTasks;
+                        final openTasks = userTasks
+                            .where((task) => !task.isCompleted)
+                            .length;
+                        final totalTasks = userTasks.length;
                         
                         return _buildMemberRow(
+                          context: context,
                           rank: rank,
                           user: user,
                           points: user.points,
                           completedTasks: completedTasks,
                           openTasks: openTasks,
-                          totalTasks: userTasks.length,
+                          totalTasks: totalTasks,
                         );
                       }).toList(),
                     ),
@@ -765,7 +768,135 @@ class MitgliederScreen extends StatelessWidget {
     }
   }
 
+  void _showUserTasks(BuildContext context, String userId, String userName) {
+    final taskState = context.read<TaskState>();
+    
+    final userTasks = taskState.tasks
+        .where((task) => task.assignedUserId == userId)
+        .toList();
+    
+    final openTasks = userTasks.where((task) => !task.isCompleted).toList();
+    final completedTasks = userTasks.where((task) => task.isCompleted).toList();
+    
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Row(
+          children: [
+            CircleAvatar(
+              radius: 16,
+              backgroundColor: Colors.blue.shade100,
+              child: Text(
+                userName.isNotEmpty ? userName[0].toUpperCase() : '?',
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text('Aufgaben von $userName'),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          height: 350,
+          child: userTasks.isEmpty
+              ? const Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.task_alt, size: 48, color: Colors.grey),
+                      SizedBox(height: 8),
+                      Text(
+                        'Keine Aufgaben zugewiesen',
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                )
+              : Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _buildStatBadge('📋 ${userTasks.length} total', Colors.blue),
+                        _buildStatBadge('⏳ ${openTasks.length} offen', Colors.orange),
+                        _buildStatBadge('✅ ${completedTasks.length} erledigt', Colors.green),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    const Divider(),
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: userTasks.length,
+                        itemBuilder: (context, index) {
+                          final task = userTasks[index];
+                          return ListTile(
+                            leading: CircleAvatar(
+                              backgroundColor: task.isCompleted 
+                                  ? Colors.green.shade100 
+                                  : Colors.orange.shade100,
+                              child: Icon(
+                                task.isCompleted ? Icons.check : Icons.pending,
+                                color: task.isCompleted ? Colors.green : Colors.orange,
+                                size: 18,
+                              ),
+                            ),
+                            title: Text(
+                              task.title,
+                              style: TextStyle(
+                                decoration: task.isCompleted 
+                                    ? TextDecoration.lineThrough 
+                                    : null,
+                                color: task.isCompleted ? Colors.grey : Colors.black,
+                              ),
+                            ),
+                            subtitle: Text(
+                              'Punkte: ${task.points} • ${task.isCompleted ? "Erledigt" : "Offen"}',
+                            ),
+                            trailing: Chip(
+                              label: Text('${task.points} Pkt'),
+                              backgroundColor: task.isCompleted 
+                                  ? Colors.green.shade100 
+                                  : Colors.orange.shade100,
+                              labelStyle: const TextStyle(fontSize: 11),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Schließen'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatBadge(String text, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color, width: 1),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: color,
+          fontSize: 12,
+        ),
+      ),
+    );
+  }
+
   Widget _buildMemberRow({
+    required BuildContext context,
     required int rank,
     required AppUser user,
     required int points,
@@ -773,35 +904,140 @@ class MitgliederScreen extends StatelessWidget {
     required int openTasks,
     required int totalTasks,
   }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: rank <= 3 ? Colors.amber.shade200 : const Color(0xFFEFEFEF),
-            width: rank <= 3 ? 2 : 1,
-          ),
-        ),
-        color: rank == 1 
-            ? Colors.amber.shade50 
-            : rank == 2 
-                ? Colors.grey.shade50 
-                : rank == 3 
-                    ? Colors.brown.shade50 
-                    : null,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              color: rank <= 3 ? Colors.amber.shade100 : Colors.grey[200],
-              shape: BoxShape.circle,
+    final Color avatarColor = _getAvatarColor(user.name);
+    
+    return GestureDetector(
+      onTap: () => _showUserTasks(context, user.id, user.name),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: rank <= 3 ? Colors.amber.shade200 : const Color(0xFFEFEFEF),
+              width: rank <= 3 ? 2 : 1,
             ),
-            child: Center(
+          ),
+          color: rank == 1 
+              ? Colors.amber.shade50 
+              : rank == 2 
+                  ? Colors.grey.shade50 
+                  : rank == 3 
+                      ? Colors.brown.shade50 
+                      : null,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                color: rank <= 3 ? Colors.amber.shade100 : Colors.grey[200],
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Text(
+                  '$rank',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: rank <= 3 ? Colors.amber.shade800 : Colors.black54,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: avatarColor,
               child: Text(
-                '$rank',
+                _getInitials(user.name),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    user.name,
+                    style: TextStyle(
+                      fontWeight: rank <= 3 ? FontWeight.bold : FontWeight.normal,
+                      fontSize: 16,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Text(
+                    'ID: ${user.id}',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Colors.grey,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.green.shade100,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '$completedTasks ✅',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: Colors.green.shade700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.orange.shade100,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '$openTasks ⏳',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: Colors.orange.shade700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade200,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '$totalTasks 📋',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: rank <= 3 ? Colors.amber.shade100 : Colors.grey.shade200,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '$points Pkt',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: rank <= 3 ? Colors.amber.shade800 : Colors.black54,
@@ -809,116 +1045,52 @@ class MitgliederScreen extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-          
-          const SizedBox(width: 12),
-          
-          CircleAvatar(
-            backgroundColor: Colors.blue.shade100,
-            radius: 20,
-            child: Text(
-              user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.blue.shade700,
-                fontSize: 16,
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  user.name,
-                  style: TextStyle(
-                    fontWeight: rank <= 3 ? FontWeight.bold : FontWeight.normal,
-                    fontSize: 16,
-                    color: Colors.black,
-                  ),
-                ),
-                Text(
-                  'ID: ${user.id}',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Colors.grey,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: Colors.green.shade100,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        '$completedTasks ✅',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.green.shade700,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: Colors.orange.shade100,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        '$openTasks ⏳',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.orange.shade700,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        '$totalTasks 📋',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.grey.shade600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: rank <= 3 ? Colors.amber.shade100 : Colors.grey.shade200,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              '$points Pkt',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: rank <= 3 ? Colors.amber.shade800 : Colors.black54,
-                fontSize: 14,
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+
+  Color _getAvatarColor(String name) {
+    final List<Color> colors = [
+      Colors.red,
+      Colors.pink,
+      Colors.purple,
+      Colors.deepPurple,
+      Colors.indigo,
+      Colors.blue,
+      Colors.lightBlue,
+      Colors.cyan,
+      Colors.teal,
+      Colors.green,
+      Colors.lightGreen,
+      Colors.lime,
+      Colors.yellow,
+      Colors.amber,
+      Colors.orange,
+      Colors.deepOrange,
+      Colors.brown,
+      Colors.grey,
+      Colors.blueGrey,
+    ];
+    
+    int hash = 0;
+    for (int i = 0; i < name.length; i++) {
+      hash = name.codeUnitAt(i) + ((hash << 5) - hash);
+    }
+    final int index = hash.abs() % colors.length;
+    return colors[index];
+  }
+
+  String _getInitials(String name) {
+    if (name.isEmpty) return '?';
+    if (name.length >= 2) {
+      return name.substring(0, 2).toUpperCase();
+    }
+    return name.toUpperCase();
+  }
 }
+
 // =========================================================================
 // 5. OFFENE AUFGABEN - NUR OHNE ZUWEISUNG + ZUWEISUNGSKNOPF
 // =========================================================================
@@ -942,31 +1114,44 @@ class OffeneAufgabenScreen extends StatelessWidget {
     return _SubScreenScaffold(
       title: l10n.openTasks,
       child: openTasks.isEmpty
-          ? const Center(child: Text("Keine offenen Aufgaben in dieser Gruppe"))
+          ? const Center(
+              child: Text(
+                "Keine offenen Aufgaben in dieser Gruppe",
+                style: TextStyle(color: Colors.grey),
+              ),
+            )
           : ListView(
               children: openTasks.map((task) => Column(
                 children: [
-                  _buildTaskTile(
-                    task.title,
-                    task.description,
-                    task.points,
-                    task.dueDate,
-                    false,
-                    false,
+                  _buildTaskCard(
+                    context,
+                    title: task.title,
+                    description: task.description,
+                    points: task.points,
+                    dueDate: task.dueDate,
+                    assignedUserId: task.assignedUserId,
+                    isCompleted: false,
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12.0),
-                    child: ElevatedButton.icon(
-                      onPressed: () => _assignTaskToMe(context, task.id!),
-                      icon: const Icon(Icons.person_add, size: 16),
-                      label: const Text('Mir zuweisen'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size(double.infinity, 36),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () => _assignTaskToMe(context, task.id!),
+                        icon: const Icon(Icons.person_add, size: 18),
+                        label: const Text('Mir zuweisen'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
                       ),
                     ),
                   ),
+                  const Divider(height: 20),
                 ],
               )).toList(),
             ),
@@ -983,7 +1168,6 @@ class OffeneAufgabenScreen extends StatelessWidget {
     }
     
     try {
-      // 🔥 HIER IST DER WICHTIGE CALL
       await context.read<TaskState>().assignTaskToUser(taskId, currentUserId);
       
       if (context.mounted) {
@@ -1008,7 +1192,7 @@ class OffeneAufgabenScreen extends StatelessWidget {
 }
 
 // =========================================================================
-// 6. ZUGEWIESENE AUFGABEN - NUR MIT ZUWEISUNG
+// 6. ZUGEWIESENE AUFGABEN - NUR MIT ZUWEISUNG + USER-NAME ANZEIGE
 // =========================================================================
 class ZugewieseneAufgabenScreen extends StatelessWidget {
   const ZugewieseneAufgabenScreen({super.key});
@@ -1030,15 +1214,21 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
     return _SubScreenScaffold(
       title: l10n.assignedTasks,
       child: assignedTasks.isEmpty
-          ? const Center(child: Text("Keine zugewiesenen Aufgaben in dieser Gruppe"))
+          ? const Center(
+              child: Text(
+                "Keine zugewiesenen Aufgaben in dieser Gruppe",
+                style: TextStyle(color: Colors.grey),
+              ),
+            )
           : ListView(
-              children: assignedTasks.map((task) => _buildTaskTile(
-                task.title,
-                task.description,
-                task.points,
-                task.dueDate,
-                true,
-                false,
+              children: assignedTasks.map((task) => _buildTaskCard(
+                context,
+                title: task.title,
+                description: task.description,
+                points: task.points,
+                dueDate: task.dueDate,
+                assignedUserId: task.assignedUserId,
+                isCompleted: false,
               )).toList(),
             ),
     );
@@ -1064,15 +1254,21 @@ class ErledigteAufgabenScreen extends StatelessWidget {
     return _SubScreenScaffold(
       title: l10n.closedTasks,
       child: completedTasks.isEmpty
-          ? const Center(child: Text("Keine erledigten Aufgaben in dieser Gruppe"))
+          ? const Center(
+              child: Text(
+                "Keine erledigten Aufgaben in dieser Gruppe",
+                style: TextStyle(color: Colors.grey),
+              ),
+            )
           : ListView(
-              children: completedTasks.map((task) => _buildTaskTile(
-                task.title,
-                task.description,
-                task.points,
-                task.dueDate,
-                task.assignedUserId != null,
-                true,
+              children: completedTasks.map((task) => _buildTaskCard(
+                context,
+                title: task.title,
+                description: task.description,
+                points: task.points,
+                dueDate: task.dueDate,
+                assignedUserId: task.assignedUserId,
+                isCompleted: true,
               )).toList(),
             ),
     );
@@ -1110,54 +1306,95 @@ class _SubScreenScaffold extends StatelessWidget {
   }
 }
 
-Widget _buildTaskTile(
-  String title,
-  String description,
-  int points,
-  DateTime dueDate,
-  bool isAssigned,
-  bool isCompleted,
-) {
+// =========================================================================
+// 9. TASK CARD - EINHEITLICHES DESIGN MIT USER-NAME UND AVATAR-FARBEN
+// =========================================================================
+Widget _buildTaskCard(
+  BuildContext context,
+  {
+  required String title,
+  required String description,
+  required int points,
+  required DateTime dueDate,
+  required String? assignedUserId,
+  required bool isCompleted,
+}) {
+  final userState = Provider.of<UserState>(context, listen: false);
+  
+  String assignedUserName = '';
+  Color avatarColor = Colors.grey;
+  
+  if (assignedUserId != null && assignedUserId.isNotEmpty) {
+    try {
+      final user = userState.users.firstWhere(
+        (u) => u.id == assignedUserId,
+        orElse: () => AppUser(
+          id: assignedUserId,
+          name: assignedUserId,
+          points: 0,
+          taskIds: [],
+        ),
+      );
+      assignedUserName = user.name;
+      avatarColor = _getAvatarColor(user.name);
+    } catch (e) {
+      assignedUserName = assignedUserId;
+    }
+  }
+
+  final bool isAssigned = assignedUserId != null && assignedUserId.isNotEmpty;
+
   return Card(
-    margin: const EdgeInsets.only(bottom: 10),
+    margin: const EdgeInsets.only(bottom: 8),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+      side: BorderSide(
+        color: isCompleted 
+            ? Colors.green.shade300 
+            : isAssigned 
+                ? Colors.blue.shade300 
+                : Colors.grey.shade300,
+        width: 1,
+      ),
+    ),
     child: Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: isCompleted 
-            ? Colors.green[50] 
+            ? Colors.green.shade50 
             : isAssigned 
-                ? Colors.blue[50] 
-                : Colors.grey[50],
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: isCompleted 
-              ? Colors.green 
-              : isAssigned 
-                  ? Colors.blue 
-                  : Colors.grey[300]!,
-          width: 1,
-        ),
+                ? Colors.blue.shade50 
+                : Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            backgroundColor: isCompleted 
-                ? Colors.green 
-                : isAssigned 
-                    ? Colors.blue 
-                    : Colors.grey,
-            radius: 16,
-            child: Icon(
-              isCompleted 
-                  ? Icons.check 
-                  : isAssigned 
-                      ? Icons.person 
-                      : Icons.pending,
-              color: Colors.white,
-              size: 16,
+          if (isAssigned) ...[
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: avatarColor,
+              child: Text(
+                _getInitials(assignedUserName),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 12,
+                ),
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
+          ] else ...[
+            CircleAvatar(
+              backgroundColor: Colors.grey,
+              radius: 18,
+              child: Icon(
+                Icons.pending,
+                color: Colors.white,
+                size: 20,
+              ),
+            ),
+          ],
+          const SizedBox(width: 14),
+          
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1167,51 +1404,92 @@ Widget _buildTaskTile(
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     decoration: isCompleted ? TextDecoration.lineThrough : null,
-                    color: isCompleted ? Colors.grey[600] : Colors.black,
+                    color: isCompleted ? Colors.grey.shade600 : Colors.black87,
+                    fontSize: 16,
                   ),
                 ),
                 if (description.isNotEmpty)
-                  Text(
-                    description,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                      decoration: isCompleted ? TextDecoration.lineThrough : null,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(
+                      description,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey.shade600,
+                        decoration: isCompleted ? TextDecoration.lineThrough : null,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
-                Row(
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 4,
                   children: [
-                    Icon(Icons.calendar_today, size: 12, color: Colors.grey[600]),
-                    const SizedBox(width: 4),
-                    Text(
-                      '${dueDate.day}.${dueDate.month}.${dueDate.year}',
-                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.calendar_today, size: 14, color: Colors.grey.shade600),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${dueDate.day}.${dueDate.month}.${dueDate.year}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                    Icon(Icons.star, size: 12, color: Colors.amber),
-                    const SizedBox(width: 4),
-                    Text(
-                      '$points Pkt',
-                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.star, size: 14, color: Colors.amber.shade700),
+                        const SizedBox(width: 4),
+                        Text(
+                          '$points Pkt',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.amber.shade700,
+                          ),
+                        ),
+                      ],
                     ),
                     if (isAssigned && !isCompleted) ...[
-                      const SizedBox(width: 12),
-                      Icon(Icons.person, size: 12, color: Colors.blue),
-                      const SizedBox(width: 4),
-                      Text(
-                        'Zugewiesen',
-                        style: TextStyle(fontSize: 12, color: Colors.blue),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.person, size: 14, color: Colors.blue.shade700),
+                          const SizedBox(width: 4),
+                          Text(
+                            assignedUserName.isNotEmpty ? assignedUserName : 'Zugewiesen',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.blue.shade700,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                     if (isCompleted) ...[
-                      const SizedBox(width: 12),
-                      Icon(Icons.check_circle, size: 12, color: Colors.green),
-                      const SizedBox(width: 4),
-                      Text(
-                        'Erledigt',
-                        style: TextStyle(fontSize: 12, color: Colors.green),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.green.shade100,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          assignedUserName.isNotEmpty 
+                              ? '✅ $assignedUserName' 
+                              : '✅ Erledigt',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Colors.green.shade700,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                       ),
                     ],
                   ],
@@ -1219,17 +1497,53 @@ Widget _buildTaskTile(
               ],
             ),
           ),
-          Chip(
-            label: Text('$points Pkt'),
-            backgroundColor: isCompleted 
-                ? Colors.green[100] 
-                : isAssigned 
-                    ? Colors.blue[100] 
-                    : Colors.grey[200],
-            labelStyle: const TextStyle(fontSize: 11),
-          ),
         ],
       ),
     ),
   );
+}
+
+// ========================================================================
+// HELPER: AVATAR FARBE (gleiche wie bei Mitgliedern)
+// ========================================================================
+Color _getAvatarColor(String name) {
+  final List<Color> colors = [
+    Colors.red,
+    Colors.pink,
+    Colors.purple,
+    Colors.deepPurple,
+    Colors.indigo,
+    Colors.blue,
+    Colors.lightBlue,
+    Colors.cyan,
+    Colors.teal,
+    Colors.green,
+    Colors.lightGreen,
+    Colors.lime,
+    Colors.yellow,
+    Colors.amber,
+    Colors.orange,
+    Colors.deepOrange,
+    Colors.brown,
+    Colors.grey,
+    Colors.blueGrey,
+  ];
+  
+  int hash = 0;
+  for (int i = 0; i < name.length; i++) {
+    hash = name.codeUnitAt(i) + ((hash << 5) - hash);
+  }
+  final int index = hash.abs() % colors.length;
+  return colors[index];
+}
+
+// ========================================================================
+// HELPER: ERSTE 2 BUCHSTABEN
+// ========================================================================
+String _getInitials(String name) {
+  if (name.isEmpty) return '?';
+  if (name.length >= 2) {
+    return name.substring(0, 2).toUpperCase();
+  }
+  return name.toUpperCase();
 }

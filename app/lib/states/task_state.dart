@@ -8,6 +8,8 @@ class TaskState extends ChangeNotifier {
       : _taskRepository = taskRepository;
 
   final TaskRepository _taskRepository;
+  String? _currentGroupId;
+  bool _isListening = false;
 
   List<Task> get tasks => _taskRepository.getTasks();
 
@@ -21,24 +23,30 @@ class TaskState extends ChangeNotifier {
 
   Future<void> addTask(Task task) async {
     await _taskRepository.addTask(task);
-    notifyListeners();
   }
 
+  // 🔥 Tasks mit Echtzeit-Stream laden
   Future<void> loadTasksForGroup(String groupId) async {
-    await _taskRepository.loadTasksForGroup(groupId);
-    notifyListeners();
+    if (_currentGroupId == groupId && _isListening) return;
+    
+    _currentGroupId = groupId;
+    _isListening = true;
+    
+    _taskRepository.watchTasksForGroup(groupId).listen((tasks) {
+      notifyListeners();
+    });
   }
 
   bool _hasLoaded = false;
 
   Future<void> loadTasksForGroupOnce(String groupId) async {
-    if (_hasLoaded) return;
+     if (_hasLoaded) return;
     _hasLoaded = true;
     await loadTasksForGroup(groupId);
   }
 
-    // Aufgabe einem User zuweisen
-  Future<void> assignTaskToUser(String taskId, String userId) async {
+  // Aufgabe einem User zuweisen
+ Future<void> assignTaskToUser(String taskId, String userId) async {
     await _taskRepository.assignTaskToUser(taskId, userId);
     
     // 🔥 Lokale Liste manuell aktualisieren
@@ -49,5 +57,32 @@ class TaskState extends ChangeNotifier {
       tasks[index] = updatedTask;
     }
     notifyListeners();
+ }
+
+  // ===== METHODEN FÜR USER-TASKS =====
+
+  List<Task> getTasksForUser(String userId) {
+    return tasks.where((task) => task.assignedUserId == userId).toList();
+  }
+
+  List<Task> getOpenTasksForUser(String userId) {
+    return tasks.where((task) => 
+      task.assignedUserId == userId && 
+      !task.isCompleted
+    ).toList();
+  }
+
+  List<Task> getCompletedTasksForUser(String userId) {
+    return tasks.where((task) => 
+      task.assignedUserId == userId && 
+      task.isCompleted
+    ).toList();
+  }
+
+  List<Task> getUnassignedTasksForUser(String userId, String groupId) {
+    return tasks.where((task) => 
+      task.groupId == groupId && 
+      task.assignedUserId == null
+    ).toList();
   }
 }

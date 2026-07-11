@@ -6,18 +6,26 @@ class TaskRepository {
       : _firestoreService = firestoreService;
 
   final FirestoreService _firestoreService;
-
   final List<Task> _tasks = [];
 
   List<Task> getTasks() {
     return _tasks;
   }
 
-  Future<void> addTask(Task task) async {
-    final firestoreId = await _firestoreService.createTask(task);
-  _tasks.add(task.copyWith(id: firestoreId));
+  // 🔥 Stream für Echtzeit-Updates
+  Stream<List<Task>> watchTasksForGroup(String groupId) {
+    return _firestoreService.watchTasksForGroup(groupId).map((docs) {
+      final tasks = docs.map((doc) => Task.fromMap(doc.id, doc.data())).toList();
+      _tasks.clear();
+      _tasks.addAll(tasks);
+      return _tasks;
+    });
   }
 
+  Future<void> addTask(Task task) async {
+    await _firestoreService.createTask(task);
+
+  }
   Future<void> loadTasksForGroup(String groupId) async {
     final taskDocuments = await _firestoreService.getTasksForGroup(groupId);
     final tasks = taskDocuments.map((doc) => Task.fromMap(doc.id, doc.data())).toList();
@@ -25,7 +33,6 @@ class TaskRepository {
     _tasks.addAll(tasks);
   }
 
-  
   Future<void> assignTaskToUser(String taskId, String userId) async {
     await _firestoreService.assignTaskToUser(taskId, userId);
   }

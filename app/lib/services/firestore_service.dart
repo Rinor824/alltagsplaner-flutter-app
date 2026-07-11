@@ -140,4 +140,14 @@ class FirestoreService {
       return Group.fromMap(doc.id, doc.data());
     });
   }
+    // 🔥 Stream für Tasks einer Gruppe (Echtzeit)
+  Stream<List<QueryDocumentSnapshot<Map<String, dynamic>>>> watchTasksForGroup(
+    String groupId,
+  ) {
+    return _tasks
+        .where('groupId', isEqualTo: groupId)
+        .orderBy('dueDate')
+        .snapshots()
+        .map((snapshot) => snapshot.docs);
+  }
 }
