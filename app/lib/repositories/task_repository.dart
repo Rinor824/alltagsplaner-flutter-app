@@ -36,4 +36,8 @@ class TaskRepository {
   Future<void> assignTaskToUser(String taskId, String userId) async {
     await _firestoreService.assignTaskToUser(taskId, userId);
   }
+    // 🔥 NEU: Task als erledigt markieren + Punkte hinzufügen
+  Future<void> markTaskAsCompleted(String taskId, String userId, int points) async {
+    await _firestoreService.markTaskAsCompleted(taskId, userId, points);
+  }
 }

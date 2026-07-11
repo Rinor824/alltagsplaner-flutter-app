@@ -609,7 +609,6 @@ class MitgliederScreen extends StatelessWidget {
                           context: context,
                           rank: rank,
                           user: user,
-                          points: user.points,
                           completedTasks: completedTasks,
                           openTasks: openTasks,
                           totalTasks: totalTasks,
@@ -895,11 +894,13 @@ class MitgliederScreen extends StatelessWidget {
     );
   }
 
+  // ========================================================================
+  // MITGLIEDER-ZEILE - OHNE HIGHLIGHTING
+  // ========================================================================
   Widget _buildMemberRow({
     required BuildContext context,
     required int rank,
     required AppUser user,
-    required int points,
     required int completedTasks,
     required int openTasks,
     required int totalTasks,
@@ -912,40 +913,36 @@ class MitgliederScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
         decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(
-              color: rank <= 3 ? Colors.amber.shade200 : const Color(0xFFEFEFEF),
-              width: rank <= 3 ? 2 : 1,
+            bottom: const BorderSide(
+              color: Color(0xFFEFEFEF),
+              width: 1,
             ),
           ),
-          color: rank == 1 
-              ? Colors.amber.shade50 
-              : rank == 2 
-                  ? Colors.grey.shade50 
-                  : rank == 3 
-                      ? Colors.brown.shade50 
-                      : null,
         ),
         child: Row(
           children: [
+            // Rang
             Container(
               width: 28,
               height: 28,
-              decoration: BoxDecoration(
-                color: rank <= 3 ? Colors.amber.shade100 : Colors.grey[200],
+              decoration: const BoxDecoration(
+                color: Colors.grey,
                 shape: BoxShape.circle,
               ),
               child: Center(
                 child: Text(
                   '$rank',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: rank <= 3 ? Colors.amber.shade800 : Colors.black54,
+                    color: Colors.white,
                     fontSize: 14,
                   ),
                 ),
               ),
             ),
             const SizedBox(width: 12),
+            
+            // Avatar
             CircleAvatar(
               radius: 20,
               backgroundColor: avatarColor,
@@ -959,14 +956,16 @@ class MitgliederScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
+            
+            // Name + ID + Statistik
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     user.name,
-                    style: TextStyle(
-                      fontWeight: rank <= 3 ? FontWeight.bold : FontWeight.normal,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.normal,
                       fontSize: 16,
                       color: Colors.black,
                     ),
@@ -1030,27 +1029,15 @@ class MitgliederScreen extends StatelessWidget {
                 ],
               ),
             ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: rank <= 3 ? Colors.amber.shade100 : Colors.grey.shade200,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '$points Pkt',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: rank <= 3 ? Colors.amber.shade800 : Colors.black54,
-                  fontSize: 14,
-                ),
-              ),
-            ),
           ],
         ),
       ),
     );
   }
 
+  // ========================================================================
+  // HELPER: AVATAR FARBE
+  // ========================================================================
   Color _getAvatarColor(String name) {
     final List<Color> colors = [
       Colors.red,
@@ -1082,6 +1069,9 @@ class MitgliederScreen extends StatelessWidget {
     return colors[index];
   }
 
+  // ========================================================================
+  // HELPER: ERSTE 2 BUCHSTABEN
+  // ========================================================================
   String _getInitials(String name) {
     if (name.isEmpty) return '?';
     if (name.length >= 2) {
@@ -1192,7 +1182,7 @@ class OffeneAufgabenScreen extends StatelessWidget {
 }
 
 // =========================================================================
-// 6. ZUGEWIESENE AUFGABEN - NUR MIT ZUWEISUNG + USER-NAME ANZEIGE
+// 6. ZUGEWIESENE AUFGABEN - NUR MIT ZUWEISUNG + ERLEDIGEN BUTTON
 // =========================================================================
 class ZugewieseneAufgabenScreen extends StatelessWidget {
   const ZugewieseneAufgabenScreen({super.key});
@@ -1221,20 +1211,89 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
               ),
             )
           : ListView(
-              children: assignedTasks.map((task) => _buildTaskCard(
-                context,
-                title: task.title,
-                description: task.description,
-                points: task.points,
-                dueDate: task.dueDate,
-                assignedUserId: task.assignedUserId,
-                isCompleted: false,
+              children: assignedTasks.map((task) => Column(
+                children: [
+                  _buildTaskCard(
+                    context,
+                    title: task.title,
+                    description: task.description,
+                    points: task.points,
+                    dueDate: task.dueDate,
+                    assignedUserId: task.assignedUserId,
+                    isCompleted: false,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12.0),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () => _completeTask(context, task.id!, task.points),
+                        icon: const Icon(Icons.check, size: 18),
+                        label: Text('Task erledigen (+${task.points} Pkt)'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 20),
+                ],
               )).toList(),
             ),
     );
   }
-}
 
+  Future<void> _completeTask(BuildContext context, String taskId, int points) async {
+    try {
+      final taskState = context.read<TaskState>();
+      
+      // 🔥 Hole die Aufgabe mit der richtigen assignedUserId
+      final task = taskState.tasks.firstWhere((t) => t.id == taskId);
+      final assignedUserId = task.assignedUserId;
+      
+      if (assignedUserId == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Keine zugewiesene Person gefunden')),
+        );
+        return;
+      }
+      
+      // 🔥 Punkte gehen an assignedUserId (die Person, für die die Aufgabe ist)
+      await taskState.completeTask(taskId, assignedUserId, points);
+      
+      if (context.mounted) {
+        final userName = _getUserName(context, assignedUserId);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Task erledigt! +$points Punkte an $userName! 🎉'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Fehler: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  // 🔥 Hilfsmethode: User-Name aus ID holen
+  String _getUserName(BuildContext context, String userId) {
+    final userState = context.read<UserState>();
+    final user = userState.getUserById(userId);
+    return user?.name ?? userId;
+  }
+}
 // =========================================================================
 // 7. ERLEDIGTE AUFGABEN
 // =========================================================================

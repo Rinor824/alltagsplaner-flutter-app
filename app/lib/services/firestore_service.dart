@@ -81,12 +81,18 @@ class FirestoreService {
     return snapshot.docs;
   }
 
-  Future<void> markTaskAsCompleted(String taskId) async {
-    await _tasks.doc(taskId).update({
-      'isCompleted': true,
-      'completedAt': FieldValue.serverTimestamp(),
-    });
-  }
+ // firestore_service.dart
+Future<void> markTaskAsCompleted(String taskId, String userId, int points) async {
+  await _tasks.doc(taskId).update({
+    'isCompleted': true,
+    'completedAt': FieldValue.serverTimestamp(),
+  });
+  
+  // 🔥 Punkte gehen an userId (das ist assignedUserId)
+  await _users.doc(userId).update({
+    'points': FieldValue.increment(points),
+  });
+}
   
   // Alle Users als Stream (Echtzeit)
   Stream<List<AppUser>> getUsersStream() {

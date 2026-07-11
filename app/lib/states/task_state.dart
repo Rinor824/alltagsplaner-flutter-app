@@ -61,7 +61,7 @@ class TaskState extends ChangeNotifier {
  Future<void> assignTaskToUser(String taskId, String userId) async {
     await _taskRepository.assignTaskToUser(taskId, userId);
     
-    // 🔥 Lokale Liste manuell aktualisieren
+  
     final tasks = _taskRepository.getTasks();
     final index = tasks.indexWhere((task) => task.id == taskId);
     if (index != -1) {
@@ -96,5 +96,18 @@ class TaskState extends ChangeNotifier {
       task.groupId == groupId && 
       task.assignedUserId == null
     ).toList();
+  }
+    // 🔥 NEU: Task als erledigt markieren + Punkte zum User addieren
+  Future<void> completeTask(String taskId, String userId, int points) async {
+    await _taskRepository.markTaskAsCompleted(taskId, userId, points);
+    
+    // 🔥 Lokale Liste aktualisieren (für UI-Update)
+    final tasks = _taskRepository.getTasks();
+    final index = tasks.indexWhere((task) => task.id == taskId);
+    if (index != -1) {
+      final updatedTask = tasks[index].copyWith(isCompleted: true);
+      tasks[index] = updatedTask;
+    }
+    notifyListeners();
   }
 }
