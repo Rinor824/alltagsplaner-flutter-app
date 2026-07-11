@@ -29,8 +29,18 @@ Future<AppUser?> getUser(String userId) async {
   return AppUser.fromMap(document.id, document.data()!);
 }
 
+Future<List<AppUser>> getUsersByIds(List<String> userIds) async {
+  final users = <AppUser>[];
+  for (final id in userIds) {
+    final user = await getUser(id);
+    if (user != null) {
+      users.add(user);
+    }
+  }
+  return users;
+}
   
- Future<String> createGroup(Group group) async {
+Future<String> createGroup(Group group) async {
   final document = await _groups.add(group.toMap());
   return document.id;
 }

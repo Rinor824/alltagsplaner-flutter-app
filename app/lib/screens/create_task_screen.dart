@@ -92,7 +92,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final groupMembers = context.watch<GroupState>().group?.memberIds ?? [];
+    final groupMembers = context.watch<GroupState>().members;
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
@@ -172,9 +172,9 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       value: null,
                       child: Text(l10n.nobody),
                     ),
-                    ...groupMembers.map((memberId) => DropdownMenuItem<String?>(
-                      value: memberId,
-                      child: Text(memberId),
+                    ...groupMembers.map((member) => DropdownMenuItem<String?>(
+                      value: member.id,
+                      child: Text(member.name),
                     )),
                   ],
                   onChanged: (value) => setState(() => _assignedUserId = value),
