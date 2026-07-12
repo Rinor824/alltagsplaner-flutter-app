@@ -7,6 +7,7 @@ import '../states/group_state.dart';
 import '../states/user_state.dart';
 import '../widgets/sub_screen_scaffold.dart';
 import '../widgets/task_card_widget.dart';
+import '../services/notification_service.dart';
 
 class ZugewieseneAufgabenScreen extends StatelessWidget {
   const ZugewieseneAufgabenScreen({super.key});
@@ -22,7 +23,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
         .where((task) => 
           task.groupId == groupId &&
           task.assignedUserId != null &&
-          groupMembers.contains(task.assignedUserId) &&  
+          groupMembers.contains(task.assignedUserId) &&
           !task.isCompleted
         )
         .toList();
@@ -49,21 +50,46 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12.0),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton.icon(
-                        onPressed: () => _completeTask(context, task.id!, task.points),
-                        icon: const Icon(Icons.check, size: 18),
-                        label: Text('Task erledigen (+${task.points} Pkt)'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                    child: Row(
+                      children: [
+                        // "Task erledigen" Button
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () => _completeTask(context, task.id!, task.points),
+                            icon: const Icon(Icons.check, size: 18),
+                            label: Text('Task erledigen (+${task.points} Pkt)'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.green,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                        const SizedBox(width: 8),
+                        // 🔥 "Erinnern" Button
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () => _sendReminder(
+                              context,
+                              task.title,
+                              task.assignedUserId!,
+                            ),
+                            icon: const Icon(Icons.notifications_active, size: 18),
+                            label: const Text('🔔 Erinnern'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.orange,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const Divider(height: 20),
@@ -93,6 +119,53 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Task erledigt! +$points Punkte an $userName! 🎉'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Fehler: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  // 🔥 KORRIGIERT: Auch sich selbst erinnern erlaubt
+  Future<void> _sendReminder(BuildContext context, String taskTitle, String assignedUserId) async {
+    try {
+      final userState = context.read<UserState>();
+      final currentUserId = userState.user?.id;
+      
+      if (currentUserId == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Kein Benutzer eingeloggt')),
+        );
+        return;
+      }
+
+      // ✅ Selbst-Erinnerung ist jetzt erlaubt!
+      // Keine Prüfung mehr auf self-reminder
+
+      await NotificationService.sendReminderNotification(
+        taskTitle: taskTitle,
+        receiverUserId: assignedUserId,
+        senderUserId: currentUserId,
+        userState: userState,
+      );
+
+      if (context.mounted) {
+        final assignedUser = userState.users.firstWhere(
+          (u) => u.id == assignedUserId,
+          orElse: () => throw Exception('User nicht gefunden'),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('✅ Erinnerung an ${assignedUser.name} gesendet!'),
             backgroundColor: Colors.green,
           ),
         );

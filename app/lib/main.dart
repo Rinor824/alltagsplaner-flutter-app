@@ -1,4 +1,5 @@
 import 'package:alltagsplaner/navigation.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -13,6 +14,7 @@ import 'firebase_options.dart';
 import 'services/firestore_service.dart';
 import 'repositories/user_repository.dart';
 import 'states/user_state.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +22,11 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  // 🔥 NUR auf Android/iOS, nicht im Web
+  if (!kIsWeb) {
+    await NotificationService.initialize();
+  }
 
   final settingsState = SettingsState();
   await settingsState.loadSettings();
@@ -32,7 +39,7 @@ void main() async {
         ),
         Provider<TaskRepository>(
           create: (context) => TaskRepository(
-            firestoreService: context.read<FirestoreService>()
+            firestoreService: context.read<FirestoreService>(),
           ),
         ),
         ChangeNotifierProvider<TaskState>(
@@ -76,6 +83,13 @@ class AlltagsplanerApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final settingsState = context.watch<SettingsState>();
 
+    // 🔥 NUR auf Android/iOS, nicht im Web
+    if (!kIsWeb) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _scheduleDailyReminder(context);
+      });
+    }
+
     return MaterialApp(
       title: 'WG-Planner',
       debugShowCheckedModeBanner: false,
@@ -98,5 +112,21 @@ class AlltagsplanerApp extends StatelessWidget {
       ),
       home: const MainNavigation(),
     );
+  }
+
+  void _scheduleDailyReminder(BuildContext context) {
+    try {
+      final taskState = context.read<TaskState>();
+      final userState = context.read<UserState>();
+      
+      if (userState.user != null) {
+        NotificationService.scheduleDailyTasksReminder(
+          taskState: taskState,
+          userState: userState,
+        );
+      }
+    } catch (e) {
+      debugPrint('Fehler beim Planen der Benachrichtigung: $e');
+    }
   }
 }
