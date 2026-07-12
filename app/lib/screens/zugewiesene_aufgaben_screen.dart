@@ -94,7 +94,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          // 🔥 "Erinnern" Button (hart, kein l10n)
+                          // Hier ist noch mit Hartem Text
                           Expanded(
                             child: ElevatedButton.icon(
                               onPressed: () => _sendReminder(
@@ -132,7 +132,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
     );
   }
 
-  // "Task erledigen" Methode (mit l10n)
+
   Future<void> _completeTask(
     BuildContext context,
     String taskId,
@@ -204,7 +204,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
     }
   }
 
-  // 🔥 "Erinnern" Methode (OHNE l10n – harte Texte)
+  // Hier ist noch mit Hartem Text
   Future<void> _sendReminder(
     BuildContext context,
     String taskTitle,
@@ -223,7 +223,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
         return;
       }
 
-      // ✅ Selbst-Erinnerung ist erlaubt!
+ 
       await NotificationService.sendReminderNotification(
         taskTitle: taskTitle,
         receiverUserId: assignedUserId,
