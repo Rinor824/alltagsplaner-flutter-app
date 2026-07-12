@@ -16,6 +16,7 @@ class AppColors {
 
   static const success = Color(0xFF7BAE7F);
   static const warning = Color(0xFFFFB84D);
+  static const danger = Color(0xFFE57373);
 
   static const pointsBackground = Color(0xFFFFE7B8);
   static const pointsText = Color(0xFF8A5A00);

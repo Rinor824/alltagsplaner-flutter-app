@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../models/group.dart';
 import '../states/group_state.dart';
 import '../states/user_state.dart';
+import '../core/app_theme.dart';
 
 class CreateGroupScreen extends StatefulWidget {
   const CreateGroupScreen({super.key});
@@ -71,20 +72,20 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F8F8),
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: Navigator.of(context).canPop()
             ? IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.black),
+                icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
                 onPressed: () => Navigator.of(context).pop(),
               )
             : null,
         title: Text(
           l10n.newGroup,
           style: const TextStyle(
-            color: Colors.black,
+            color: AppColors.textPrimary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -92,7 +93,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
           child: Container(
-            color: Colors.grey[300],
+            color: AppColors.border,
             height: 1.0,
           ),
         ),
@@ -110,10 +111,10 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                     controller: _nameController,
                     decoration: InputDecoration(
                       hintText: l10n.name,
-                      hintStyle: const TextStyle(color: Colors.grey),
+                      hintStyle: const TextStyle(color: AppColors.textSecondary),
                       enabledBorder: const UnderlineInputBorder(
                         borderSide: BorderSide(
-                          color: Colors.grey,
+                          color: AppColors.textSecondary,
                           width: 0.5,
                         ),
                       ),
@@ -136,17 +137,17 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                       Navigator.of(context).pop();
                     }
                   },
-                  backgroundColor: Colors.red[400],
+                  backgroundColor: AppColors.danger ,
                   elevation: 0,
-                  child: const Icon(Icons.close, color: Colors.black),
+                  child: const Icon(Icons.close, color: AppColors.textPrimary),
                 ),
                 const SizedBox(width: 16),
                 FloatingActionButton(
                   heroTag: 'saveGroup',
                   onPressed: _saveGroup,
-                  backgroundColor: Colors.green[400],
+                  backgroundColor: AppColors.success,
                   elevation: 0,
-                  child: const Icon(Icons.check, color: Colors.black),
+                  child: const Icon(Icons.check, color: AppColors.textPrimary),
                 ),
               ],
             ),
