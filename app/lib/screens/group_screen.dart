@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import 'create_task_screen.dart';
 import '../states/task_state.dart';
@@ -109,17 +110,17 @@ class AufgabenUebersichtScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color greenColor = Color(0xFF67B26F);
-    const Color greyColor = Color(0xFFD9D9D9);
+    const Color greenColor = AppColors.success;
+    const Color greyColor = AppColors.border;
     final l10n = AppLocalizations.of(context)!;
     final userState = context.watch<UserState>();
     final userName = userState.user?.name ?? 'Benutzer';
     final userId = userState.user?.id ?? '';
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.surface,
         elevation: 0,
         titleSpacing: 0,
         title: Row(
@@ -247,7 +248,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                       radius: 30,
                       backgroundColor: greenColor,
                       child: IconButton(
-                        icon: const Icon(Icons.add, color: Colors.black, size: 30),
+                        icon: Icon(Icons.add, color: AppColors.textPrimary, size: 30),
                         onPressed: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(builder: (_) => const CreateTaskScreen()),
@@ -281,7 +282,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
           width: 220,
           decoration: BoxDecoration(
             color: greyColor,
-            border: Border.all(color: Colors.black),
+            border: Border.all(color: AppColors.textPrimary),
           ),
           child: FractionallySizedBox(
             alignment: Alignment.centerLeft,
@@ -293,7 +294,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                       child: Text(
                         '${(progress * 100).round()}%',
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.surface,
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
@@ -306,7 +307,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           '$totalPoints / $maxPoints Punkte • $completedTasks / $totalTasks Aufgaben erledigt',
-          style: const TextStyle(color: Colors.black, fontSize: 14),
+          style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
         ),
         if (maxPoints > 0) ...[
           const SizedBox(height: 4),
@@ -324,7 +325,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
           const Text(
             'Noch keine Aufgaben in dieser Gruppe',
             style: TextStyle(
-              color: Colors.grey,
+              color: AppColors.textSecondary,
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
@@ -343,14 +344,14 @@ class AufgabenUebersichtScreen extends StatelessWidget {
           height: 50,
           padding: const EdgeInsets.symmetric(horizontal: 15),
           decoration: BoxDecoration(
-            color: const Color(0xFFFBFBFB),
-            border: Border.all(color: const Color(0xFFD9D9D9), width: 1.0),
+            color: AppColors.surface,
+            border: Border.all(color: AppColors.border, width: 1.0),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title, style: const TextStyle(fontSize: 16, color: Colors.black)),
-              const Icon(Icons.chevron_right, color: Colors.black),
+              Text(title, style: TextStyle(fontSize: 16, color: AppColors.textPrimary)),
+              Icon(Icons.chevron_right, color: AppColors.textPrimary),
             ],
           ),
         ),
@@ -385,7 +386,7 @@ class RankingScreen extends StatelessWidget {
           ? const Center(
               child: Text(
                 "Keine Mitglieder in dieser Gruppe",
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color:  AppColors.textSecondary),
               ),
             )
           : ListView(
@@ -542,7 +543,7 @@ class MitgliederScreen extends StatelessWidget {
       ..sort((a, b) => b.points.compareTo(a.points));
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -552,28 +553,28 @@ class MitgliederScreen extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: AppColors.textPrimary,
               ),
             ),
             Text(
               'ID: $groupId',
               style: const TextStyle(
                 fontSize: 11,
-                color: Colors.grey,
+                color: AppColors.textSecondary,
                 fontWeight: FontWeight.normal,
               ),
             ),
           ],
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: const Color(0xFFD9D9D9), height: 1.0),
+          child: Container(color: AppColors.border, height: 1.0),
         ),
       ),
       body: Padding(
@@ -582,7 +583,7 @@ class MitgliederScreen extends StatelessWidget {
             ? const Center(
                 child: Text(
                   "Keine Mitglieder in dieser Gruppe",
-                  style: TextStyle(color: Colors.grey),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
               )
             : Column(
@@ -681,14 +682,14 @@ class MitgliederScreen extends StatelessWidget {
                         ? const Center(
                             child: Text(
                               'Alle User sind bereits in dieser Gruppe',
-                              style: TextStyle(color: Colors.grey),
+                              style: TextStyle(color: AppColors.textSecondary),
                             ),
                           )
                         : filteredUsers.isEmpty
                             ? const Center(
                                 child: Text(
                                   'Keine User gefunden',
-                                  style: TextStyle(color: Colors.grey),
+                                  style: TextStyle(color: AppColors.textSecondary),
                                 ),
                               )
                             : ListView.builder(
@@ -806,7 +807,7 @@ class MitgliederScreen extends StatelessWidget {
                       SizedBox(height: 8),
                       Text(
                         'Keine Aufgaben zugewiesen',
-                        style: TextStyle(color: Colors.grey),
+                        style: TextStyle(color:  AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -1107,7 +1108,7 @@ class OffeneAufgabenScreen extends StatelessWidget {
           ? const Center(
               child: Text(
                 "Keine offenen Aufgaben in dieser Gruppe",
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: AppColors.textSecondary),
               ),
             )
           : ListView(
@@ -1207,7 +1208,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
           ? const Center(
               child: Text(
                 "Keine zugewiesenen Aufgaben in dieser Gruppe",
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: AppColors.textSecondary),
               ),
             )
           : ListView(
@@ -1316,7 +1317,7 @@ class ErledigteAufgabenScreen extends StatelessWidget {
           ? const Center(
               child: Text(
                 "Keine erledigten Aufgaben in dieser Gruppe",
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: AppColors.textSecondary),
               ),
             )
           : ListView(
@@ -1346,18 +1347,18 @@ class _SubScreenScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text(title, style: const TextStyle(color: Colors.black)),
-        backgroundColor: Colors.white,
+        title: Text(title, style: TextStyle(color: AppColors.textPrimary)),
+        backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: const Color(0xFFD9D9D9), height: 1.0),
+          child: Container(color: AppColors.border, height: 1.0),
         ),
       ),
       body: Padding(padding: const EdgeInsets.all(20.0), child: child),
