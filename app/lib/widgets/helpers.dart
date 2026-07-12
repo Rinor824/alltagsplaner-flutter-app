@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-// ========================================================================
-// HELPER: AVATAR FARBE
-// ========================================================================
+
 Color getAvatarColor(String name) {
   final List<Color> colors = [
     Colors.red,
@@ -34,9 +32,7 @@ Color getAvatarColor(String name) {
   return colors[index];
 }
 
-// ========================================================================
-// HELPER: ERSTE 2 BUCHSTABEN
-// ========================================================================
+
 String getInitials(String name) {
   if (name.isEmpty) return '?';
   if (name.length >= 2) {
