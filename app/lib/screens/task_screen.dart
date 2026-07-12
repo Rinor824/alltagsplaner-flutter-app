@@ -18,7 +18,6 @@ class TaskScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
     final task = context.watch<TaskState>().taskById(taskId);
     final users = context.watch<UserState>().users;
 
@@ -26,6 +25,7 @@ class TaskScreen extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
+          backgroundColor: AppColors.background,
           title: const Text('Aufgabe'),
         ),
         body: const Center(
@@ -114,11 +114,24 @@ class TaskScreen extends StatelessWidget {
                     color: AppColors.primaryDark,
                     icon: const Icon(Icons.edit_note),
                     onPressed: () {
+                      final id = task.id;
+
+                      if (id == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Die Aufgabe hat keine gültige ID.',
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (_) => CreateTaskScreen(
-                            taskId: task.id,
+                            taskId: id,
                           ),
                         ),
                       );
@@ -126,13 +139,77 @@ class TaskScreen extends StatelessWidget {
                   ),
                   IconButton(
                     iconSize: 56,
-                    tooltip: 'Als erledigt markieren',
+                    tooltip: task.isCompleted
+                        ? 'Aufgabe bereits erledigt'
+                        : 'Als erledigt markieren',
                     color: AppColors.success,
                     icon: const Icon(Icons.check),
                     onPressed: task.isCompleted
                         ? null
-                        : () {
-                            Navigator.pop(context);
+                        : () async {
+                            final id = task.id;
+                            final assignedUserId = task.assignedUserId;
+
+                            if (id == null) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Die Aufgabe hat keine gültige ID.',
+                                  ),
+                                ),
+                              );
+                              return;
+                            }
+
+                            if (assignedUserId == null) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Die Aufgabe ist keinem Nutzer zugewiesen.',
+                                  ),
+                                ),
+                              );
+                              return;
+                            }
+
+                            try {
+                              await context.read<TaskState>().completeTask(
+                                    id,
+                                    assignedUserId,
+                                    task.points,
+                                  );
+
+                              if (!context.mounted) {
+                                return;
+                              }
+
+                              final messenger =
+                                  ScaffoldMessenger.of(context);
+
+                              Navigator.of(context).pop();
+
+                              messenger.showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Aufgabe erledigt. '
+                                    '${task.points} Punkte wurden gutgeschrieben.',
+                                  ),
+                                ),
+                              );
+                            } catch (error) {
+                              if (!context.mounted) {
+                                return;
+                              }
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Aufgabe konnte nicht abgeschlossen werden: '
+                                    '$error',
+                                  ),
+                                ),
+                              );
+                            }
                           },
                   ),
                 ],
