@@ -34,7 +34,7 @@ class HomeTaskList extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => const TaskScreen(),
+                builder: (context) => TaskScreen(taskID: task.id),
               ),
             );
           },
