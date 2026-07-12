@@ -16,6 +16,7 @@ class HomeTaskList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (tasks.isEmpty) {
       return const EmptyTaskState();
     }
@@ -35,9 +36,9 @@ class HomeTaskList extends StatelessWidget {
 
             if (taskId == null) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
+                SnackBar(
                   content: Text(
-                    'Die Aufgabe hat noch keine gültige ID.',
+                    l10n.taskHasNoValidIdYet,
                   ),
                 ),
               );

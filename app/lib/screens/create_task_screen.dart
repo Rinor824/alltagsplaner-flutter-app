@@ -132,8 +132,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
         if (existingTask == null) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Die Aufgabe wurde nicht gefunden.'),
+            SnackBar(
+              content: Text(l10n.taskNotFound),
             ),
           );
           return;
@@ -185,7 +185,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
         SnackBar(
           content: Text(
             widget.isEditing
-                ? 'Aufgabe wurde aktualisiert.'
+                ? l10n.taskUpdatedConfirmation
                 : l10n.taskCreatedConfirmation,
           ),
         ),
@@ -197,7 +197,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Aufgabe konnte nicht gespeichert werden: $error'),
+          content: Text(l10n.taskSaveFailed(error.toString()),),
         ),
       );
     } finally {
@@ -219,7 +219,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
         backgroundColor: AppColors.background,
         appBar: AppBar(
           backgroundColor: AppColors.background,
-          title: const Text('Aufgabe bearbeiten'),
+          title: Text(l10n.editTask),
         ),
         body: const Center(
           child: CircularProgressIndicator(),
@@ -240,7 +240,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          widget.isEditing ? 'Aufgabe bearbeiten' : l10n.newTask,
+          widget.isEditing ? l10n.editTask : l10n.newTask,
           style: const TextStyle(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.bold,

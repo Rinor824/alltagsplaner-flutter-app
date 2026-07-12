@@ -26,10 +26,10 @@ class TaskScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: AppBar(
           backgroundColor: AppColors.background,
-          title: const Text('Aufgabe'),
+          title: Text(l10n.task),
         ),
-        body: const Center(
-          child: Text('Die Aufgabe wurde nicht gefunden.'),
+        body: Center(
+          child: Text(l10n.taskNotFound),
         ),
       );
     }
@@ -52,7 +52,7 @@ class TaskScreen extends StatelessWidget {
         '${task.dueDate.hour.toString().padLeft(2, '0')}:'
         '${task.dueDate.minute.toString().padLeft(2, '0')}';
 
-    final statusText = task.isCompleted ? 'Erledigt' : 'Offen';
+    final statusText = task.isCompleted ? l10n.completed : l10n.open;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -81,7 +81,7 @@ class TaskScreen extends StatelessWidget {
               _TaskDetail(
                 label: l10n.description,
                 value: task.description.isEmpty
-                    ? 'Keine Beschreibung vorhanden'
+                    ? l10n.noDescriptionAvailable
                     : task.description,
               ),
               const SizedBox(height: 24),
@@ -110,7 +110,7 @@ class TaskScreen extends StatelessWidget {
                 children: [
                   IconButton(
                     iconSize: 56,
-                    tooltip: 'Aufgabe bearbeiten',
+                    tooltip: l10n.editTask,
                     color: AppColors.primaryDark,
                     icon: const Icon(Icons.edit_note),
                     onPressed: () {
@@ -118,9 +118,9 @@ class TaskScreen extends StatelessWidget {
 
                       if (id == null) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
+                          SnackBar(
                             content: Text(
-                              'Die Aufgabe hat keine gültige ID.',
+                              l10n.taskHasNoValidId,
                             ),
                           ),
                         );
@@ -140,8 +140,8 @@ class TaskScreen extends StatelessWidget {
                   IconButton(
                     iconSize: 56,
                     tooltip: task.isCompleted
-                        ? 'Aufgabe bereits erledigt'
-                        : 'Als erledigt markieren',
+                        ? l10n.taskAlreadyCompleted
+                        : l10n.markTaskAsCompleted,
                     color: AppColors.success,
                     icon: const Icon(Icons.check),
                     onPressed: task.isCompleted
@@ -152,9 +152,9 @@ class TaskScreen extends StatelessWidget {
 
                             if (id == null) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
-                                    'Die Aufgabe hat keine gültige ID.',
+                                    l10n.taskHasNoValidId,
                                   ),
                                 ),
                               );
@@ -163,9 +163,9 @@ class TaskScreen extends StatelessWidget {
 
                             if (assignedUserId == null) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
-                                    'Die Aufgabe ist keinem Nutzer zugewiesen.',
+                                    l10n.taskNotAssignedToUser,
                                   ),
                                 ),
                               );
@@ -191,8 +191,7 @@ class TaskScreen extends StatelessWidget {
                               messenger.showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'Aufgabe erledigt. '
-                                    '${task.points} Punkte wurden gutgeschrieben.',
+                                    l10n.taskCompletedPointsAwarded(task.points),
                                   ),
                                 ),
                               );
@@ -204,8 +203,7 @@ class TaskScreen extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'Aufgabe konnte nicht abgeschlossen werden: '
-                                    '$error',
+                                    l10n.taskCompletionFailed(error.toString()),
                                   ),
                                 ),
                               );

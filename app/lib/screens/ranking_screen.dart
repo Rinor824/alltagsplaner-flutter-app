@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
-import '../states/user_state.dart';
-import '../states/group_state.dart';
 import '../models/app_user.dart';
-import '../widgets/sub_screen_scaffold.dart';
+import '../states/group_state.dart';
+import '../states/user_state.dart';
 import '../widgets/ranking_row.dart';
+import '../widgets/sub_screen_scaffold.dart';
 
 class RankingScreen extends StatelessWidget {
   const RankingScreen({super.key});
@@ -18,20 +18,27 @@ class RankingScreen extends StatelessWidget {
     final groupState = context.watch<GroupState>();
 
     final groupMembers = groupState.group?.memberIds ?? [];
+
     final users = userState.users
-        .where((user) => groupMembers.contains(user.id))
+        .where(
+          (user) => groupMembers.contains(user.id),
+        )
         .toList();
 
     final sortedUsers = List<AppUser>.from(users)
-      ..sort((a, b) => b.points.compareTo(a.points));
+      ..sort(
+        (a, b) => b.points.compareTo(a.points),
+      );
 
     return SubScreenScaffold(
       title: l10n.ranking,
       child: sortedUsers.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
-                "Keine Mitglieder in dieser Gruppe",
-                style: TextStyle(color: Colors.grey),
+                l10n.noMembersInGroup,
+                style: const TextStyle(
+                  color: Colors.grey,
+                ),
               ),
             )
           : ListView(
@@ -39,6 +46,7 @@ class RankingScreen extends StatelessWidget {
                 final index = entry.key;
                 final user = entry.value;
                 final rank = index + 1;
+
                 return RankingRow(
                   rank: rank,
                   name: user.name,

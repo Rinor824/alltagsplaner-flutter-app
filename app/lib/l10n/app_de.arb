@@ -43,5 +43,206 @@
   "task": "Aufgabe",
   "frequency": "Häufigkeit",
   "noTasksForSelectedDate": "Für diesen Tag gibt es keine Aufgaben.",
-  "taskUnassigned": "Aufgabe nicht zugewiesen"
+  "taskUnassigned": "Aufgabe nicht zugewiesen",
+  "noDescriptionAvailable": "Keine Beschreibung vorhanden",
+  "status": "Status",
+  "completed": "Erledigt",
+  "open": "Offen",
+  "taskAlreadyCompleted": "Aufgabe bereits erledigt",
+  "markTaskAsCompleted": "Als erledigt markieren",
+  "taskHasNoValidId": "Die Aufgabe hat keine gültige ID.",
+  "taskNotAssignedToUser": "Die Aufgabe ist keinem Nutzer zugewiesen.",
+  "taskCompletedPointsAwarded": "Aufgabe erledigt. {points} Punkte wurden gutgeschrieben.",
+  "@taskCompletedPointsAwarded": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "taskCompletionFailed": "Aufgabe konnte nicht abgeschlossen werden: {error}",
+  "@taskCompletionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "editTask": "Aufgabe bearbeiten",
+  "taskNotFound": "Die Aufgabe wurde nicht gefunden.",
+  "taskUpdatedConfirmation": "Aufgabe wurde aktualisiert.",
+  "taskSaveFailed": "Aufgabe konnte nicht gespeichert werden: {error}",
+  "@taskSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "user": "Benutzer",
+  "groupIdLabel": "Gruppen-ID",
+  "userIdLabel": "Benutzer-ID",
+
+  "progressSummary": "{completedPoints} / {maxPoints} Punkte • {completedTasks} / {totalTasks} Aufgaben erledigt",
+  "@progressSummary": {
+    "placeholders": {
+      "completedPoints": {
+        "type": "int"
+      },
+      "maxPoints": {
+        "type": "int"
+      },
+      "completedTasks": {
+        "type": "int"
+      },
+      "totalTasks": {
+        "type": "int"
+      }
+    }
+  },
+
+  "progressCompleted": "{percent}% abgeschlossen",
+  "@progressCompleted": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+
+  "noTasksInGroup": "Noch keine Aufgaben in dieser Gruppe",
+  "noMembersInGroup": "Keine Mitglieder in dieser Gruppe",
+
+  "pointsShort": "{points} Pkt",
+  "@pointsShort": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+
+  "pointsValue": "{points} Punkte",
+  "@pointsValue": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+
+  "addMember": "Mitglied hinzufügen",
+  "searchUser": "Benutzer suchen...",
+  "allUsersAlreadyInGroup": "Alle Benutzer sind bereits in dieser Gruppe",
+  "noUsersFound": "Keine Benutzer gefunden",
+  "close": "Schließen",
+
+  "memberAddedSuccessfully": "Mitglied wurde erfolgreich hinzugefügt.",
+  "addMemberFailed": "Mitglied konnte nicht hinzugefügt werden: {error}",
+  "@addMemberFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+
+  "tasksOfUser": "Aufgaben von {userName}",
+  "@tasksOfUser": {
+    "placeholders": {
+      "userName": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noTasksAssigned": "Keine Aufgaben zugewiesen",
+
+  "taskCountTotal": "{count} gesamt",
+  "@taskCountTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskCountOpen": "{count} offen",
+  "@taskCountOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskCountCompleted": "{count} erledigt",
+  "@taskCountCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskPointsAndStatus": "Punkte: {points} • {status}",
+  "@taskPointsAndStatus": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "noOpenTasksInGroup": "Keine offenen Aufgaben in dieser Gruppe",
+  "assignToMe": "Mir zuweisen",
+  "noLoggedInUser": "Kein angemeldeter Benutzer gefunden",
+  "taskAssignedSuccessfully": "Aufgabe wurde dir erfolgreich zugewiesen.",
+  "taskAssignmentFailed": "Aufgabe konnte nicht zugewiesen werden: {error}",
+  "@taskAssignmentFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noAssignedTasksInGroup": "Keine zugewiesenen Aufgaben in dieser Gruppe",
+
+  "completeTaskWithPoints": "Aufgabe erledigen (+{points} Pkt)",
+  "@completeTaskWithPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+
+  "noAssignedUserFound": "Keine zugewiesene Person gefunden",
+
+  "taskCompletedForUser": "Aufgabe erledigt. {points} Punkte wurden {userName} gutgeschrieben.",
+  "@taskCompletedForUser": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "userName": {
+        "type": "String"
+      }
+    }
+  },
+
+  "operationFailed": "Fehler: {error}",
+  "@operationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noCompletedTasksInGroup": "Keine erledigten Aufgaben in dieser Gruppe",
+  "assigned": "Zugewiesen",
+  "loginNameRequired": "Bitte einen Namen eingeben",
+  "loginNameHint": "Wie heißt du?",
+  "login": "Anmelden",
+  "taskHasNoValidIdYet": "Die Aufgabe hat noch keine gültige ID."
 }

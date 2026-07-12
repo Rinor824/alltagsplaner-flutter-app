@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import '../core/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../states/user_state.dart';
-import '../widgets/tile_button.dart';
 import '../widgets/progress_bar.dart';
+import '../widgets/tile_button.dart';
 import 'create_task_screen.dart';
 
 class AufgabenUebersichtScreen extends StatelessWidget {
@@ -30,11 +30,10 @@ class AufgabenUebersichtScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color greenColor = AppColors.success;
-    const Color greyColor = AppColors.border;
     final l10n = AppLocalizations.of(context)!;
     final userState = context.watch<UserState>();
-    final userName = userState.user?.name ?? 'Benutzer';
+
+    final userName = userState.user?.name ?? l10n.user;
     final userId = userState.user?.id ?? '';
 
     return Scaffold(
@@ -45,67 +44,100 @@ class AufgabenUebersichtScreen extends StatelessWidget {
         titleSpacing: 0,
         title: Row(
           children: [
-            _buildUserBadge(userName, userId),
+            _buildUserBadge(
+              userName: userName,
+              userId: userId,
+            ),
             const Spacer(),
-            _buildGroupBadge(groupName, groupId),
+            _buildGroupBadge(
+              groupName: groupName,
+              groupId: groupId,
+            ),
             const SizedBox(width: 16),
           ],
         ),
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: greyColor, height: 1.0),
+          preferredSize: const Size.fromHeight(1),
+          child: Container(
+            height: 1,
+            color: AppColors.border,
+          ),
         ),
       ),
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
-                child: Column(
-                  children: [
-                    TileButton(title: l10n.ranking, routeName: '/ranking'),
-                    TileButton(title: l10n.members, routeName: '/mitglieder'),
-                    TileButton(title: l10n.openTasks, routeName: '/offene_aufgaben'),
-                    TileButton(title: l10n.assignedTasks, routeName: '/zugewiesene_aufgaben'),
-                    TileButton(title: l10n.closedTasks, routeName: '/erledigte_aufgaben'),
-                    const SizedBox(height: 40),
-                    ProgressBar(
-                      progress: progress,
-                      totalPoints: totalPoints,
-                      maxPoints: maxPoints,
-                      completedTasks: completedTasks,
-                      totalTasks: totalTasks,
-                      greenColor: greenColor,
-                      greyColor: greyColor,
-                    ),
-                    const SizedBox(height: 40),
-                    CircleAvatar(
-                      radius: 30,
-                      backgroundColor: greenColor,
-                      child: IconButton(
-                        icon: Icon(Icons.add, color: AppColors.textPrimary, size: 30),
-                        onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(builder: (_) => const CreateTaskScreen()),
-                          );
-                        },
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 30,
+            vertical: 20,
+          ),
+          child: Column(
+            children: [
+              TileButton(
+                title: l10n.ranking,
+                routeName: '/ranking',
+              ),
+              TileButton(
+                title: l10n.members,
+                routeName: '/mitglieder',
+              ),
+              TileButton(
+                title: l10n.openTasks,
+                routeName: '/offene_aufgaben',
+              ),
+              TileButton(
+                title: l10n.assignedTasks,
+                routeName: '/zugewiesene_aufgaben',
+              ),
+              TileButton(
+                title: l10n.closedTasks,
+                routeName: '/erledigte_aufgaben',
+              ),
+              const SizedBox(height: 40),
+              ProgressBar(
+                progress: progress,
+                totalPoints: totalPoints,
+                maxPoints: maxPoints,
+                completedTasks: completedTasks,
+                totalTasks: totalTasks,
+                greenColor: AppColors.success,
+                greyColor: AppColors.border,
+              ),
+              const SizedBox(height: 40),
+              CircleAvatar(
+                radius: 30,
+                backgroundColor: AppColors.success,
+                child: IconButton(
+                  tooltip: l10n.newTask,
+                  icon: const Icon(
+                    Icons.add,
+                    color: AppColors.textPrimary,
+                    size: 30,
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const CreateTaskScreen(),
                       ),
-                    ),
-                  ],
+                    );
+                  },
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildUserBadge(String userName, String userId) {
+  Widget _buildUserBadge({
+    required String userName,
+    required String userId,
+  }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 6,
+      ),
       decoration: BoxDecoration(
         color: Colors.grey.shade100,
         borderRadius: BorderRadius.circular(16),
@@ -120,7 +152,9 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                 radius: 12,
                 backgroundColor: Colors.blue.shade100,
                 child: Text(
-                  userName.isNotEmpty ? userName[0].toUpperCase() : '?',
+                  userName.isNotEmpty
+                      ? userName[0].toUpperCase()
+                      : '?',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: Colors.blue.shade700,
@@ -151,9 +185,15 @@ class AufgabenUebersichtScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildGroupBadge(String groupName, String groupId) {
+  Widget _buildGroupBadge({
+    required String groupName,
+    required String groupId,
+  }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 6,
+      ),
       decoration: BoxDecoration(
         color: Colors.green.shade100,
         borderRadius: BorderRadius.circular(16),
@@ -164,7 +204,11 @@ class AufgabenUebersichtScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.group, color: Colors.green, size: 16),
+              const Icon(
+                Icons.group,
+                color: Colors.green,
+                size: 16,
+              ),
               const SizedBox(width: 4),
               Text(
                 groupName,
