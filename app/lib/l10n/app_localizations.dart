@@ -361,6 +361,323 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Task unassigned'**
   String get taskUnassigned;
+
+  /// No description provided for @noDescriptionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No description available'**
+  String get noDescriptionAvailable;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @taskAlreadyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task already completed'**
+  String get taskAlreadyCompleted;
+
+  /// No description provided for @markTaskAsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as completed'**
+  String get markTaskAsCompleted;
+
+  /// No description provided for @taskHasNoValidId.
+  ///
+  /// In en, this message translates to:
+  /// **'The task does not have a valid ID.'**
+  String get taskHasNoValidId;
+
+  /// No description provided for @taskNotAssignedToUser.
+  ///
+  /// In en, this message translates to:
+  /// **'The task is not assigned to a user.'**
+  String get taskNotAssignedToUser;
+
+  /// No description provided for @taskCompletedPointsAwarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed. {points} points were awarded.'**
+  String taskCompletedPointsAwarded(int points);
+
+  /// No description provided for @taskCompletionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be completed: {error}'**
+  String taskCompletionFailed(String error);
+
+  /// No description provided for @editTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get editTask;
+
+  /// No description provided for @taskNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be found.'**
+  String get taskNotFound;
+
+  /// No description provided for @taskUpdatedConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Task updated successfully.'**
+  String get taskUpdatedConfirmation;
+
+  /// No description provided for @taskSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be saved: {error}'**
+  String taskSaveFailed(String error);
+
+  /// No description provided for @user.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get user;
+
+  /// No description provided for @groupIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group ID'**
+  String get groupIdLabel;
+
+  /// No description provided for @userIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID'**
+  String get userIdLabel;
+
+  /// No description provided for @progressSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{completedPoints} / {maxPoints} points • {completedTasks} / {totalTasks} tasks completed'**
+  String progressSummary(
+    int completedPoints,
+    int maxPoints,
+    int completedTasks,
+    int totalTasks,
+  );
+
+  /// No description provided for @progressCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% completed'**
+  String progressCompleted(int percent);
+
+  /// No description provided for @noTasksInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no tasks in this group yet'**
+  String get noTasksInGroup;
+
+  /// No description provided for @noMembersInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no members in this group'**
+  String get noMembersInGroup;
+
+  /// No description provided for @pointsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String pointsShort(int points);
+
+  /// No description provided for @pointsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points'**
+  String pointsValue(int points);
+
+  /// No description provided for @addMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get addMember;
+
+  /// No description provided for @searchUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Search users...'**
+  String get searchUser;
+
+  /// No description provided for @allUsersAlreadyInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'All users are already members of this group'**
+  String get allUsersAlreadyInGroup;
+
+  /// No description provided for @noUsersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get noUsersFound;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @memberAddedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Member added successfully.'**
+  String get memberAddedSuccessfully;
+
+  /// No description provided for @addMemberFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The member could not be added: {error}'**
+  String addMemberFailed(String error);
+
+  /// No description provided for @tasksOfUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks assigned to {userName}'**
+  String tasksOfUser(String userName);
+
+  /// No description provided for @noTasksAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks assigned'**
+  String get noTasksAssigned;
+
+  /// No description provided for @taskCountTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} total'**
+  String taskCountTotal(int count);
+
+  /// No description provided for @taskCountOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String taskCountOpen(int count);
+
+  /// No description provided for @taskCountCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} completed'**
+  String taskCountCompleted(int count);
+
+  /// No description provided for @taskPointsAndStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Points: {points} • {status}'**
+  String taskPointsAndStatus(int points, String status);
+
+  /// No description provided for @noOpenTasksInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no open tasks in this group'**
+  String get noOpenTasksInGroup;
+
+  /// No description provided for @assignToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to me'**
+  String get assignToMe;
+
+  /// No description provided for @noLoggedInUser.
+  ///
+  /// In en, this message translates to:
+  /// **'No logged-in user found'**
+  String get noLoggedInUser;
+
+  /// No description provided for @taskAssignedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'The task was successfully assigned to you.'**
+  String get taskAssignedSuccessfully;
+
+  /// No description provided for @taskAssignmentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be assigned: {error}'**
+  String taskAssignmentFailed(String error);
+
+  /// No description provided for @noAssignedTasksInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no assigned tasks in this group'**
+  String get noAssignedTasksInGroup;
+
+  /// No description provided for @completeTaskWithPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete task (+{points} pts)'**
+  String completeTaskWithPoints(int points);
+
+  /// No description provided for @noAssignedUserFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No assigned user found'**
+  String get noAssignedUserFound;
+
+  /// No description provided for @taskCompletedForUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed. {points} points were awarded to {userName}.'**
+  String taskCompletedForUser(int points, String userName);
+
+  /// No description provided for @operationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String operationFailed(String error);
+
+  /// No description provided for @noCompletedTasksInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no completed tasks in this group'**
+  String get noCompletedTasksInGroup;
+
+  /// No description provided for @assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get assigned;
+
+  /// No description provided for @loginNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get loginNameRequired;
+
+  /// No description provided for @loginNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your name?'**
+  String get loginNameHint;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get login;
+
+  /// No description provided for @taskHasNoValidIdYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The task does not have a valid ID yet.'**
+  String get taskHasNoValidIdYet;
 }
 
 class _AppLocalizationsDelegate
