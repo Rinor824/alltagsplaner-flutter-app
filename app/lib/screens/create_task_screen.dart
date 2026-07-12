@@ -153,7 +153,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 _buildRow('${l10n.points}:', Row(
                   children: [2, 4, 8].map((value) {
                     final isSelected = _selectedPoints == value;
-                    final color = value == 2 ? AppColors.pointsEasy : value == 4 ? AppColors.pointsMedium : AppColors.pointsHard
+                    final color = value == 2 ? AppColors.pointsEasy : value == 4 ? AppColors.pointsMedium : AppColors.pointsHard;
                     return Padding(
                       padding: const EdgeInsets.only(right: 16),
                       child: GestureDetector(
