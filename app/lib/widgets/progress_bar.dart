@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class ProgressBar extends StatelessWidget {
   final double progress;
@@ -23,6 +25,9 @@ class ProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final progressPercent = (progress * 100).round();
+
     return Column(
       children: [
         Container(
@@ -30,7 +35,9 @@ class ProgressBar extends StatelessWidget {
           width: 220,
           decoration: BoxDecoration(
             color: greyColor,
-            border: Border.all(color: AppColors.textPrimary),
+            border: Border.all(
+              color: AppColors.textPrimary,
+            ),
           ),
           child: FractionallySizedBox(
             alignment: Alignment.centerLeft,
@@ -40,7 +47,7 @@ class ProgressBar extends StatelessWidget {
               child: totalTasks > 0
                   ? Center(
                       child: Text(
-                        '${(progress * 100).round()}%',
+                        '$progressPercent%',
                         style: const TextStyle(
                           color: AppColors.surface,
                           fontSize: 12,
@@ -54,15 +61,25 @@ class ProgressBar extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          '$totalPoints / $maxPoints Punkte • $completedTasks / $totalTasks Aufgaben erledigt',
-          style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
+          l10n.progressSummary(
+            totalPoints,
+            maxPoints,
+            completedTasks,
+            totalTasks,
+          ),
+          style: const TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 14,
+          ),
         ),
         if (maxPoints > 0) ...[
           const SizedBox(height: 4),
           Text(
-            '${(progress * 100).round()}% abgeschlossen',
+            l10n.progressCompleted(progressPercent),
             style: TextStyle(
-              color: progress >= 0.5 ? Colors.green[700] : Colors.orange[700],
+              color: progress >= 0.5
+                  ? Colors.green[700]
+                  : Colors.orange[700],
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
@@ -70,9 +87,9 @@ class ProgressBar extends StatelessWidget {
         ],
         if (totalTasks == 0) ...[
           const SizedBox(height: 4),
-          const Text(
-            'Noch keine Aufgaben in dieser Gruppe',
-            style: TextStyle(
+          Text(
+            l10n.noTasksInGroup,
+            style: const TextStyle(
               color: AppColors.textSecondary,
               fontSize: 12,
               fontWeight: FontWeight.w500,
