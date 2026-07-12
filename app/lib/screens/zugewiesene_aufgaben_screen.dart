@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -237,10 +235,11 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
         return;
       }
 
-      final assignedUser = userState.users.firstWhere(
+      /*final assignedUser = userState.users.firstWhere(
         (u) => u.id == assignedUserId,
         orElse: () => throw Exception(l10n.user),
       );
+    */
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
