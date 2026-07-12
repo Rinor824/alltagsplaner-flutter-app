@@ -156,4 +156,8 @@ Future<void> markTaskAsCompleted(String taskId, String userId, int points) async
         .snapshots()
         .map((snapshot) => snapshot.docs);
   }
+
+  Future<void> updateTask(Task task) async {
+    await _tasks.doc(task.id).update(task.toMap());
+    }
 }

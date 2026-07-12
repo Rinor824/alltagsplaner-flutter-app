@@ -31,10 +31,25 @@ class HomeTaskList extends StatelessWidget {
         return TaskCard(
           task: task,
           onTap: () {
+            final taskId = task.id;
+
+            if (taskId == null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Die Aufgabe hat noch keine gültige ID.',
+                  ),
+                ),
+              );
+              return;
+            }
+
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => TaskScreen(taskID: task.id),
+                builder: (context) => TaskScreen(
+                  taskId: taskId,
+                ),
               ),
             );
           },
