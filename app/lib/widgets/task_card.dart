@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../states/user_state.dart';
 import '../core/app_theme.dart';
 import '../models/task.dart';
 import '../core/date_utils.dart';
@@ -8,13 +10,22 @@ import '../l10n/app_localizations.dart';
 class TaskCard extends StatelessWidget {
   final Task task;
   final VoidCallback onTap;
+  
 
   const TaskCard({super.key, required this.task, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final users = context.watch<UserState>().users;
     final l10n = AppLocalizations.of(context)!;
-    final assignedText = task.assignedUserId ?? l10n.taskUnassigned;
+    String assignedText = l10n.taskUnassigned;
+
+    for (final user in users) {
+      if (user.id == task.assignedUserId) {
+        assignedText = user.name;
+        break;
+      }
+    }
 
     return InkWell(
       onTap: onTap,
