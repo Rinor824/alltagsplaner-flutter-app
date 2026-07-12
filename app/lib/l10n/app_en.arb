@@ -43,5 +43,211 @@
   "task": "Task",
   "frequency": "Frequency",
   "noTasksForSelectedDate": "There are no tasks for this day.",
-  "taskUnassigned": "Task unassigned"
+  "taskUnassigned": "Task unassigned",
+  "noDescriptionAvailable": "No description available",
+  "status": "Status",
+  "completed": "Completed",
+  "open": "Open",
+  "taskAlreadyCompleted": "Task already completed",
+  "markTaskAsCompleted": "Mark as completed",
+  "taskHasNoValidId": "The task does not have a valid ID.",
+  "taskNotAssignedToUser": "The task is not assigned to a user.",
+  "taskCompletedPointsAwarded": "Task completed. {points} points were awarded.",
+  "@taskCompletedPointsAwarded": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "taskCompletionFailed": "The task could not be completed: {error}",
+  "@taskCompletionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "editTask": "Edit task",
+  "taskNotFound": "The task could not be found.",
+  "taskUpdatedConfirmation": "Task updated successfully.",
+  "taskSaveFailed": "The task could not be saved: {error}",
+  "@taskSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "user": "User",
+  "groupIdLabel": "Group ID",
+  "userIdLabel": "User ID",
+
+  "progressSummary": "{completedPoints} / {maxPoints} points • {completedTasks} / {totalTasks} tasks completed",
+  "@progressSummary": {
+    "placeholders": {
+      "completedPoints": {
+        "type": "int"
+      },
+      "maxPoints": {
+        "type": "int"
+      },
+      "completedTasks": {
+        "type": "int"
+      },
+      "totalTasks": {
+        "type": "int"
+      }
+    }
+  },
+
+  "progressCompleted": "{percent}% completed",
+  "@progressCompleted": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+
+  "noTasksInGroup": "There are no tasks in this group yet",
+  "noMembersInGroup": "There are no members in this group",
+
+  "pointsShort": "{points} pts",
+  "@pointsShort": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+
+  "pointsValue": "{points} points",
+  "@pointsValue": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+
+  "addMember": "Add member",
+  "searchUser": "Search users...",
+  "allUsersAlreadyInGroup": "All users are already members of this group",
+  "noUsersFound": "No users found",
+  "close": "Close",
+
+  "memberAddedSuccessfully": "Member added successfully.",
+  "addMemberFailed": "The member could not be added: {error}",
+  "@addMemberFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+
+  "tasksOfUser": "Tasks assigned to {userName}",
+  "@tasksOfUser": {
+    "placeholders": {
+      "userName": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noTasksAssigned": "No tasks assigned",
+
+  "taskCountTotal": "{count} total",
+  "@taskCountTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "taskCountOpen": "{count} open",
+  "@taskCountOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "taskCountCompleted": "{count} completed",
+  "@taskCountCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "taskPointsAndStatus": "Points: {points} • {status}",
+  "@taskPointsAndStatus": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noOpenTasksInGroup": "There are no open tasks in this group",
+  "assignToMe": "Assign to me",
+  "noLoggedInUser": "No logged-in user found",
+  "taskAssignedSuccessfully": "The task was successfully assigned to you.",
+  "taskAssignmentFailed": "The task could not be assigned: {error}",
+  "@taskAssignmentFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noAssignedTasksInGroup": "There are no assigned tasks in this group",
+
+  "completeTaskWithPoints": "Complete task (+{points} pts)",
+  "@completeTaskWithPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+
+  "noAssignedUserFound": "No assigned user found",
+
+  "taskCompletedForUser": "Task completed. {points} points were awarded to {userName}.",
+  "@taskCompletedForUser": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "userName": {
+        "type": "String"
+      }
+    }
+  },
+
+  "operationFailed": "Error: {error}",
+  "@operationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noCompletedTasksInGroup": "There are no completed tasks in this group",
+  "assigned": "Assigned",
+  "loginNameRequired": "Please enter a name",
+  "loginNameHint": "What is your name?",
+  "login": "Log in",
+  "taskHasNoValidIdYet": "The task does not have a valid ID yet."
 }

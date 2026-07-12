@@ -139,4 +139,205 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taskUnassigned => 'Aufgabe nicht zugewiesen';
+
+  @override
+  String get noDescriptionAvailable => 'Keine Beschreibung vorhanden';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get completed => 'Erledigt';
+
+  @override
+  String get open => 'Offen';
+
+  @override
+  String get taskAlreadyCompleted => 'Aufgabe bereits erledigt';
+
+  @override
+  String get markTaskAsCompleted => 'Als erledigt markieren';
+
+  @override
+  String get taskHasNoValidId => 'Die Aufgabe hat keine gültige ID.';
+
+  @override
+  String get taskNotAssignedToUser =>
+      'Die Aufgabe ist keinem Nutzer zugewiesen.';
+
+  @override
+  String taskCompletedPointsAwarded(int points) {
+    return 'Aufgabe erledigt. $points Punkte wurden gutgeschrieben.';
+  }
+
+  @override
+  String taskCompletionFailed(String error) {
+    return 'Aufgabe konnte nicht abgeschlossen werden: $error';
+  }
+
+  @override
+  String get editTask => 'Aufgabe bearbeiten';
+
+  @override
+  String get taskNotFound => 'Die Aufgabe wurde nicht gefunden.';
+
+  @override
+  String get taskUpdatedConfirmation => 'Aufgabe wurde aktualisiert.';
+
+  @override
+  String taskSaveFailed(String error) {
+    return 'Aufgabe konnte nicht gespeichert werden: $error';
+  }
+
+  @override
+  String get user => 'Benutzer';
+
+  @override
+  String get groupIdLabel => 'Gruppen-ID';
+
+  @override
+  String get userIdLabel => 'Benutzer-ID';
+
+  @override
+  String progressSummary(
+    int completedPoints,
+    int maxPoints,
+    int completedTasks,
+    int totalTasks,
+  ) {
+    return '$completedPoints / $maxPoints Punkte • $completedTasks / $totalTasks Aufgaben erledigt';
+  }
+
+  @override
+  String progressCompleted(int percent) {
+    return '$percent% abgeschlossen';
+  }
+
+  @override
+  String get noTasksInGroup => 'Noch keine Aufgaben in dieser Gruppe';
+
+  @override
+  String get noMembersInGroup => 'Keine Mitglieder in dieser Gruppe';
+
+  @override
+  String pointsShort(int points) {
+    return '$points Pkt';
+  }
+
+  @override
+  String pointsValue(int points) {
+    return '$points Punkte';
+  }
+
+  @override
+  String get addMember => 'Mitglied hinzufügen';
+
+  @override
+  String get searchUser => 'Benutzer suchen...';
+
+  @override
+  String get allUsersAlreadyInGroup =>
+      'Alle Benutzer sind bereits in dieser Gruppe';
+
+  @override
+  String get noUsersFound => 'Keine Benutzer gefunden';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String get memberAddedSuccessfully =>
+      'Mitglied wurde erfolgreich hinzugefügt.';
+
+  @override
+  String addMemberFailed(String error) {
+    return 'Mitglied konnte nicht hinzugefügt werden: $error';
+  }
+
+  @override
+  String tasksOfUser(String userName) {
+    return 'Aufgaben von $userName';
+  }
+
+  @override
+  String get noTasksAssigned => 'Keine Aufgaben zugewiesen';
+
+  @override
+  String taskCountTotal(int count) {
+    return '$count gesamt';
+  }
+
+  @override
+  String taskCountOpen(int count) {
+    return '$count offen';
+  }
+
+  @override
+  String taskCountCompleted(int count) {
+    return '$count erledigt';
+  }
+
+  @override
+  String taskPointsAndStatus(int points, String status) {
+    return 'Punkte: $points • $status';
+  }
+
+  @override
+  String get noOpenTasksInGroup => 'Keine offenen Aufgaben in dieser Gruppe';
+
+  @override
+  String get assignToMe => 'Mir zuweisen';
+
+  @override
+  String get noLoggedInUser => 'Kein angemeldeter Benutzer gefunden';
+
+  @override
+  String get taskAssignedSuccessfully =>
+      'Aufgabe wurde dir erfolgreich zugewiesen.';
+
+  @override
+  String taskAssignmentFailed(String error) {
+    return 'Aufgabe konnte nicht zugewiesen werden: $error';
+  }
+
+  @override
+  String get noAssignedTasksInGroup =>
+      'Keine zugewiesenen Aufgaben in dieser Gruppe';
+
+  @override
+  String completeTaskWithPoints(int points) {
+    return 'Aufgabe erledigen (+$points Pkt)';
+  }
+
+  @override
+  String get noAssignedUserFound => 'Keine zugewiesene Person gefunden';
+
+  @override
+  String taskCompletedForUser(int points, String userName) {
+    return 'Aufgabe erledigt. $points Punkte wurden $userName gutgeschrieben.';
+  }
+
+  @override
+  String operationFailed(String error) {
+    return 'Fehler: $error';
+  }
+
+  @override
+  String get noCompletedTasksInGroup =>
+      'Keine erledigten Aufgaben in dieser Gruppe';
+
+  @override
+  String get assigned => 'Zugewiesen';
+
+  @override
+  String get loginNameRequired => 'Bitte einen Namen eingeben';
+
+  @override
+  String get loginNameHint => 'Wie heißt du?';
+
+  @override
+  String get login => 'Anmelden';
+
+  @override
+  String get taskHasNoValidIdYet => 'Die Aufgabe hat noch keine gültige ID.';
 }

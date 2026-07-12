@@ -37,7 +37,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     final currentUser = context.read<UserState>().user;
     if (currentUser == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Kein angemeldeter Nutzer gefunden')),
+        SnackBar(content: Text(l10n.noLoggedInUser)),
       );
       return;
     }

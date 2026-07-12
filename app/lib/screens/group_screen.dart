@@ -114,7 +114,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
     const Color greyColor = AppColors.border;
     final l10n = AppLocalizations.of(context)!;
     final userState = context.watch<UserState>();
-    final userName = userState.user?.name ?? 'Benutzer';
+    final userName = userState.user?.name ?? l10n.user;
     final userId = userState.user?.id ?? '';
 
     return Scaffold(
@@ -234,6 +234,7 @@ class AufgabenUebersichtScreen extends StatelessWidget {
                     const SizedBox(height: 40),
                     
                     _buildProgressBar(
+                      context: context,
                       progress: progress,
                       totalPoints: totalPoints,
                       maxPoints: maxPoints,
@@ -267,73 +268,87 @@ class AufgabenUebersichtScreen extends StatelessWidget {
   }
 
   Widget _buildProgressBar({
-    required double progress,
-    required int totalPoints,
-    required int maxPoints,
-    required int completedTasks,
-    required int totalTasks,
-    required Color greenColor,
-    required Color greyColor,
-  }) {
-    return Column(
-      children: [
-        Container(
-          height: 22,
-          width: 220,
-          decoration: BoxDecoration(
-            color: greyColor,
-            border: Border.all(color: AppColors.textPrimary),
-          ),
-          child: FractionallySizedBox(
-            alignment: Alignment.centerLeft,
-            widthFactor: progress.clamp(0.0, 1.0),
-            child: Container(
-              color: greenColor,
-              child: totalTasks > 0
-                  ? Center(
-                      child: Text(
-                        '${(progress * 100).round()}%',
-                        style: const TextStyle(
-                          color: AppColors.surface,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
+  required BuildContext context,
+  required double progress,
+  required int totalPoints,
+  required int maxPoints,
+  required int completedTasks,
+  required int totalTasks,
+  required Color greenColor,
+  required Color greyColor,
+}) {
+  final l10n = AppLocalizations.of(context)!;
+  final progressPercent = (progress * 100).round();
+
+  return Column(
+    children: [
+      Container(
+        height: 22,
+        width: 220,
+        decoration: BoxDecoration(
+          color: greyColor,
+          border: Border.all(color: AppColors.textPrimary),
+        ),
+        child: FractionallySizedBox(
+          alignment: Alignment.centerLeft,
+          widthFactor: progress.clamp(0.0, 1.0),
+          child: Container(
+            color: greenColor,
+            child: totalTasks > 0
+                ? Center(
+                    child: Text(
+                      '$progressPercent%',
+                      style: const TextStyle(
+                        color: AppColors.surface,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
                       ),
-                    )
-                  : null,
-            ),
+                    ),
+                  )
+                : null,
           ),
         ),
-        const SizedBox(height: 8),
+      ),
+      const SizedBox(height: 8),
+      Text(
+        l10n.progressSummary(
+          totalPoints,
+          maxPoints,
+          completedTasks,
+          totalTasks,
+        ),
+        style: const TextStyle(
+          color: AppColors.textPrimary,
+          fontSize: 14,
+        ),
+      ),
+      if (maxPoints > 0) ...[
+        const SizedBox(height: 4),
         Text(
-          '$totalPoints / $maxPoints Punkte • $completedTasks / $totalTasks Aufgaben erledigt',
-          style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
+          l10n.progressCompleted(progressPercent),
+          style: TextStyle(
+            color: progress >= 0.5
+                ? Colors.green[700]
+                : Colors.orange[700],
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
         ),
-        if (maxPoints > 0) ...[
-          const SizedBox(height: 4),
-          Text(
-            '${(progress * 100).round()}% abgeschlossen',
-            style: TextStyle(
-              color: progress >= 0.5 ? Colors.green[700] : Colors.orange[700],
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-        if (totalTasks == 0) ...[
-          const SizedBox(height: 4),
-          const Text(
-            'Noch keine Aufgaben in dieser Gruppe',
-            style: TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
       ],
-    );
-  }
+      if (totalTasks == 0) ...[
+        const SizedBox(height: 4),
+        Text(
+          l10n.noTasksInGroup,
+          style: const TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    ],
+  );
+}
 
   Widget _buildTile(BuildContext context, String title, String routeName) {
     return Padding(
@@ -383,9 +398,9 @@ class RankingScreen extends StatelessWidget {
     return _SubScreenScaffold(
       title: l10n.ranking,
       child: sortedUsers.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
-                "Keine Mitglieder in dieser Gruppe",
+                l10n.noMembersInGroup,
                 style: TextStyle(color:  AppColors.textSecondary),
               ),
             )
@@ -396,6 +411,7 @@ class RankingScreen extends StatelessWidget {
                 final rank = index + 1;
                 
                 return _buildRankingRow(
+                  context: context,
                   rank: rank,
                   name: user.name,
                   points: user.points,
@@ -407,11 +423,13 @@ class RankingScreen extends StatelessWidget {
   }
 
   Widget _buildRankingRow({
+    required BuildContext context,
     required int rank,
     required String name,
     required int points,
     required bool isTopRank,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     Color? medalColor;
     IconData? medalIcon;
     
@@ -503,7 +521,7 @@ class RankingScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
-              '$points Punkte',
+              l10n.pointsValue(points),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: isTopRank ? Colors.amber.shade800 : Colors.black54,
@@ -528,6 +546,7 @@ class MitgliederScreen extends StatelessWidget {
     final userState = context.watch<UserState>();
     final taskState = context.watch<TaskState>();
     final groupState = context.watch<GroupState>();
+    final l10n = AppLocalizations.of(context)!;
     
     final users = userState.users;
     final group = groupState.group;
@@ -580,9 +599,9 @@ class MitgliederScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: sortedUsers.isEmpty
-            ? const Center(
+            ? Center(
                 child: Text(
-                  "Keine Mitglieder in dieser Gruppe",
+                  l10n.noMembersInGroup,
                   style: TextStyle(color: AppColors.textSecondary),
                 ),
               )
@@ -622,7 +641,7 @@ class MitgliederScreen extends StatelessWidget {
                     child: ElevatedButton.icon(
                       onPressed: () => _showAddMemberDialog(context),
                       icon: const Icon(Icons.person_add),
-                      label: const Text('Mitglied hinzufügen'),
+                      label: Text(l10n.addMember),
                       style: ElevatedButton.styleFrom(
                         minimumSize: const Size(double.infinity, 50),
                       ),
@@ -638,6 +657,7 @@ class MitgliederScreen extends StatelessWidget {
     final userState = context.read<UserState>();
     final groupState = context.read<GroupState>();
     final groupMembers = groupState.group?.memberIds ?? [];
+    final l10n = AppLocalizations.of(context)!;
     
     final availableUsers = userState.users
         .where((user) => !groupMembers.contains(user.id))
@@ -651,15 +671,15 @@ class MitgliederScreen extends StatelessWidget {
           List<AppUser> filteredUsers = availableUsers;
 
           return AlertDialog(
-            title: const Text('Mitglied hinzufügen'),
+            title: Text(l10n.addMember),
             content: SizedBox(
               width: double.maxFinite,
               height: 400,
               child: Column(
                 children: [
                   TextField(
-                    decoration: const InputDecoration(
-                      hintText: 'Benutzer suchen...',
+                    decoration: InputDecoration(
+                      hintText: l10n.searchUser,
                       prefixIcon: Icon(Icons.search),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -679,16 +699,16 @@ class MitgliederScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Expanded(
                     child: availableUsers.isEmpty
-                        ? const Center(
+                        ? Center(
                             child: Text(
-                              'Alle User sind bereits in dieser Gruppe',
+                              l10n.allUsersAlreadyInGroup,
                               style: TextStyle(color: AppColors.textSecondary),
                             ),
                           )
                         : filteredUsers.isEmpty
-                            ? const Center(
+                            ? Center(
                                 child: Text(
-                                  'Keine User gefunden',
+                                  l10n.noUsersFound,
                                   style: TextStyle(color: AppColors.textSecondary),
                                 ),
                               )
@@ -726,7 +746,7 @@ class MitgliederScreen extends StatelessWidget {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Schließen'),
+                child: Text(l10n.close),
               ),
             ],
           );
@@ -736,12 +756,13 @@ class MitgliederScreen extends StatelessWidget {
   }
 
   Future<void> _addMemberToGroup(BuildContext context, String userId) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       final groupState = context.read<GroupState>();
       final group = groupState.group;
       
       if (group == null) {
-        throw Exception('Keine Gruppe gefunden');
+        throw Exception(l10n.groupNotFound);
       }
       
       await groupState.addMemberToGroup(group.id, userId);
@@ -750,8 +771,8 @@ class MitgliederScreen extends StatelessWidget {
         Navigator.pop(context);
         
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Mitglied wurde erfolgreich hinzugefügt!'),
+          SnackBar(
+            content: Text(l10n.memberAddedSuccessfully),
             backgroundColor: Colors.green,
           ),
         );
@@ -760,7 +781,7 @@ class MitgliederScreen extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Fehler beim Hinzufügen: $e'),
+            content: Text(l10n.addMemberFailed(e.toString())),
             backgroundColor: Colors.red,
           ),
         );
@@ -769,6 +790,7 @@ class MitgliederScreen extends StatelessWidget {
   }
 
   void _showUserTasks(BuildContext context, String userId, String userName) {
+    final l10n = AppLocalizations.of(context)!;
     final taskState = context.read<TaskState>();
     
     final userTasks = taskState.tasks
@@ -792,7 +814,7 @@ class MitgliederScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Text('Aufgaben von $userName'),
+            Text(l10n.tasksOfUser(userName)),
           ],
         ),
         content: SizedBox(
@@ -817,9 +839,9 @@ class MitgliederScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildStatBadge('📋 ${userTasks.length} total', Colors.blue),
-                        _buildStatBadge('⏳ ${openTasks.length} offen', Colors.orange),
-                        _buildStatBadge('✅ ${completedTasks.length} erledigt', Colors.green),
+                        _buildStatBadge('📋 ${l10n.taskCountTotal}', Colors.blue),
+                        _buildStatBadge('⏳ ${l10n.taskCountOpen(openTasks.length)}', Colors.orange),
+                        _buildStatBadge('✅ ${l10n.taskCountCompleted(completedTasks.length)}', Colors.green),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -850,10 +872,10 @@ class MitgliederScreen extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              'Punkte: ${task.points} • ${task.isCompleted ? "Erledigt" : "Offen"}',
+                              'Punkte: ${task.points} • ${task.isCompleted ? l10n.completed : l10n.open}',
                             ),
                             trailing: Chip(
-                              label: Text('${task.points} Pkt'),
+                              label: Text(l10n.pointsShort(task.points)),
                               backgroundColor: task.isCompleted 
                                   ? Colors.green.shade100 
                                   : Colors.orange.shade100,
@@ -869,7 +891,7 @@ class MitgliederScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Schließen'),
+            child: Text(l10n.close),
           ),
         ],
       ),
@@ -1105,9 +1127,9 @@ class OffeneAufgabenScreen extends StatelessWidget {
     return _SubScreenScaffold(
       title: l10n.openTasks,
       child: openTasks.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
-                "Keine offenen Aufgaben in dieser Gruppe",
+                l10n.noOpenTasksInGroup,
                 style: TextStyle(color: AppColors.textSecondary),
               ),
             )
@@ -1130,7 +1152,7 @@ class OffeneAufgabenScreen extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () => _assignTaskToMe(context, task.id!),
                         icon: const Icon(Icons.person_add, size: 18),
-                        label: const Text('Mir zuweisen'),
+                        label: Text(l10n.assignToMe),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.blue,
                           foregroundColor: Colors.white,
@@ -1150,10 +1172,11 @@ class OffeneAufgabenScreen extends StatelessWidget {
   }
 
   Future<void> _assignTaskToMe(BuildContext context, String taskId) async {
+    final l10n = AppLocalizations.of(context)!;
     final currentUserId = context.read<UserState>().user?.id;
     if (currentUserId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Kein Benutzer eingeloggt')),
+        SnackBar(content: Text(l10n.noLoggedInUser)),
       );
       return;
     }
@@ -1163,8 +1186,8 @@ class OffeneAufgabenScreen extends StatelessWidget {
       
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Aufgabe wurde dir erfolgreich zugewiesen!'),
+          SnackBar(
+            content: Text(l10n.taskAssignedSuccessfully),
             backgroundColor: Colors.green,
           ),
         );
@@ -1173,12 +1196,14 @@ class OffeneAufgabenScreen extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Fehler beim Zuweisen: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+            content: Text(
+              l10n.taskAssignmentFailed(e.toString()),
+              ),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
       }
-    }
   }
 }
 
@@ -1205,9 +1230,9 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
     return _SubScreenScaffold(
       title: l10n.assignedTasks,
       child: assignedTasks.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
-                "Keine zugewiesenen Aufgaben in dieser Gruppe",
+                l10n.noAssignedTasksInGroup,
                 style: TextStyle(color: AppColors.textSecondary),
               ),
             )
@@ -1230,7 +1255,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () => _completeTask(context, task.id!, task.points),
                         icon: const Icon(Icons.check, size: 18),
-                        label: Text('Task erledigen (+${task.points} Pkt)'),
+                        label: Text(l10n.completeTaskWithPoints(task.points),),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.green,
                           foregroundColor: Colors.white,
@@ -1250,6 +1275,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
   }
 
   Future<void> _completeTask(BuildContext context, String taskId, int points) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       final taskState = context.read<TaskState>();
       
@@ -1259,7 +1285,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
       
       if (assignedUserId == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Keine zugewiesene Person gefunden')),
+          SnackBar(content: Text(l10n.noAssignedUserFound)),
         );
         return;
       }
@@ -1271,7 +1297,11 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
         final userName = _getUserName(context, assignedUserId);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Task erledigt! +$points Punkte an $userName! 🎉'),
+            content: Text(l10n.taskCompletedForUser(
+              points,
+              userName,
+              ),
+              ),
             backgroundColor: Colors.green,
           ),
         );
@@ -1280,7 +1310,9 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Fehler: $e'),
+            content: Text(
+              l10n.operationFailed(e.toString()),
+              ),
             backgroundColor: Colors.red,
           ),
         );
@@ -1314,9 +1346,9 @@ class ErledigteAufgabenScreen extends StatelessWidget {
     return _SubScreenScaffold(
       title: l10n.closedTasks,
       child: completedTasks.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
-                "Keine erledigten Aufgaben in dieser Gruppe",
+                l10n.noCompletedTasksInGroup,
                 style: TextStyle(color: AppColors.textSecondary),
               ),
             )
@@ -1379,6 +1411,7 @@ Widget _buildTaskCard(
   required String? assignedUserId,
   required bool isCompleted,
 }) {
+  final l10n = AppLocalizations.of(context)!;
   final userState = Provider.of<UserState>(context, listen: false);
   
   String assignedUserName = '';
@@ -1507,7 +1540,7 @@ Widget _buildTaskCard(
                         Icon(Icons.star, size: 14, color: Colors.amber.shade700),
                         const SizedBox(width: 4),
                         Text(
-                          '$points Pkt',
+                           l10n.pointsShort(points),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -1523,7 +1556,7 @@ Widget _buildTaskCard(
                           Icon(Icons.person, size: 14, color: Colors.blue.shade700),
                           const SizedBox(width: 4),
                           Text(
-                            assignedUserName.isNotEmpty ? assignedUserName : 'Zugewiesen',
+                            assignedUserName.isNotEmpty ? assignedUserName : l10n.assigned,
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.blue.shade700,
@@ -1543,7 +1576,7 @@ Widget _buildTaskCard(
                         child: Text(
                           assignedUserName.isNotEmpty 
                               ? '✅ $assignedUserName' 
-                              : '✅ Erledigt',
+                              : '✅ ${l10n.completed}',
                           style: TextStyle(
                             fontSize: 11,
                             color: Colors.green.shade700,
