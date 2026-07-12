@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -62,7 +64,6 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          // "Task erledigen" Button (mit l10n)
                           Expanded(
                             child: ElevatedButton.icon(
                               onPressed: taskId == null
@@ -102,11 +103,11 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
                                 task.title,
                                 task.assignedUserId!,
                               ),
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.notifications_active,
                                 size: 18,
                               ),
-                              label: const Text('🔔 Erinnern'),
+                              label: Text('🔔 ${l10n.sendReminder}'),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.orange,
                                 foregroundColor: Colors.white,
@@ -204,20 +205,20 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
     }
   }
 
-  // Hier ist noch mit Hartem Text
   Future<void> _sendReminder(
     BuildContext context,
     String taskTitle,
     String assignedUserId,
   ) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       final userState = context.read<UserState>();
       final currentUserId = userState.user?.id;
 
       if (currentUserId == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Kein Benutzer eingeloggt'),
+          SnackBar(
+            content: Text(l10n.noLoggedInUser),
           ),
         );
         return;
@@ -229,6 +230,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
         receiverUserId: assignedUserId,
         senderUserId: currentUserId,
         userState: userState,
+        l10n: l10n,
       );
 
       if (!context.mounted) {
@@ -237,23 +239,27 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
 
       final assignedUser = userState.users.firstWhere(
         (u) => u.id == assignedUserId,
-        orElse: () => throw Exception('User nicht gefunden'),
+        orElse: () => throw Exception(l10n.user),
       );
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('✅ Erinnerung an ${assignedUser.name} gesendet!'),
+          content: Text('✅ ${l10n.sendReminder}'),
           backgroundColor: Colors.green,
         ),
       );
     } catch (error) {
       if (!context.mounted) {
         return;
-      }
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Fehler: $error'),
+        }
+        
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              l10n.reminderFailed(
+                error.toString(),
+              ),
+            ),
           backgroundColor: Colors.red,
         ),
       );

@@ -244,5 +244,91 @@
   "loginNameRequired": "Bitte einen Namen eingeben",
   "loginNameHint": "Wie heißt du?",
   "login": "Anmelden",
-  "taskHasNoValidIdYet": "Die Aufgabe hat noch keine gültige ID."
+  "taskHasNoValidIdYet": "Die Aufgabe hat noch keine gültige ID.",
+  "sendReminder": "Erinnern",
+"reminderSentToUser": "Erinnerung an {userName} gesendet.",
+"@reminderSentToUser": {
+  "placeholders": {
+    "userName": {
+      "type": "String"
+    }
+  }
+},
+"reminderFailed": "Erinnerung konnte nicht gesendet werden: {error}",
+"@reminderFailed": {
+  "placeholders": {
+    "error": {
+      "type": "String"
+    }
+  }
+},
+"dailyTasksChannelName": "Tägliche Aufgaben",
+"dailyTasksChannelDescription": "Deine heutigen Aufgaben",
+"groupReminderChannelName": "Erinnerungen",
+"groupReminderChannelDescription": "Erinnerungen aus deiner Gruppe",
+
+"goodMorning": "Guten Morgen!",
+"noTasksTodayNotification": "Heute hast du keine Aufgaben. Genieß den Tag!",
+"tasksTodayNotification": "{count} Aufgaben heute",
+"@tasksTodayNotification": {
+  "placeholders": {
+    "count": {
+      "type": "int"
+    }
+  }
+},
+
+"notificationTaskEntry": "• {title} ({points} Pkt)",
+"@notificationTaskEntry": {
+  "placeholders": {
+    "title": {
+      "type": "String"
+    },
+    "points": {
+      "type": "int"
+    }
+  }
+},
+
+"testNotificationTitle": "TEST: {title}",
+"@testNotificationTitle": {
+  "placeholders": {
+    "title": {
+      "type": "String"
+    }
+  }
+},
+
+"testNotificationBody": "TEST-Modus: {body}",
+"@testNotificationBody": {
+  "placeholders": {
+    "body": {
+      "type": "String"
+    }
+  }
+},
+
+"senderNotFound": "Absender nicht gefunden",
+"receiverNotFound": "Empfänger nicht gefunden",
+
+"reminderNotificationTitle": "Erinnerung von {senderName}",
+"@reminderNotificationTitle": {
+  "placeholders": {
+    "senderName": {
+      "type": "String"
+    }
+  }
+},
+
+"reminderNotificationBody": "Bitte kümmere dich um „{taskTitle}“!",
+"@reminderNotificationBody": {
+  "placeholders": {
+    "taskTitle": {
+      "type": "String"
+    }
+  }
+},
+
+"testNotification": "Test",
+"testNotificationBodyText": "Push-Benachrichtigungen funktionieren!"
 }

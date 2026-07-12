@@ -249,5 +249,91 @@
   "loginNameRequired": "Please enter a name",
   "loginNameHint": "What is your name?",
   "login": "Log in",
-  "taskHasNoValidIdYet": "The task does not have a valid ID yet."
+  "taskHasNoValidIdYet": "The task does not have a valid ID yet.",
+  "sendReminder": "Send reminder",
+"reminderSentToUser": "Reminder sent to {userName}.",
+"@reminderSentToUser": {
+  "placeholders": {
+    "userName": {
+      "type": "String"
+    }
+  }
+},
+"reminderFailed": "The reminder could not be sent: {error}",
+"@reminderFailed": {
+  "placeholders": {
+    "error": {
+      "type": "String"
+    }
+  }
+},
+"dailyTasksChannelName": "Daily tasks",
+"dailyTasksChannelDescription": "Your tasks for today",
+"groupReminderChannelName": "Reminders",
+"groupReminderChannelDescription": "Reminders from your group",
+
+"goodMorning": "Good morning!",
+"noTasksTodayNotification": "You have no tasks today. Enjoy your day!",
+"tasksTodayNotification": "{count} tasks today",
+"@tasksTodayNotification": {
+  "placeholders": {
+    "count": {
+      "type": "int"
+    }
+  }
+},
+
+"notificationTaskEntry": "• {title} ({points} pts)",
+"@notificationTaskEntry": {
+  "placeholders": {
+    "title": {
+      "type": "String"
+    },
+    "points": {
+      "type": "int"
+    }
+  }
+},
+
+"testNotificationTitle": "TEST: {title}",
+"@testNotificationTitle": {
+  "placeholders": {
+    "title": {
+      "type": "String"
+    }
+  }
+},
+
+"testNotificationBody": "TEST mode: {body}",
+"@testNotificationBody": {
+  "placeholders": {
+    "body": {
+      "type": "String"
+    }
+  }
+},
+
+"senderNotFound": "Sender not found",
+"receiverNotFound": "Recipient not found",
+
+"reminderNotificationTitle": "Reminder from {senderName}",
+"@reminderNotificationTitle": {
+  "placeholders": {
+    "senderName": {
+      "type": "String"
+    }
+  }
+},
+
+"reminderNotificationBody": "Please take care of “{taskTitle}”!",
+"@reminderNotificationBody": {
+  "placeholders": {
+    "taskTitle": {
+      "type": "String"
+    }
+  }
+},
+
+"testNotification": "Test",
+"testNotificationBodyText": "Push notifications are working!"
 }

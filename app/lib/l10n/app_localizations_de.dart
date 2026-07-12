@@ -340,4 +340,80 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taskHasNoValidIdYet => 'Die Aufgabe hat noch keine gültige ID.';
+
+  @override
+  String get sendReminder => 'Erinnern';
+
+  @override
+  String reminderSentToUser(String userName) {
+    return 'Erinnerung an $userName gesendet.';
+  }
+
+  @override
+  String reminderFailed(String error) {
+    return 'Erinnerung konnte nicht gesendet werden: $error';
+  }
+
+  @override
+  String get dailyTasksChannelName => 'Tägliche Aufgaben';
+
+  @override
+  String get dailyTasksChannelDescription => 'Deine heutigen Aufgaben';
+
+  @override
+  String get groupReminderChannelName => 'Erinnerungen';
+
+  @override
+  String get groupReminderChannelDescription =>
+      'Erinnerungen aus deiner Gruppe';
+
+  @override
+  String get goodMorning => 'Guten Morgen!';
+
+  @override
+  String get noTasksTodayNotification =>
+      'Heute hast du keine Aufgaben. Genieß den Tag!';
+
+  @override
+  String tasksTodayNotification(int count) {
+    return '$count Aufgaben heute';
+  }
+
+  @override
+  String notificationTaskEntry(String title, int points) {
+    return '• $title ($points Pkt)';
+  }
+
+  @override
+  String testNotificationTitle(String title) {
+    return 'TEST: $title';
+  }
+
+  @override
+  String testNotificationBody(String body) {
+    return 'TEST-Modus: $body';
+  }
+
+  @override
+  String get senderNotFound => 'Absender nicht gefunden';
+
+  @override
+  String get receiverNotFound => 'Empfänger nicht gefunden';
+
+  @override
+  String reminderNotificationTitle(String senderName) {
+    return 'Erinnerung von $senderName';
+  }
+
+  @override
+  String reminderNotificationBody(String taskTitle) {
+    return 'Bitte kümmere dich um „$taskTitle“!';
+  }
+
+  @override
+  String get testNotification => 'Test';
+
+  @override
+  String get testNotificationBodyText =>
+      'Push-Benachrichtigungen funktionieren!';
 }

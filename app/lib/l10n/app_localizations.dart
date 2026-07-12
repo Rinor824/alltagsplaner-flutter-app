@@ -678,6 +678,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The task does not have a valid ID yet.'**
   String get taskHasNoValidIdYet;
+
+  /// No description provided for @sendReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reminder'**
+  String get sendReminder;
+
+  /// No description provided for @reminderSentToUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent to {userName}.'**
+  String reminderSentToUser(String userName);
+
+  /// No description provided for @reminderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder could not be sent: {error}'**
+  String reminderFailed(String error);
+
+  /// No description provided for @dailyTasksChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily tasks'**
+  String get dailyTasksChannelName;
+
+  /// No description provided for @dailyTasksChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks for today'**
+  String get dailyTasksChannelDescription;
+
+  /// No description provided for @groupReminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get groupReminderChannelName;
+
+  /// No description provided for @groupReminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders from your group'**
+  String get groupReminderChannelDescription;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning!'**
+  String get goodMorning;
+
+  /// No description provided for @noTasksTodayNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no tasks today. Enjoy your day!'**
+  String get noTasksTodayNotification;
+
+  /// No description provided for @tasksTodayNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tasks today'**
+  String tasksTodayNotification(int count);
+
+  /// No description provided for @notificationTaskEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'• {title} ({points} pts)'**
+  String notificationTaskEntry(String title, int points);
+
+  /// No description provided for @testNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TEST: {title}'**
+  String testNotificationTitle(String title);
+
+  /// No description provided for @testNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TEST mode: {body}'**
+  String testNotificationBody(String body);
+
+  /// No description provided for @senderNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender not found'**
+  String get senderNotFound;
+
+  /// No description provided for @receiverNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient not found'**
+  String get receiverNotFound;
+
+  /// No description provided for @reminderNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder from {senderName}'**
+  String reminderNotificationTitle(String senderName);
+
+  /// No description provided for @reminderNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please take care of “{taskTitle}”!'**
+  String reminderNotificationBody(String taskTitle);
+
+  /// No description provided for @testNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get testNotification;
+
+  /// No description provided for @testNotificationBodyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications are working!'**
+  String get testNotificationBodyText;
 }
 
 class _AppLocalizationsDelegate
