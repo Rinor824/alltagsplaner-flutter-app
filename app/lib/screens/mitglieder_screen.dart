@@ -8,7 +8,6 @@ import '../states/group_state.dart';
 import '../models/app_user.dart';
 import '../widgets/member_row.dart';
 import '../widgets/stat_badge.dart';
-//import '../widgets/helpers.dart';
 
 class MitgliederScreen extends StatelessWidget {
   const MitgliederScreen({super.key});

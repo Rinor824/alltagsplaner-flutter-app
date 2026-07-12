@@ -22,7 +22,7 @@ class ZugewieseneAufgabenScreen extends StatelessWidget {
         .where((task) => 
           task.groupId == groupId &&
           task.assignedUserId != null &&
-          groupMembers.contains(task.assignedUserId) &&  // 🔥 NUR wenn User noch in Gruppe
+          groupMembers.contains(task.assignedUserId) &&  
           !task.isCompleted
         )
         .toList();

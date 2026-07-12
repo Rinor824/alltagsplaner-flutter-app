@@ -21,7 +21,7 @@ class ErledigteAufgabenScreen extends StatelessWidget {
         .where((task) => 
           task.groupId == groupId && 
           task.isCompleted &&
-          (task.assignedUserId == null || groupMembers.contains(task.assignedUserId))  // 🔥 NUR wenn User noch in Gruppe
+          (task.assignedUserId == null || groupMembers.contains(task.assignedUserId))
         )
         .toList();
 
