@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../models/task.dart';
 import '../states/task_state.dart';
 import '../states/group_state.dart';
+import '../core/app_theme.dart';
 
 
 class CreateTaskScreen extends StatefulWidget {
@@ -94,20 +95,20 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
     final l10n = AppLocalizations.of(context)!;
     final groupMembers = context.watch<GroupState>().members;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F8F8),
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(l10n.newTask,
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
         centerTitle: true,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
-          child: Container(color: Colors.grey[300], height: 1.0),
+          child: Container(color: AppColors.border, height: 1.0),
         ),
       ),
       body: Stack(
@@ -120,9 +121,9 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   controller: _titleController,
                   decoration: InputDecoration(
                     hintText: l10n.name,
-                    hintStyle: TextStyle(color: Colors.grey),
+                    hintStyle: TextStyle(color: AppColors.textSecondary),
                     enabledBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey, width: 0.5),
+                      borderSide: BorderSide(color: AppColors.textSecondary, width: 0.5),
                     ),
                   ),
                 )),
@@ -131,9 +132,9 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   controller: _descriptionController,
                   decoration: InputDecoration(
                     hintText: l10n.description,
-                    hintStyle: TextStyle(color: Colors.grey),
+                    hintStyle: TextStyle(color: AppColors.textSecondary),
                     enabledBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey, width: 0.5),
+                      borderSide: BorderSide(color: AppColors.textSecondary, width: 0.5),
                     ),
                   ),
                 )),
@@ -152,7 +153,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 _buildRow('${l10n.points}:', Row(
                   children: [2, 4, 8].map((value) {
                     final isSelected = _selectedPoints == value;
-                    final color = value == 2 ? Colors.green : value == 4 ? Colors.amber : Colors.red;
+                    final color = value == 2 ? AppColors.pointsEasy : value == 4 ? AppColors.pointsMedium : AppColors.pointsHard
                     return Padding(
                       padding: const EdgeInsets.only(right: 16),
                       child: GestureDetector(
@@ -165,7 +166,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 const SizedBox(height: 32),
                 _buildRow('${l10n.responsibility}:', DropdownButton<String?>(
                   value: _assignedUserId,
-                  hint: const Text('Niemand', style: TextStyle(color: Colors.grey)),
+                  hint: const Text('Niemand', style: TextStyle(color: AppColors.textSecondary)),
                   isExpanded: true,
                   items: [
                     DropdownMenuItem<String?>(
@@ -191,7 +192,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 FloatingActionButton(
                   heroTag: 'cancelTask',
                   onPressed: () => Navigator.of(context).pop(),
-                  backgroundColor: Colors.red[400],
+                  backgroundColor: AppColors.danger,
                   elevation: 0,
                   child: const Icon(Icons.close, color: Colors.black),
                 ),
@@ -199,9 +200,9 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 FloatingActionButton(
                   heroTag: 'saveTask',
                   onPressed: _saveTask,
-                  backgroundColor: Colors.green[400],
+                  backgroundColor: AppColors.success,
                   elevation: 0,
-                  child: const Icon(Icons.check, color: Colors.black),
+                  child: const Icon(Icons.check, color: AppColors.textPrimary),
                 ),
               ],
             ),
@@ -224,7 +225,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   Widget _buildGrayPill(String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: AppColors.border , borderRadius: BorderRadius.circular(20)),
       child: Text(text, style: const TextStyle(fontSize: 14)),
     );
   }
@@ -236,7 +237,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
       decoration: BoxDecoration(
         color: color,
         shape: BoxShape.circle,
-        border: isSelected ? Border.all(color: Colors.black, width: 3) : null,
+        border: isSelected ? Border.all(color: AppColors.textPrimary, width: 3) : null,
       ),
       alignment: Alignment.center,
       child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),

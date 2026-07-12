@@ -18,6 +18,10 @@ class AppColors {
   static const warning = Color(0xFFFFB84D);
   static const danger = Color(0xFFE57373);
 
+  static const pointsEasy = Color(0xFF67B26F);
+  static const pointsMedium = Color(0xFFFFB84D);
+  static const pointsHard = Color(0xFFE57373);
+
   static const pointsBackground = Color(0xFFFFE7B8);
   static const pointsText = Color(0xFF8A5A00);
 
