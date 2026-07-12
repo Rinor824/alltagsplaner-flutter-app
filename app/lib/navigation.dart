@@ -36,18 +36,22 @@ class _MainNavigationState extends State<MainNavigation> {
 
       body: _screens[_selectedIndex],
 
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: Container(
+      decoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(color: AppColors.border, width: 1),
+        ),
+      ),
+      child: NavigationBar(
         selectedIndex: _selectedIndex,
         backgroundColor: AppColors.surface,
         indicatorColor: AppColors.primary.withValues(alpha: 0.15),
-
         onDestinationSelected: (index) {
           setState(() {
             _selectedIndex = index;
           });
         },
-
-        destinations:[
+        destinations: [
           NavigationDestination(
             selectedIcon: const Icon(Icons.home_rounded),
             icon: const Icon(Icons.home_outlined),
@@ -65,6 +69,7 @@ class _MainNavigationState extends State<MainNavigation> {
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 }

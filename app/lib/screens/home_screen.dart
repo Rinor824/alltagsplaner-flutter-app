@@ -74,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: Container(
                 width: double.infinity,
-                color: AppColors.surface,
+                color: AppColors.background,
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.m),
                   child: Column(
