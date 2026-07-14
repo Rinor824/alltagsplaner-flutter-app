@@ -60,19 +60,19 @@ Ein Nutzer kann über groupIds mit Gruppen verbunden werden. Eine Gruppe speiche
 
 Aufgaben-IDs werden nicht zusätzlich in Nutzern oder Gruppen gespeichert, da Aufgaben über ihre Felder groupId und assignedUserId gesucht werden können. Dadurch wird vermieden, dass dieselben Beziehungen doppelt gepflegt werden müssen.
 
-## Architecture Overview
+## Architecture Overview - Daniel
 Explain the structure of the app.
 grobes Uml diagramm nicht perfekt
 
-## Main Features
+## Main Features - Michi
 Describe the implemented MVP features.
 Erkläre was umgesetzt wurde und was nicht
 
-## Navigation
+## Navigation - Rinor
  Mit Powerpoint und Pfeilen, Bild hier rein
 
-## State Management
+## State Management - Michi
 Explain how state is handled.
 
-## Technical Challenges
+## Technical Challenges - Inam
 Describe technical challenges and solutions.
