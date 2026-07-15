@@ -1,6 +1,6 @@
-# WG Manager
+# FairTask
 
-WG Manager ist eine App zur Organisation gemeinsamer Aufgaben in Wohngemeinschaften. Die Anwendung richtet sich an Mitbewohner, die wiederkehrende Aufgaben wie Putzen, Müll rausbringen, Einkaufen oder Aufräumen besser koordinieren möchten.
+FairTask ist eine App zur Organisation gemeinsamer Aufgaben in Wohngemeinschaften. Die Anwendung richtet sich an Mitbewohner, die wiederkehrende Aufgaben wie Putzen, Müll rausbringen, Einkaufen oder Aufräumen besser koordinieren möchten.
 
 Ziel der Anwendung ist es, WG-Aufgaben transparenter, verbindlicher und fairer zu organisieren. Die App soll sichtbar machen, welche Aufgaben anstehen, wer zuständig ist und wer sich regelmäßig beteiligt. Ein besonderer Fokus liegt auf wiederkehrenden Aufgaben und einem Ranking-System, das erledigte Aufgaben sichtbar macht und die Motivation zur Beteiligung erhöhen soll.
 

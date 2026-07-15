@@ -127,6 +127,76 @@ Auch die Kategorie „Offene Aufgaben“ war für beide Testpersonen unklar. Die
 
 Weitere Probleme betrafen die Mitgliederverwaltung, die Klickbarkeit des Gruppennamens und die visuelle Unterscheidung zwischen Aufgaben- und Benutzernamen. Zusätzlich wurden eine Wochenansicht und Checklisten innerhalb von Aufgaben als mögliche Erweiterungen vorgeschlagen.
 
+### Accessibility Evaluation
+
+#### Vorgehensweise
+
+Die Anwendung wurde mit dem Android Accessibility Scanner untersucht. Dabei wurden zwölf verschiedene Screens beziehungsweise Zustände der Anwendung überprüft.
+
+Der Scanner untersuchte insbesondere:
+
+* fehlende oder unverständliche Labels für Screenreader
+* zu kleine Touch-Ziele
+* doppelte Objektbeschreibungen
+* sichtbare Texte, die nicht vollständig im Accessibility-Label enthalten sind
+
+Die gefundenen Hinweise wurden anschließend zusammengefasst. Wiederkehrende Hinweise wurden nicht für jeden Screen einzeln aufgeführt.
+
+#### Ergebnisse des Accessibility Scanners
+
+| Problem                                      | Betroffene Screens  | Beobachtung                                                                                                                | Mögliche Auswirkung                                                                                                                                                                | Verbesserungsvorschlag                                                                                                                                                                                                  |
+| -------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fehlende Objektlabels                        | Homepage, Edit Task, Ranking | Mehrere interaktive Elemente besitzen möglicherweise kein für die Sprachausgabe lesbares Label.                            | Personen, die einen Screenreader verwenden, können möglicherweise nicht erkennen, welche Funktion ein Element besitzt.                                                             | Icon-Schaltflächen und andere interaktive Elemente könnten eindeutige Labels wie „Vorheriger Tag“, „Nächster Tag“, „Zurück“ oder „Aufgabe erstellen“ erhalten.                                                          |
+| Zu kleine Touch-Ziele                        | Edit Task                  | Ein anklickbares Element besitzt nur eine Höhe von 36 dp. Drei weitere Elemente sind jeweils nur 40 × 40 dp groß.          | Die Elemente können für Personen mit motorischen Einschränkungen schwerer zu treffen sein.                                                                                         | Die anklickbaren Flächen könnten auf mindestens 48 × 48 dp vergrößert werden. Die sichtbaren Icons müssten dafür nicht zwingend größer werden.                                                                          |      |
+| Sichtbarer Text fehlt im Accessibility-Label | Task Screen               | Der sichtbare Text „Open“ ist nicht im Bedienungshilfen-Label enthalten.                                                   | Die vorgelesene Beschreibung stimmt nicht vollständig mit dem sichtbaren Inhalt überein. Dies kann besonders bei gemeinsamer Nutzung von Screenreader und Anzeige verwirrend sein. | Das Accessibility-Label könnte den sichtbaren Text enthalten oder durch eine eindeutige deutsche Beschreibung wie „Offene Aufgaben“ ersetzt werden.                                                                     |
+| Technische ID im sichtbaren Text             | Gruppen Screen        | Der Scanner erkennt die sichtbare Zeichenfolge „ID: ACX3Uqq7luWWbrpFCHaz“, die nicht im Accessibility-Label enthalten ist. | Eine technische Datenbank-ID ist für Nutzende in der Regel nicht verständlich und kann bei der Sprachausgabe unnötig vorgelesen werden.                                            | Die technische ID könnte in der Benutzeroberfläche ausgeblendet oder durch eine verständliche Gruppenbezeichnung ersetzt werden. Falls sie angezeigt werden muss, sollte das Label den Inhalt verständlich beschreiben. |
+| Name fehlt im Accessibility-Label            | Erledigte Aufgaben                  | Der sichtbare Name „Antenin“ ist nicht vollständig im Bedienungshilfen-Label enthalten.                                    | Der sichtbare und der vorgelesene Inhalt stimmen möglicherweise nicht überein.                                                                                                     | Das Label könnte den Namen sowie seine Bedeutung enthalten, beispielsweise „Antenin, Gruppenmitglied“.                                                                                                                  |
+
+#### Fehlende Objektlabels
+
+Der häufigste Hinweis des Accessibility Scanners waren fehlende Objektlabels. Dieser Hinweis trat auf mehreren Screens jeweils an ähnlichen Positionen auf. Es handelt sich dabei um wiederkehrende Icon-Schaltflächen, beispielsweise Pfeile zur Navigation oder Zurück-Schaltflächen.
+
+Ohne ein verständliches Label könnte ein Screenreader nur „Schaltfläche“ oder keine sinnvolle Beschreibung ausgeben. Dadurch wäre nicht erkennbar, welche Aktion durch das Element ausgeführt wird.
+
+Eine mögliche Verbesserung wäre die Verwendung konkreter Beschreibungen wie:
+
+* „Vorheriger Tag“
+* „Nächster Tag“
+* „Zurück“
+* „Aufgabe erstellen“
+* „Mitglied hinzufügen“
+
+#### Touch-Zielgrößen
+
+Auf Screen 3 meldete der Scanner vier zu kleine Touch-Ziele. Ein Element besaß lediglich eine Höhe von 36 dp. Drei weitere Elemente hatten eine Größe von jeweils 40 × 40 dp.
+
+Der Scanner empfiehlt für diese Elemente eine Größe von mindestens 48 × 48 dp. Größere anklickbare Flächen könnten die Bedienung für Personen mit eingeschränkter Feinmotorik erleichtern.
+
+#### Sichtbarer und vorgelesener Text
+
+Auf mehreren Screens stellte der Scanner fest, dass sichtbarer Text nicht im Accessibility-Label enthalten war. Dies betraf unter anderem:
+
+* „Open“
+* einen Mitgliedsnamen
+* eine technische Gruppen-ID
+
+Wenn sichtbarer und vorgelesener Inhalt voneinander abweichen, kann dies zu Verwirrung führen. Die Labels sollten deshalb den sichtbaren Inhalt enthalten oder eine gleichwertige, verständlichere Beschreibung verwenden.
+
+Bei der technischen ID ist zusätzlich zu prüfen, ob diese überhaupt für Nutzende sichtbar sein muss. Eine automatisch erzeugte Datenbank-ID besitzt für die normale Bedienung wahrscheinlich keinen Mehrwert.
+
+#### Zusammenfassung
+
+Der Accessibility Scanner zeigte vor allem Probleme bei der semantischen Beschriftung von Elementen. Viele interaktive Elemente besitzen möglicherweise kein eindeutiges Label oder ihre vorgelesene Beschreibung stimmt nicht vollständig mit dem sichtbaren Text überein.
+
+Zusätzlich wurden auf einem Screen mehrere zu kleine Touch-Ziele erkannt. Wiederkehrende Namen und technische IDs könnten bei der Nutzung eines Screenreaders ebenfalls unverständlich sein.
+
+Die wichtigsten Verbesserungspotenziale sind:
+
+1. Icon-Schaltflächen und interaktive Elemente eindeutig beschriften.
+2. Touch-Ziele auf mindestens 48 × 48 dp vergrößern.
+3. Gleiche Namen durch zusätzlichen Kontext unterscheidbar machen.
+4. Sichtbaren und vorgelesenen Text aufeinander abstimmen.
+5. Technische IDs aus der regulären Benutzeroberfläche entfernen oder verständlicher darstellen.
 
 ## Severity
 Which problems are most critical?
