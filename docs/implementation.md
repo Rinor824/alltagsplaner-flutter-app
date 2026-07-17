@@ -122,7 +122,16 @@ Diese Features sind noch nicht in der App enthalten:
 
 
 ## Navigation - Rinor
- Mit Powerpoint und Pfeilen, Bild hier rein
+Die App hat drei Hauptbereiche (Home, Group, Settings), die über die Tab-Leiste unten gewechselt werden. Innerhalb des Group-Tabs gibt es (Ranking, Members, Open/Assigned/Completed Tasks), die einen eigenen Zurück-Pfeil haben. Screens wie „Neue Aufgabe" legen sich über die gesamte Ansicht, inklusive Tab-Leiste.
+
+### Aufgabe erstellen
+![Aufgabe erstellen: Home → Group-Tab → Neue Aufgabe](navigation1.png)
+
+### Aufgaben-Detail und Einstellungen
+![Home → Task-Detail und Home → Settings](navigation2.png)
+
+### Unterseiten im Group-Tab
+![Seiten des Group-Tabs](navigation3.png)
 
 ## State Management - Michi
 Die App hat vier Hauptzustände:
