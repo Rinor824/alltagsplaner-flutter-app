@@ -144,4 +144,4 @@ SettingsState - Speichert Einstellungen wie die Sprache
 Das Wichtige: Wenn sich irgendwas ändert (z.B. eine Task erledigt wird), bekommt die App das sofort mit und zeigt es allen Benutzern an. Das passiert automatisch - man muss die App nicht neuladen.
 
 ## Technical Challenges - Inam
-Describe technical challenges and solutions.
+Die User zu verbinden, die sich auf unterschiedlichen Endgeräten in unterschiedlichen Netzwerken aufhalten, nutzt die App Firebase als Datenbank. Daher musste das Entwicklerteam lernen, wie Firebase funktioniert um es richtig einzusetzen. Für die Einarbeitung in Firebase haben wir nur die Webseiten pub.dev und firebase.flutter.dev genutzt.
