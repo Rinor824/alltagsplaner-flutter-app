@@ -17,8 +17,8 @@ Please complete the following list according to the instructions provided in the
 
 - User Research & Requirement Engineering: (18%), [10-30%]: 10 %
 - Prototype, Design, UX: (25%), [15-35%] : 30 %
-- Implementation (45%), [35-55%] :  %
-- UX-Evaluation: (12%), [5-20%]:  %
+- Implementation (45%), [35-55%] : 45 %
+- UX-Evaluation: (12%), [5-20%]: 15 %
 
 
 Your final submission is a **GitLab Pages website generated from this repository**.

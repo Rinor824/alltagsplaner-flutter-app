@@ -1,8 +1,7 @@
 # Usability Evaluation
 
-## Evaluation Method
-Which evaluation methods did you use?
-### Heuristic Evaluation
+## Evaluation Methoden
+### Heuristische Evaluation
 - **Evaluators:** Solo
 - **Screens evaluated:** Groupscreen,Mitgliedersscreen,Rankingscreen,Aufgabenscreens(Offene,Zugewiesene,Erledigte),
 - **Heuristics applied:** Nielsen's 10 Usability Heuristics
@@ -14,9 +13,8 @@ Describe the test setup.
 ## Tasks
 Which tasks did participants perform?
 
-## Findings
 
-## Findings
+## Ergebnisse der heuristischen Evaluation
 
 | ID | Issue | Location | Severity |
 |---|---|---|---|
@@ -58,7 +56,7 @@ Which tasks did participants perform?
 ### H3 – User Control and Freedom
 **Bewertung:** 🔴 Nicht ausreichend eingehalten – größte Schwachstelle
 
-**Betroffene Issues:** F-03, F-04, F-06, F-10
+**Betroffene Issues:** F-03, F-04, F-06, F-07, F-10
 
 **Problem:** Nutzer:innen haben zu wenig Kontrolle über ihre Aktionen. Kritische Operationen (Erledigen, Löschen, Hinzufügen, Zuweisen) sind entweder irreversibel oder es fehlt eine Bestätigungsmöglichkeit. Besonders problematisch: Aufgaben können ohne Undo erledigt werden und fremde Aufgaben ohne Rückfrage abgeschlossen werden.
 
@@ -325,14 +323,14 @@ Die wichtigsten Verbesserungspotenziale sind:
 5. Technische IDs aus der regulären Benutzeroberfläche entfernen oder verständlicher darstellen.
 
 ### Cognitive Walkthrough
-In diesen Teil der Usability Evaluation bekommt der User 2 Aufgaben, die er eigenständig bearbeitet ohne Hilfestellung und Erläuterungen. Ziel von Cognitive Walkthrough ist es, Feedback zu sammeln in Bezug auf User Experience und Usability. 
+Beim Cognitive Walkthrough wurden zwei zentrale Nutzungsszenarien der Anwendung schrittweise untersucht. Dabei wurde aus Sicht einer neuen Nutzerin beziehungsweise eines neuen Nutzers geprüft, ob das jeweilige Ziel verständlich ist, die notwendigen Bedienelemente gefunden werden und das System ausreichendes Feedback über den Erfolg einer Aktion gibt.
 
 #### Aufgabe erstellen
 * Handlungsschritte
-    - Er startet die App und erstellt einen Benutzer
-    - In die Navigation klickt er auf den Gruppe Button
-    - Er klickt auf den Button für neue Aufgabe
-    - In dem Screen für Erstellen einer neuen Aufgabe hat der User die Aufgabe erstellt
+    - Die Anwendung wird gestartet und ein Benutzerkonto erstellt.
+    - Über die Navigation wird die Gruppenübersicht geöffnet.
+    - Die Schaltfläche zum Erstellen einer neuen Aufgabe wird ausgewählt.
+    - Die erforderlichen Informationen werden eingegeben und die Aufgabe wird gespeichert.
 
 * Feedback
     - Die Aufgabe hat er schnell erfüllt 
@@ -342,87 +340,23 @@ In diesen Teil der Usability Evaluation bekommt der User 2 Aufgaben, die er eige
 
 #### Aufgabe aktualisieren
 * Handlungsschritte
-    - Den gesuchten Tag in dem Kalender mit Übersicht von Aufgaben einblenden und die Aufgabe anklicken
-    - In dem Task Screen mit Informationen klickt er auf den Check Button
-    - Er aktualisiert die Aufgabe
-    - Informationen werden in Firebase aktualisiert
+    - Auf dem Startbildschirm wird über die Datumsauswahl der entsprechende Tag aufgerufen.
+    - Die gewünschte Aufgabe wird aus der Aufgabenliste ausgewählt.
+    - In der Detailansicht wird die Aufgabe über die entsprechende Schaltfläche als erledigt markiert.
+    - Der Status der Aufgabe wird aktualisiert und in Firebase gespeichert.
 
 * Feedback
-    - Die Aufgabe hat er schnell erfüllt
+    - Die Aufgabe konnte über die Datumsauswahl schnell gefunden werden.
     - Keine Verständnisprobleme mit Symbolen und Texte
     - Schnelle Orientierung
     - Kalender auf dem Startbildschirm mit Auflistung der Aufgaben nach Datum verbessert die Usability
 
 #### Verbesserungsvorschläge
-Der User will eine Übersicht zu seinen Aufgaben haben.
+Zusätzlich wurde eine zentrale Übersicht vorgeschlagen, in der Nutzer:innen alle ihnen zugewiesenen Aufgaben unabhängig vom ausgewählten Datum einsehen können. Außerdem sollten erfolgreiche oder folgenreiche Aktionen durch eine Snackbar, einen Bestätigungsdialog oder eine Undo-Funktion deutlicher kommuniziert werden.
 
 #### Fazit
-Der User fiel die Orientierung in der App leicht und hat die Aufgaben schnell erfüllt. Dies verdeutlicht eine hervorragende App Architektur. Das Verständnis für Symbole und Texte wird hervorragend vermittelt. Das Ergebnis der Evaluation entspricht unseren Erwartungen.
+Die untersuchten Abläufe waren grundsätzlich verständlich und konnten ohne größere Schwierigkeiten durchgeführt werden. Besonders die Datumsauswahl und die klare Gestaltung der Bedienelemente unterstützten die Orientierung. Verbesserungspotenzial besteht vor allem bei der Übersicht über die eigenen Aufgaben sowie beim Feedback nach dem Erstellen oder Abschließen einer Aufgabe.
 
-### Bericht
-In den Evaluation Bericht werden Ergebnisse aus Heuristische Evaluation, Accessibility Evaluation, Thinking Aloud Test und Cognitive Walkthrough dargestellt. 
-
-### Heuristische Evaluation
-Für die heuristische Evaluation wurde unsere App auf Nielsens Heuristiken geprüft. In der Bewertung wurden 6 von 10 Heuristiken eigehalten. 3 von 10 Heuristiken wurden teilweise eingehalten. Nur eine Heuristik wurde nicht eingehalten. 
-
-Für die Einhaltung der Heuristik „Visibility of System Status“ sollten User ein Feedback von System erhalten, nachdem eine Aktion ausgeführt wurde. Das Feedback hilft Usern ihre nächsten Schritte zu planen. Nach der Bewertung hat die App Verbesserungspotenzial. Wenn User Informationen zu einer Aufgabe ändern, bekommen User im Anschluss ein Feedback. Wenn neue User hinzugefügt werden, bekommen User im Anschluss ein Feedback. Allerdings sollten User Feedback bekommen, nachdem sie eine Aufgabe zugewiesen bekommen, Aufgaben erstellt wurden und Aufgaben als erledigt markieren.
-
-Die Heuristik „Match Between System and Real World“ wird eingehalten. Es sollten ausdrucksstarke Begriffe für Konzepte genutzt werden. Der Begriff „Offene Aufgaben“ heißt „nicht zugewiesene Aufgaben“ und bedeutet, das es Aufgaben sind, das noch keinem User zugewiesen wurden. Da der Begriff „Offene Aufgaben“ nicht richtig verstanden wurde, sind alternative Ausdrücke vorteilhaft.
-
-Die Heuristik „User Control and Freedom“ wird nicht eingehalten, da Usern die Bestätigungsmöglichkeiten fehlen. Interaktionen von Usern brauchen Bestätigungen, da kritische Operationen irreversibel sind, zum Beispiel können nach Löschoperationen Aufgaben nicht wiederhergestellt werden. Für viele Operationen ist ein Bestätigungsdialog vorteilhaft.
-
-Die Heuristik „Consistency and Standard“ wird eingehalten, da Bedienelemente, Symbole und Begriffe innerhalb der Anwendung konsistent genutzt werden.
-
-Für die Einhaltung der Heuristik „Error Prevention“ soll die Anwendung Usern vor Ausführung kritischer Aktionen Bestätigungsdialoge anzeigen.
-
-Die Heuristik „Recognition Rather than Recall“ wird eingehalten. Die Anwendung benutzt ausdrucksstarke Begriffe für Konzepte.
-
-Die Heuristik „Flexibility and Efficiency of Use“ wird eingehalten.
-
-Die Heuristik „Aesthetic and Minimalist Design“ wird eingehalten, da in die App relevante Bedienelemente integriert sind. Das App Design wirkt minimalistisch und ästhetisch.
-
-Die Heuristik „Help Users Recognize, Diagnose, and Recover from Errors“ wird eingehalten, da Usern bei Problemen Fehlermeldungen angezeigt werden.
-
-Für die Einhaltung der Heuristik „Help and Documentation“ sollten Usern Hilfetexte angezeigt oder eine Einführung zur optimalen Nutzung der App angezeigt werden.
-
-### Accessiblity Evaluation
-Für die Accessiblity Evaluation wurde mit dem Android Accessibility Scanner den Zustand der Anwendung überprüft. Das Ergebnis des Accessiblity Scanners zeigt Probleme, die nachfolgend erklärt werden. 
-
-In der Anwendung sollten interaktive Elemente eindeutige Labels haben. In den Kalender sind Labels, beispeilsweise „Vorheriger Tag“, „Nächster Tag“, „Zurück“, „Aufgabe erstellen“ und „Mitglied hinzufügen“ vorteilhaft. Dies begünstigt die Bedienung der Anwendung mit Screenreader. 
-
-Die Anwendung hat an einem Screen kleine Touch Elemente. Dies hat zur Folge, das für User mit motorischen Einschränkungen shwierig wird auf kleinere Touch Elemente zu klicken. Allerdings ist die Betrachtung, ob Touch Elemente zu klein sind subjektiv. 
-Außerdem erfordert die Nutzung von gößeren Touch Elementen die Entwicklung eines neuen Designs.
-
-Für den Screenreader braucht die Anwendung einen Bedienungshilfen-Label für den sichtbaren Text „Open“. Dies begünstigt die Nutzung der Anwendung mit Screenreader.
-
-Der Name des User sollte einen dazugehörigen Bedienungshilfen-Label enthalten. 
-Die Technische ID sollte aus Benutzeroberfläche entfernt werden, da dies für User nicht wichtig sind und keine negative Auswirkung auf die User Experience hat.
-
-### Thinking Aloud Test
-Für den Thinking Aloud Test durften 2 Personen die Anwendung testen. Die Ergebnisse des Thinking Aloud Tests werden kurz zusammengefasst.
-
-- Verbesserungsvorschläge
-    - Mithilfe einer neuen Methode sollen neue Aufgabe auf den Startbildschirm erstellt werden
-    - Unterteilung von Aufgaben in Teilaufgaben mit chronologischer Reihenfolge
-    - Mehrere Einstellungsmöglichkeiten für den Kalender
-        -  Aufgaben für die Kalenderwoche als Auflistung anzeigen und Aufgaben vom nächsten Tag vorher anzeigen
-    - Der Begriff „Offene Aufgaben“ sollte durch ausdrucksstarken Begriff ersetzt werden
-    - Der User bekommt nach Klick auf den Gruppennamen Informationen zu Status, Mitgliedern und Aufgaben
-
-### Cognitive Walkthrough
-In diesen Teil der Usability Evaluation bekommt der User 2 Aufgaben, die er eigenständig bearbeitet ohne Hilfestellung und Erläuterungen. Ziel von Cognitive Walkthrough ist es, Feedback zu sammeln in Bezug auf User Experience und Usability.
-
-Die Ergebnis der Evaluation des Cognitive Walkthrough entpricht den Erwartungen. Für den Test hat der User die Aufgabe bekommen eine Aufgabe zu erstellen und im nächsten Schritt Beschreibung und Titel zu ändern. Dabei fiel ihm die Orientierung in der App leicht, die Aufgaben wurden schnell erfüllt. 
-
-#### Positive Anmerkungen
-- Die Testperson lobte das App Design
-- Das Konzept vom Kalender
-
-#### Verbesserungsvorschläge
-- Screen mit Liste von eigenen Aufgaben
-
-
-Die Heuristik
 ## Severity
 Which problems are most critical?
 

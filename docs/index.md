@@ -41,5 +41,3 @@ Erkläre mir, wie Provider in Flutter funktioniert und wie sich Änderungen in e
 Beispiel 2 – Überarbeitung eines Issues:
 
 Überarbeite das folgende Issue sprachlich, sodass die Aufgabenstellung eindeutig und verständlich ist. Formuliere außerdem konkrete und überprüfbare Akzeptanzkriterien. Verändere dabei nicht den ursprünglichen Funktionsumfang und generiere keinen Programmcode.
-
-### Recraft.ai
