@@ -17,6 +17,11 @@
 
 ## Evaluation Method
 Which evaluation methods did you use?
+### Heuristic Evaluation
+- **Evaluators:** Solo
+- **Screens evaluated:** Groupscreen,Mitgliedersscreen,Rankingscreen,Aufgabenscreens(Offene,Zugewiesene,Erledigte),
+- **Heuristics applied:** Nielsen's 10 Usability Heuristics
+
 
 ## Test Setup
 Describe the test setup.
@@ -25,6 +30,144 @@ Describe the test setup.
 Which tasks did participants perform?
 
 ## Findings
+
+## Findings
+
+| ID | Issue | Location | Severity |
+|---|---|---|---|
+| F-01 | Keine Bestätigung nach Erstellen einer Aufgabe | Aufgabe erstellen | 2 – Minor |
+| F-02 | Fehlende Bestätigung beim Abhaken in der Übersicht | Zugewiesene Aufgaben (Listen-Übersicht) | 2 – Minor |
+| F-03 | Kein Undo beim Erledigen von Aufgaben | Zugewiesene Aufgaben / Task-Detail | 3 – Major |
+| F-04 | Eigene Aufgaben nicht löschbar | Zugewiesene Aufgaben / Task-Detail | 2 – Minor |
+| F-05 | Begriff "Offene Aufgaben" missverständlich | Offene Aufgaben, Gruppenübersicht | 2 – Minor |
+| F-06 | Validierungs-Feedback unklar (Open Question) | Aufgabe erstellen | – |
+| F-07 | Fremde Aufgaben ohne Bestätigung erledigbar | Zugewiesene Aufgaben | 3 – Major |
+| F-08 | Hinzufügen eines Mitglieds nicht rückgängig machbar | Mitgliederscreen | 2 – Minor |
+| F-09 | Versehentliches Hinzufügen des falschen Mitglieds möglich | Mitgliederscreen | 2 – Minor |
+| F-10 | Keine Hilfe/Erklärung in der App vorhanden | Allgemein | 1 – Cosmetic |
+| F-11 | Keine Bestätigung/Undo beim Selbst-Zuweisen | Offene Aufgaben | 2 – Minor |
+
+---
+
+### H1 – Visibility of System Status
+**Bewertung:** 🟡 Teilweise eingehalten – Verbesserungspotenzial
+
+**Betroffene Issues:** F-01, F-02, F-11
+
+**Problem:** Feedback ist inkonsistent. Während das Bearbeiten von Aufgaben und das Hinzufügen von Mitgliedern bestätigt werden, fehlen Rückmeldungen bei der Aufgabenerstellung, der Selbstzuweisung und beim Abhaken in der Übersichtsliste.
+
+**Empfehlung:** Konsistente Snackbar-Implementierung für alle erfolgreichen Aktionen sicherstellen.
+
+---
+
+### H2 – Match Between System and Real World
+**Bewertung:** 🟢 Überwiegend eingehalten – kleine Abweichung
+
+**Betroffene Issues:** F-05
+
+**Problem:** Der Begriff "Offene Aufgaben" wird von Nutzer:innen unterschiedlich interpretiert und entspricht nicht der Erwartung.
+
+**Empfehlung:** Umbenennung in "Unzugewiesene Aufgaben" oder "Verfügbare Aufgaben".
+
+---
+
+### H3 – User Control and Freedom
+**Bewertung:** 🔴 Nicht ausreichend eingehalten – größte Schwachstelle
+
+**Betroffene Issues:** F-03, F-04, F-07, F-08, F-11
+
+**Problem:** Nutzer:innen haben zu wenig Kontrolle über ihre Aktionen. Kritische Operationen (Erledigen, Löschen, Hinzufügen, Zuweisen) sind entweder irreversibel oder es fehlt eine Bestätigungsmöglichkeit. Besonders problematisch: Aufgaben können ohne Undo erledigt werden und fremde Aufgaben ohne Rückfrage abgeschlossen werden.
+
+**Empfehlung:** Undo-Funktionen, Bestätigungsdialoge und Löschoptionen für alle kritischen Aktionen ergänzen.
+
+---
+
+### H4 – Consistency and Standards
+**Bewertung:** 🟢 Eingehalten – keine Verstöße
+
+**Betroffene Issues:** Keine
+
+**Begründung:** Die Bedienelemente, Symbole und Begriffe sind innerhalb der Anwendung konsistent.
+
+---
+
+### H5 – Error Prevention
+**Bewertung:** 🟡 Teilweise eingehalten – Verbesserungspotenzial
+
+**Betroffene Issues:** F-07, F-09
+
+**Problem:** Fehlende Bestätigungsdialoge vor kritischen Aktionen (fremde Aufgaben erledigen, Mitglied hinzufügen) begünstigen Fehlbedienungen.
+
+**Empfehlung:** Bestätigungsdialoge vor allen kritischen Aktionen einführen.
+
+---
+
+### H6 – Recognition Rather Than Recall
+**Bewertung:** 🟢 Überwiegend eingehalten – kleine Abweichung
+
+**Betroffene Issues:** F-05
+
+**Problem:** Die Bedeutung von "Offene Aufgaben" muss erraten werden, statt klar erkennbar zu sein.
+
+**Empfehlung:** Begriff klären oder durch eine eindeutigere Bezeichnung ersetzen.
+
+---
+
+### H7 – Flexibility and Efficiency of Use
+**Bewertung:** 🟢 Eingehalten – keine Verstöße
+
+**Betroffene Issues:** Keine
+
+**Begründung:** Die Anwendung bietet keine offensichtlichen Hindernisse für effizientes Arbeiten.
+
+---
+
+### H8 – Aesthetic and Minimalist Design
+**Bewertung:** 🟢 Eingehalten – keine Verstöße
+
+**Betroffene Issues:** Keine
+
+**Begründung:** Das Design wird als ästhetisch und aufgeräumt wahrgenommen.
+
+---
+
+### H9 – Help Users Recognize, Diagnose, and Recover from Errors
+**Bewertung:** 🟢 Überwiegend eingehalten – offene Frage
+
+**Betroffene Issues:** F-06 (Open Question)
+
+**Begründung:** Fehlermeldungen sind vorhanden. Es wurde jedoch nicht vollständig verifiziert, ob alle Felder konsistentes Feedback bei ungültigen Eingaben liefern.
+
+**Empfehlung:** Gezielte Nachtests der Formular-Validierung durchführen.
+
+---
+
+### H10 – Help and Documentation
+**Bewertung:** 🟡 Teilweise eingehalten – Verbesserungspotenzial
+
+**Betroffene Issues:** F-10
+
+**Problem:** Die Anwendung bietet keinerlei Hilfetexte oder eine Einführung zur Nutzung.
+
+**Empfehlung:** Kurze Einführungstour (Onboarding) oder kontextsensitive Hilfetexte ergänzen.
+
+---
+
+## Übersicht der Heuristik-Bewertungen
+
+| Heuristik | Bewertung | Issues |
+|---|---|---|
+| H1 – Visibility of System Status | 🟡 Teilweise | F-01, F-02, F-11 |
+| H2 – Match Between System and Real World | 🟢 Überwiegend | F-05 |
+| H3 – User Control and Freedom | 🔴 Nicht ausreichend | F-03, F-04, F-07, F-08, F-11 |
+| H4 – Consistency and Standards | 🟢 Eingehalten | – |
+| H5 – Error Prevention | 🟡 Teilweise | F-07, F-09 |
+| H6 – Recognition Rather Than Recall | 🟢 Überwiegend | F-05 |
+| H7 – Flexibility and Efficiency of Use | 🟢 Eingehalten | – |
+| H8 – Aesthetic and Minimalist Design | 🟢 Eingehalten | – |
+| H9 – Help Users Recognize, Diagnose, and Recover from Errors | 🟢 Überwiegend | F-06 (Open) |
+| H10 – Help and Documentation | 🟡 Teilweise | F-10 |
+
 ### Thinking-Aloud-Test 1
 
 #### Beobachtungen
