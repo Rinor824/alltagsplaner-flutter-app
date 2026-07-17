@@ -202,11 +202,50 @@ classDiagram
 Describe the implemented MVP features.
 Erkläre was umgesetzt wurde und was nicht
 
+## Umgesetzte Features
+
+Die App hat folgende MVP-Features bereits implementiert:
+
+| # | Feature | Status |
+|---|---|---|
+| 1 | Anmelden und Benutzerkonten erstellen | ✅ |
+| 2 | Aufgaben erstellen und anderen zuweisen | ✅ |
+| 3 | Aufgaben abhaken und dafür Punkte bekommen | ✅ |
+| 4 | WGs/Gruppen gründen und Leute einladen | ✅ |
+| 5 | Ein Ranking sehen (sortiert nach Punkten) | ✅ |
+| 6 | Auf der Startseite die täglichen Aufgaben sehen | ✅ |
+| 7 | Alle Aufgaben einer Gruppe anschauen (offene, zugewiesene, erledigte) | ✅ |
+| 8 | Tägliche sowie individuelle Erinnerungen per Benachrichtigung | ✅ |
+| 9 | Deutsch und Englisch als Sprachen | ✅ |
+| 10 | Alles wird in der Cloud gespeichert (Firestore) | ✅ |
+
+---
+
+## Noch nicht umgesetzt ❌
+
+Diese Features sind noch nicht in der App enthalten:
+
+| # | Feature | Status |
+|---|---|---|
+| 1 | Verschiedene Rollen (Admin-Rechte) | ❌ |
+| 2 | Kommentare bei Aufgaben | ❌ |
+| 3 | Bilder/Dateien hochladen als Beweis | ❌ |
+| 4 | Wiederkehrende Aufgaben (z. B. jeden Freitag automatisch) | ❌ |
+| 5 | Achievements/Abzeichen zum Sammeln | ❌ |
+
+
 ## Navigation - Rinor
  Mit Powerpoint und Pfeilen, Bild hier rein
 
 ## State Management - Michi
-Explain how state is handled.
+Die App hat vier Hauptzustände:
+
+UserState - Speichert, welcher Benutzer gerade angemeldet ist und wie viele Punkte er hat
+TaskState - Speichert alle Aufgaben und wer sie bearbeiten soll
+GroupState - Speichert die aktuelle Gruppe/WG und ihre Mitglieder
+SettingsState - Speichert Einstellungen wie die Sprache
+
+Das Wichtige: Wenn sich irgendwas ändert (z.B. eine Task erledigt wird), bekommt die App das sofort mit und zeigt es allen Benutzern an. Das passiert automatisch - man muss die App nicht neuladen.
 
 ## Technical Challenges - Inam
 Describe technical challenges and solutions.
