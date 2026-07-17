@@ -359,6 +359,70 @@ Der User will eine Übersicht zu seinen Aufgaben haben.
 #### Fazit
 Der User fiel die Orientierung in der App leicht und hat die Aufgaben schnell erfüllt. Dies verdeutlicht eine hervorragende App Architektur. Das Verständnis für Symbole und Texte wird hervorragend vermittelt. Das Ergebnis der Evaluation entspricht unseren Erwartungen.
 
+### Bericht
+In den Evaluation Bericht werden Ergebnisse aus Heuristische Evaluation, Accessibility Evaluation, Thinking Aloud Test und Cognitive Walkthrough dargestellt. 
+
+### Heuristische Evaluation
+Für die heuristische Evaluation wurde unsere App auf Nielsens Heuristiken geprüft. In der Bewertung wurden 6 von 10 Heuristiken eigehalten. 3 von 10 Heuristiken wurden teilweise eingehalten. Nur eine Heuristik wurde nicht eingehalten. 
+
+Für die Einhaltung der Heuristik „Visibility of System Status“ sollten User ein Feedback von System erhalten, nachdem eine Aktion ausgeführt wurde. Das Feedback hilft Usern ihre nächsten Schritte zu planen. Nach der Bewertung hat die App Verbesserungspotenzial. Wenn User Informationen zu einer Aufgabe ändern, bekommen User im Anschluss ein Feedback. Wenn neue User hinzugefügt werden, bekommen User im Anschluss ein Feedback. Allerdings sollten User Feedback bekommen, nachdem sie eine Aufgabe zugewiesen bekommen, Aufgaben erstellt wurden und Aufgaben als erledigt markieren.
+
+Die Heuristik „Match Between System and Real World“ wird eingehalten. Es sollten ausdrucksstarke Begriffe für Konzepte genutzt werden. Der Begriff „Offene Aufgaben“ heißt „nicht zugewiesene Aufgaben“ und bedeutet, das es Aufgaben sind, das noch keinem User zugewiesen wurden. Da der Begriff „Offene Aufgaben“ nicht richtig verstanden wurde, sind alternative Ausdrücke vorteilhaft.
+
+Die Heuristik „User Control and Freedom“ wird nicht eingehalten, da Usern die Bestätigungsmöglichkeiten fehlen. Interaktionen von Usern brauchen Bestätigungen, da kritische Operationen irreversibel sind, zum Beispiel können nach Löschoperationen Aufgaben nicht wiederhergestellt werden. Für viele Operationen ist ein Bestätigungsdialog vorteilhaft.
+
+Die Heuristik „Consistency and Standard“ wird eingehalten, da Bedienelemente, Symbole und Begriffe innerhalb der Anwendung konsistent genutzt werden.
+
+Für die Einhaltung der Heuristik „Error Prevention“ soll die Anwendung Usern vor Ausführung kritischer Aktionen Bestätigungsdialoge anzeigen.
+
+Die Heuristik „Recognition Rather than Recall“ wird eingehalten. Die Anwendung benutzt ausdrucksstarke Begriffe für Konzepte.
+
+Die Heuristik „Flexibility and Efficiency of Use“ wird eingehalten.
+
+Die Heuristik „Aesthetic and Minimalist Design“ wird eingehalten, da in die App relevante Bedienelemente integriert sind. Das App Design wirkt minimalistisch und ästhetisch.
+
+Die Heuristik „Help Users Recognize, Diagnose, and Recover from Errors“ wird eingehalten, da Usern bei Problemen Fehlermeldungen angezeigt werden.
+
+Für die Einhaltung der Heuristik „Help and Documentation“ sollten Usern Hilfetexte angezeigt oder eine Einführung zur optimalen Nutzung der App angezeigt werden.
+
+### Accessiblity Evaluation
+Für die Accessiblity Evaluation wurde mit dem Android Accessibility Scanner den Zustand der Anwendung überprüft. Das Ergebnis des Accessiblity Scanners zeigt Probleme, die nachfolgend erklärt werden. 
+
+In der Anwendung sollten interaktive Elemente eindeutige Labels haben. In den Kalender sind Labels, beispeilsweise „Vorheriger Tag“, „Nächster Tag“, „Zurück“, „Aufgabe erstellen“ und „Mitglied hinzufügen“ vorteilhaft. Dies begünstigt die Bedienung der Anwendung mit Screenreader. 
+
+Die Anwendung hat an einem Screen kleine Touch Elemente. Dies hat zur Folge, das für User mit motorischen Einschränkungen shwierig wird auf kleinere Touch Elemente zu klicken. Allerdings ist die Betrachtung, ob Touch Elemente zu klein sind subjektiv. 
+Außerdem erfordert die Nutzung von gößeren Touch Elementen die Entwicklung eines neuen Designs.
+
+Für den Screenreader braucht die Anwendung einen Bedienungshilfen-Label für den sichtbaren Text „Open“. Dies begünstigt die Nutzung der Anwendung mit Screenreader.
+
+Der Name des User sollte einen dazugehörigen Bedienungshilfen-Label enthalten. 
+Die Technische ID sollte aus Benutzeroberfläche entfernt werden, da dies für User nicht wichtig sind und keine negative Auswirkung auf die User Experience hat.
+
+### Thinking Aloud Test
+Für den Thinking Aloud Test durften 2 Personen die Anwendung testen. Die Ergebnisse des Thinking Aloud Tests werden kurz zusammengefasst.
+
+- Verbesserungsvorschläge
+    - Mithilfe einer neuen Methode sollen neue Aufgabe auf den Startbildschirm erstellt werden
+    - Unterteilung von Aufgaben in Teilaufgaben mit chronologischer Reihenfolge
+    - Mehrere Einstellungsmöglichkeiten für den Kalender
+        -  Aufgaben für die Kalenderwoche als Auflistung anzeigen und Aufgaben vom nächsten Tag vorher anzeigen
+    - Der Begriff „Offene Aufgaben“ sollte durch ausdrucksstarken Begriff ersetzt werden
+    - Der User bekommt nach Klick auf den Gruppennamen Informationen zu Status, Mitgliedern und Aufgaben
+
+### Cognitive Walkthrough
+In diesen Teil der Usability Evaluation bekommt der User 2 Aufgaben, die er eigenständig bearbeitet ohne Hilfestellung und Erläuterungen. Ziel von Cognitive Walkthrough ist es, Feedback zu sammeln in Bezug auf User Experience und Usability.
+
+Die Ergebnis der Evaluation des Cognitive Walkthrough entpricht den Erwartungen. Für den Test hat der User die Aufgabe bekommen eine Aufgabe zu erstellen und im nächsten Schritt Beschreibung und Titel zu ändern. Dabei fiel ihm die Orientierung in der App leicht, die Aufgaben wurden schnell erfüllt. 
+
+#### Positive Anmerkungen
+- Die Testperson lobte das App Design
+- Das Konzept vom Kalender
+
+#### Verbesserungsvorschläge
+- Screen mit Liste von eigenen Aufgaben
+
+
+Die Heuristik
 ## Severity
 Which problems are most critical?
 
