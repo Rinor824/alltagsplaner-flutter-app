@@ -40,19 +40,18 @@ Which tasks did participants perform?
 | F-03 | Kein Undo beim Erledigen von Aufgaben | Zugewiesene Aufgaben / Task-Detail | 3 – Major |
 | F-04 | Eigene Aufgaben nicht löschbar | Zugewiesene Aufgaben / Task-Detail | 2 – Minor |
 | F-05 | Begriff "Offene Aufgaben" missverständlich | Offene Aufgaben, Gruppenübersicht | 2 – Minor |
-| F-06 | Validierungs-Feedback unklar (Open Question) | Aufgabe erstellen | – |
-| F-07 | Fremde Aufgaben ohne Bestätigung erledigbar | Zugewiesene Aufgaben | 3 – Major |
-| F-08 | Hinzufügen eines Mitglieds nicht rückgängig machbar | Mitgliederscreen | 2 – Minor |
-| F-09 | Versehentliches Hinzufügen des falschen Mitglieds möglich | Mitgliederscreen | 2 – Minor |
-| F-10 | Keine Hilfe/Erklärung in der App vorhanden | Allgemein | 1 – Cosmetic |
-| F-11 | Keine Bestätigung/Undo beim Selbst-Zuweisen | Offene Aufgaben | 2 – Minor |
+| F-06 | Fremde Aufgaben ohne Bestätigung erledigbar | Zugewiesene Aufgaben | 3 – Major |
+| F-07 | Hinzufügen eines Mitglieds nicht rückgängig machbar | Mitgliederscreen | 2 – Minor |
+| F-08 | Versehentliches Hinzufügen des falschen Mitglieds möglich | Mitgliederscreen | 2 – Minor |
+| F-09 | Keine Hilfe/Erklärung in der App vorhanden | Allgemein | 1 – Cosmetic |
+| F-10 | Keine Bestätigung/Undo beim Selbst-Zuweisen | Offene Aufgaben | 2 – Minor |
 
 ---
 
 ### H1 – Visibility of System Status
 **Bewertung:** 🟡 Teilweise eingehalten – Verbesserungspotenzial
 
-**Betroffene Issues:** F-01, F-02, F-11
+**Betroffene Issues:** F-01, F-02, F-10
 
 **Problem:** Feedback ist inkonsistent. Während das Bearbeiten von Aufgaben und das Hinzufügen von Mitgliedern bestätigt werden, fehlen Rückmeldungen bei der Aufgabenerstellung, der Selbstzuweisung und beim Abhaken in der Übersichtsliste.
 
@@ -74,7 +73,7 @@ Which tasks did participants perform?
 ### H3 – User Control and Freedom
 **Bewertung:** 🔴 Nicht ausreichend eingehalten – größte Schwachstelle
 
-**Betroffene Issues:** F-03, F-04, F-07, F-08, F-11
+**Betroffene Issues:** F-03, F-04, F-06, F-10
 
 **Problem:** Nutzer:innen haben zu wenig Kontrolle über ihre Aktionen. Kritische Operationen (Erledigen, Löschen, Hinzufügen, Zuweisen) sind entweder irreversibel oder es fehlt eine Bestätigungsmöglichkeit. Besonders problematisch: Aufgaben können ohne Undo erledigt werden und fremde Aufgaben ohne Rückfrage abgeschlossen werden.
 
@@ -94,7 +93,7 @@ Which tasks did participants perform?
 ### H5 – Error Prevention
 **Bewertung:** 🟡 Teilweise eingehalten – Verbesserungspotenzial
 
-**Betroffene Issues:** F-07, F-09
+**Betroffene Issues:** F-06, F-08
 
 **Problem:** Fehlende Bestätigungsdialoge vor kritischen Aktionen (fremde Aufgaben erledigen, Mitglied hinzufügen) begünstigen Fehlbedienungen.
 
@@ -134,18 +133,17 @@ Which tasks did participants perform?
 ### H9 – Help Users Recognize, Diagnose, and Recover from Errors
 **Bewertung:** 🟢 Überwiegend eingehalten – offene Frage
 
-**Betroffene Issues:** F-06 (Open Question)
+**Betroffene Issues:** Keine
 
-**Begründung:** Fehlermeldungen sind vorhanden. Es wurde jedoch nicht vollständig verifiziert, ob alle Felder konsistentes Feedback bei ungültigen Eingaben liefern.
+**Begründung:** Fehlermeldungen sind vorhanden.
 
-**Empfehlung:** Gezielte Nachtests der Formular-Validierung durchführen.
 
 ---
 
 ### H10 – Help and Documentation
 **Bewertung:** 🟡 Teilweise eingehalten – Verbesserungspotenzial
 
-**Betroffene Issues:** F-10
+**Betroffene Issues:** F-09
 
 **Problem:** Die Anwendung bietet keinerlei Hilfetexte oder eine Einführung zur Nutzung.
 
@@ -157,16 +155,16 @@ Which tasks did participants perform?
 
 | Heuristik | Bewertung | Issues |
 |---|---|---|
-| H1 – Visibility of System Status | 🟡 Teilweise | F-01, F-02, F-11 |
+| H1 – Visibility of System Status | 🟡 Teilweise | F-01, F-02, F-10 |
 | H2 – Match Between System and Real World | 🟢 Überwiegend | F-05 |
-| H3 – User Control and Freedom | 🔴 Nicht ausreichend | F-03, F-04, F-07, F-08, F-11 |
+| H3 – User Control and Freedom | 🔴 Nicht ausreichend | F-03, F-04, F-06, F-07, F-10 |
 | H4 – Consistency and Standards | 🟢 Eingehalten | – |
-| H5 – Error Prevention | 🟡 Teilweise | F-07, F-09 |
+| H5 – Error Prevention | 🟡 Teilweise | F-06, F-08 |
 | H6 – Recognition Rather Than Recall | 🟢 Überwiegend | F-05 |
 | H7 – Flexibility and Efficiency of Use | 🟢 Eingehalten | – |
 | H8 – Aesthetic and Minimalist Design | 🟢 Eingehalten | – |
-| H9 – Help Users Recognize, Diagnose, and Recover from Errors | 🟢 Überwiegend | F-06 (Open) |
-| H10 – Help and Documentation | 🟡 Teilweise | F-10 |
+| H9 – Help Users Recognize, Diagnose, and Recover from Errors | 🟢 Überwiegend | - |
+| H10 – Help and Documentation | 🟡 Teilweise | F-09 |
 
 ### Thinking-Aloud-Test 1
 
