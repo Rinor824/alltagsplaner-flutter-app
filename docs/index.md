@@ -30,6 +30,16 @@ Nutzer können an fällige oder bald fällige Aufgaben erinnert werden, damit Au
 
 ## KI Nutzung
 ### Allgemeine KI Nutzung
+Generative KI wurde ausschließlich zur Erklärung und Vertiefung von Konzepten aus den Bereichen Flutter, Firestore und Benachrichtigungen eingesetzt. Sie nahm dabei eine unterstützende und lehrende Rolle ein, indem sie technische Zusammenhänge erläuterte, Verständnisfragen beantwortete und unterschiedliche Herangehensweisen erklärte. Zur Generierung von Programmcode wurde die KI nicht verwendet.
 
+Außerdem wurde generative KI genutzt, um Issues sprachlich zu überarbeiten. Ziel war es, Aufgabenstellungen klarer zu formulieren und verständliche, überprüfbare Akzeptanzkriterien zu erstellen. Die vorgeschlagenen Inhalte und Lösungen wurden anschließend vom Team geprüft und an das Projekt angepasst.
+
+Beispiel 1 – Erklärung eines technischen Konzepts:
+
+Erkläre mir, wie Provider in Flutter funktioniert und wie sich Änderungen in einem State auf die zugehörigen Widgets auswirken. Bitte erkläre das Konzept verständlich und ohne Programmcode zu generieren.
+
+Beispiel 2 – Überarbeitung eines Issues:
+
+Überarbeite das folgende Issue sprachlich, sodass die Aufgabenstellung eindeutig und verständlich ist. Formuliere außerdem konkrete und überprüfbare Akzeptanzkriterien. Verändere dabei nicht den ursprünglichen Funktionsumfang und generiere keinen Programmcode.
 
 ### Recraft.ai

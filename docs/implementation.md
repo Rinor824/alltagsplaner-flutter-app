@@ -1,7 +1,7 @@
 # Implementation
 
 ## Code Freeze
- Code Freeze ist am 13.07.2026
+Code Freeze ist am 13.07.2026
 
 ## Firestore Datenstruktur
 Für die App werden drei grundlegende Firestore Collections geplant: users, groups und tasks. Diese Struktur soll Nutzerprofile, WG-Gruppen und Aufgaben abbilden.
@@ -197,10 +197,6 @@ classDiagram
     FirestoreService --> Group : erstellt
     FirestoreService --> AppUser : erstellt
 ```
-
-## Main Features - Michi
-Describe the implemented MVP features.
-Erkläre was umgesetzt wurde und was nicht
 
 ## Umgesetzte Features
 

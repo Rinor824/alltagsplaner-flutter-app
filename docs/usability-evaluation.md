@@ -1,20 +1,5 @@
 # Usability Evaluation
 
-!!! abstract "TL;DR"
-
-    This page contains your evaluation report.
-
-    Include:
-
-    - evaluation method
-    - setup
-    - tasks
-    - findings
-    - severity
-    - suggested improvements
-
-    Cross-reference: [Usability Evaluation](https://hci-trapp.h-da.io/hci-material/theory/usability_evaluation/) and [Evaluation Report Template](https://hci-trapp.h-da.io/hci-material/theory/usability_evaluation/#evaluation-report-template).
-
 ## Evaluation Method
 Which evaluation methods did you use?
 ### Heuristic Evaluation
