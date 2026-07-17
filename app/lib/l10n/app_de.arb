@@ -63,6 +63,54 @@
   "taskCompletionFailed": "Aufgabe konnte nicht abgeschlossen werden: {error}",
   "@taskCompletionFailed": {
     "placeholders": {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
       "error": {
         "type": "String"
       }
