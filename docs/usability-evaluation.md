@@ -198,6 +198,41 @@ Die wichtigsten Verbesserungspotenziale sind:
 4. Sichtbaren und vorgelesenen Text aufeinander abstimmen.
 5. Technische IDs aus der regulären Benutzeroberfläche entfernen oder verständlicher darstellen.
 
+### Cognitive Walkthrough
+In diesen Teil der Usability Evaluation bekommt der User 2 Aufgaben, die er eigenständig bearbeitet ohne Hilfestellung und Erläuterungen. Ziel von Cognitive Walkthrough ist es, Feedback zu sammeln in Bezug auf User Experience und Usability. 
+
+#### Aufgabe erstellen
+* Handlungsschritte
+    - Er startet die App und erstellt einen Benutzer
+    - In die Navigation klickt er auf den Gruppe Button
+    - Er klickt auf den Button für neue Aufgabe
+    - In dem Screen für Erstellen einer neuen Aufgabe hat der User die Aufgabe erstellt
+
+* Feedback
+    - Die Aufgabe hat er schnell erfüllt 
+    - Keine Verständnisprobleme mit Symbolen und Texte
+    - Designfarben hat positive Auswirkung auf User Experience
+    - Schnelle Orientierung
+
+#### Aufgabe aktualisieren
+* Handlungsschritte
+    - Den gesuchten Tag in dem Kalender mit Übersicht von Aufgaben einblenden und die Aufgabe anklicken
+    - In dem Task Screen mit Informationen klickt er auf den Check Button
+    - Er aktualisiert die Aufgabe
+    - Informationen werden in Firebase aktualisiert
+
+* Feedback
+    - Die Aufgabe hat er schnell erfüllt
+    - Keine Verständnisprobleme mit Symbolen und Texte
+    - Schnelle Orientierung
+    - Kalender auf dem Startbildschirm mit Auflistung der Aufgaben nach Datum verbessert die Usability
+
+#### Verbesserungsvorschläge
+Der User will eine Übersicht zu seinen Aufgaben haben.
+
+#### Fazit
+Der User fiel die Orientierung in der App leicht und hat die Aufgaben schnell erfüllt. Dies verdeutlicht eine hervorragende App Architektur. Das Verständnis für Symbole und Texte wird hervorragend vermittelt. Das Ergebnis der Evaluation entspricht unseren Erwartungen.
+
 ## Severity
 Which problems are most critical?
 
