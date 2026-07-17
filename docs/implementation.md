@@ -60,9 +60,143 @@ Ein Nutzer kann über groupIds mit Gruppen verbunden werden. Eine Gruppe speiche
 
 Aufgaben-IDs werden nicht zusätzlich in Nutzern oder Gruppen gespeichert, da Aufgaben über ihre Felder groupId und assignedUserId gesucht werden können. Dadurch wird vermieden, dass dieselben Beziehungen doppelt gepflegt werden müssen.
 
-## Architecture Overview - Daniel
-Explain the structure of the app.
-grobes Uml diagramm nicht perfekt
+## Architekturübersicht
+
+Die Anwendung verwendet eine schichtbasierte Architektur. Die verschiedenen Verantwortlichkeiten sind auf Modelle, States, Repositories, Services, Screens und wiederverwendbare Widgets verteilt.
+
+### Aufbau der Anwendung
+
+* **Screens** stellen die verschiedenen Seiten der Anwendung dar, zum Beispiel den HomeScreen, GroupScreen, SettingsScreen oder TaskScreen.
+* **Widgets** enthalten wiederverwendbare UI-Komponenten wie TaskCards, Datumsauswahl oder Aufgabenlisten.
+* **States** verwalten den aktuellen Zustand der Anwendung und informieren die Benutzeroberfläche über Änderungen. Für das State Management wird das Provider-Paket verwendet.
+* **Models** definieren die wichtigsten Datenstrukturen der Anwendung, zum Beispiel Benutzer, Gruppen und Aufgaben.
+* **Repositories** bilden eine Zwischenschicht zwischen dem State und der Datenquelle.
+* **Services** kommunizieren direkt mit externen Systemen. Der `FirestoreService` übernimmt dabei die Kommunikation mit Firebase Firestore.
+
+Die Benutzeroberfläche greift nicht direkt auf Firebase zu. Stattdessen verwendet ein Screen oder Widget eine State-Klasse. Diese State-Klasse nutzt ein Repository, welches anschließend über den `FirestoreService` auf Firebase zugreift.
+
+Durch diese Trennung ist die Anwendung übersichtlicher, leichter wartbar und einzelne Bestandteile können einfacher ausgetauscht oder getestet werden.
+
+### Datenfluss
+
+Ein typischer Ablauf beim Laden von Aufgaben sieht so aus:
+
+1. Ein Screen greift über Provider auf den `TaskState` zu.
+2. Der `TaskState` fordert die Aufgaben beim `TaskRepository` an.
+3. Das `TaskRepository` verwendet den `FirestoreService`.
+4. Der `FirestoreService` lädt die Daten aus Firebase Firestore.
+5. Die geladenen Daten werden in `Task`-Objekte umgewandelt.
+6. Der State informiert die Benutzeroberfläche über die Änderung.
+7. Die Aufgabenliste wird automatisch aktualisiert.
+
+### Vereinfachtes UML-Diagramm
+
+```mermaid
+classDiagram
+    class Screen {
+        HomeScreen
+        GroupScreen
+        TaskScreen
+        SettingsScreen
+        CreateTaskScreen
+    }
+
+    class Widget {
+        TaskCard
+        HomeTaskList
+        DateSelector
+    }
+
+    class TaskState {
+        List~Task~ tasks
+        addTask()
+        completeTask()
+        tasksForUserAndDate()
+        taskById()
+    }
+
+    class GroupState {
+        Group currentGroup
+        createGroup()
+        addMember()
+    }
+
+    class UserState {
+        AppUser user
+        List~AppUser~ users
+        loadUser()
+    }
+
+    class TaskRepository {
+        getTasks()
+        addTask()
+        watchTasksForGroup()
+        updateTask()
+    }
+
+    class GroupRepository {
+        createGroup()
+        loadGroup()
+    }
+
+    class UserRepository {
+        createUser()
+        loadUser()
+    }
+
+    class FirestoreService {
+        createTask()
+        getTasksForGroup()
+        watchTasksForGroup()
+        createUser()
+        createGroup()
+    }
+
+    class Task {
+        String id
+        String title
+        String description
+        String groupId
+        String assignedUserId
+        DateTime dueDate
+        int points
+        bool isCompleted
+    }
+
+    class Group {
+        String id
+        String name
+        List~String~ memberIds
+        Map points
+    }
+
+    class AppUser {
+        String id
+        String name
+        int points
+    }
+
+    Screen --> Widget : zeigt an
+    Screen --> TaskState : verwendet Provider
+    Screen --> GroupState : verwendet Provider
+    Screen --> UserState : verwendet Provider
+
+    TaskState --> TaskRepository
+    GroupState --> GroupRepository
+    UserState --> UserRepository
+
+    TaskRepository --> FirestoreService
+    GroupRepository --> FirestoreService
+    UserRepository --> FirestoreService
+
+    TaskState --> Task
+    GroupState --> Group
+    UserState --> AppUser
+
+    FirestoreService --> Task : erstellt
+    FirestoreService --> Group : erstellt
+    FirestoreService --> AppUser : erstellt
+```
 
 ## Main Features - Michi
 Describe the implemented MVP features.
