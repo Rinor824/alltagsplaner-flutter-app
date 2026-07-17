@@ -231,7 +231,7 @@ In diesen Teil der Usability Evaluation bekommt der User 2 Aufgaben, die er eige
 Der User will eine Übersicht zu seinen Aufgaben haben.
 
 #### Fazit
-Der User fiel die Orientierung in der App leicht und hat die Aufgaben schnell erfüllt. Dies deutet auf eine gute App Architektur und einen guten Verständnis von Symbolen und Texte hin. Insgesamt entspricht das Ergebnis der Evaluation unseren Erwartungen.
+Der User fiel die Orientierung in der App leicht und hat die Aufgaben schnell erfüllt. Dies verdeutlicht eine hervorragende App Architektur. Das Verständnis für Symbole und Texte wird hervorragend vermittelt. Das Ergebnis der Evaluation entspricht unseren Erwartungen.
 
 ## Severity
 Which problems are most critical?
