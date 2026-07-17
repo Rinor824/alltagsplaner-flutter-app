@@ -128,10 +128,10 @@ Die App hat drei Hauptbereiche (Home, Group, Settings), die über die Tab-Leiste
 ![Aufgabe erstellen: Home → Group-Tab → Neue Aufgabe](navigation1.png)
 
 ### Aufgaben-Detail und Einstellungen
-![Home → Task-Detail und Home → Settings](navigation2.png)
+![Home → Task-Detail und Home → Settings](navigation3.png)
 
 ### Unterseiten im Group-Tab
-![Seiten des Group-Tabs](navigation3.png)
+![Seiten des Group-Tabs](navigation2.png)
 
 ## State Management - Michi
 Die App hat vier Hauptzustände:
