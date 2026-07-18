@@ -7,11 +7,26 @@
 - **Heuristics applied:** Nielsen's 10 Usability Heuristics
 
 
+
 ## Test Setup
-Describe the test setup.
+
+Die Evaluation wurde an der funktionsfähigen Android-Version der App durchgeführt. Für die beiden Thinking-Aloud-Tests wurden zwei Personen außerhalb des Kurses ausgewählt, die zuvor noch nicht mit der Anwendung gearbeitet hatten.
+
+Die Testpersonen erhielten nacheinander mehrere typische Aufgaben. Während der Bearbeitung sollten sie ihre Gedanken, Erwartungen und auftretenden Unsicherheiten laut aussprechen. Es wurden keine inhaltlichen Hilfestellungen gegeben. Beobachtet wurden insbesondere der Aufgabenerfolg, Stockstellen, Fehlklicks, Verständnisprobleme und emotionale Reaktionen.
+
+Die Beobachtungen wurden während der Durchführung schriftlich dokumentiert und anschließend zusammengefasst. Zusätzlich wurden ein Cognitive Walkthrough, eine heuristische Evaluation nach Nielsens zehn Usability-Heuristiken und eine Untersuchung mit dem Android Accessibility Scanner durchgeführt.
 
 ## Tasks
-Which tasks did participants perform?
+Die Testpersonen bearbeiteten typische Nutzungsszenarien der App:
+
+1. In der App orientieren und die aktuelle Gruppe aufrufen.
+2. Ein neues Mitglied zur Gruppe hinzufügen.
+3. Eine neue Aufgabe erstellen und einem Gruppenmitglied zuweisen.
+4. Eine zugewiesene beziehungsweise offene Aufgabe finden.
+5. Eine Aufgabe als erledigt markieren.
+6. Die Rangliste der Gruppe aufrufen und die Punkte der Mitglieder vergleichen.
+
+Die Aufgaben wurden nur als Ziele formuliert. Konkrete Handlungsschritte oder Hinweise zu den benötigten Bedienelementen wurden nicht vorgegeben.
 
 
 ## Ergebnisse der heuristischen Evaluation
@@ -358,7 +373,38 @@ Zusätzlich wurde eine zentrale Übersicht vorgeschlagen, in der Nutzer:innen al
 Die untersuchten Abläufe waren grundsätzlich verständlich und konnten ohne größere Schwierigkeiten durchgeführt werden. Besonders die Datumsauswahl und die klare Gestaltung der Bedienelemente unterstützten die Orientierung. Verbesserungspotenzial besteht vor allem bei der Übersicht über die eigenen Aufgaben sowie beim Feedback nach dem Erstellen oder Abschließen einer Aufgabe.
 
 ## Severity
-Which problems are most critical?
+Die kritischsten Probleme betreffen die Kontrolle über folgenreiche Aktionen und die Auffindbarkeit zentraler Funktionen.
+
+### Hohe Priorität
+
+* **F-03 – Kein Rückgängigmachen beim Erledigen von Aufgaben:** Eine versehentlich abgeschlossene Aufgabe kann nicht unmittelbar wiederhergestellt werden.
+* **F-06 – Fremde Aufgaben ohne Bestätigung erledigbar:** Nutzer:innen können Aufgaben anderer Personen unbeabsichtigt abschließen. Dies kann den Aufgabenstatus und die Punktevergabe verfälschen.
+* **Aufgabenerstellung schwer auffindbar:** Beide Thinking-Aloud-Tests zeigten, dass die Funktion zum Erstellen einer Aufgabe nicht sofort gefunden wurde. Da dies eine zentrale Funktion der App ist, sollte sie leichter erreichbar sein.
+
+### Mittlere Priorität
+
+* **Unklare Bezeichnung „Offene Aufgaben“:** Der Begriff wurde von beiden Testpersonen nicht eindeutig verstanden.
+* **Fehlende Bestätigungen und Undo-Funktionen:** Mehrere Aktionen geben kein ausreichendes Feedback oder können nicht rückgängig gemacht werden.
+* **Probleme bei der Mitgliederverwaltung:** Das Hinzufügen eines Mitglieds führte bei einer Testperson zu einem unerwarteten Ergebnis.
+* **Fehlende Accessibility-Labels:** Mehrere interaktive Elemente sind für Screenreader möglicherweise nicht eindeutig verständlich.
+* **Zu kleine Touch-Ziele:** Einzelne Bedienelemente unterschreiten die empfohlene Mindestgröße von 48 × 48 dp.
+
+### Niedrige Priorität
+
+* **Fehlende Hilfe und Einführung:** Eine kurze Einführung könnte neuen Nutzer:innen die Orientierung erleichtern.
+* **Gruppenname wirkt anklickbar:** Die Darstellung erzeugte bei einer Testperson eine falsche Erwartung.
+* **Aufgaben- und Benutzernamen sind nicht immer klar unterscheidbar.**
 
 ## Suggested Improvements
-How could the interface be improved?
+Aus den Ergebnissen der verschiedenen Evaluationsmethoden ergeben sich folgende Verbesserungsvorschläge:
+
+1. **Aufgabenerstellung sichtbarer machen:** Eine deutlich erkennbare Schaltfläche sollte direkt auf der Startseite oder zentral im Aufgabenbereich angeboten werden.
+2. **„Offene Aufgaben“ umbenennen:** Eine eindeutigere Bezeichnung wie „Unzugewiesene Aufgaben“ oder „Verfügbare Aufgaben“ sollte verwendet werden.
+3. **Kritische Aktionen absichern:** Vor dem Abschließen fremder Aufgaben sollte eine Bestätigung erforderlich sein.
+4. **Undo-Funktionen ergänzen:** Das Erledigen, Zuweisen oder Löschen einer Aufgabe sowie das Hinzufügen eines Mitglieds sollte unmittelbar rückgängig gemacht werden können.
+5. **Mitgliederverwaltung überarbeiten:** Das Hinzufügen eines Mitglieds sollte einen eindeutigen Ablauf besitzen und nicht unerwartet die aktuelle Ansicht verlassen.
+6. **Eigene Aufgaben übersichtlicher darstellen:** Eine zentrale Ansicht sollte alle einem Nutzer zugewiesenen Aufgaben unabhängig vom ausgewählten Datum anzeigen.
+7. **Accessibility verbessern:** Interaktive Elemente sollten eindeutige semantische Labels und Touch-Ziele von mindestens 48 × 48 dp erhalten.
+8. **Technische Informationen ausblenden:** Automatisch erzeugte Datenbank-IDs sollten nicht in der regulären Benutzeroberfläche angezeigt werden und könnten durch selbst erstellte IDs ersetzt werden
+9.  **Bezeichnungen visuell unterscheiden:** Aufgabenname, Benutzername und Zuständigkeit sollten durch Beschriftungen oder eine klarere Anordnung unterscheidbar sein.
+10. **Kurze Einführung anbieten:** Ein Onboarding oder kontextsensitive Hilfetexte könnten neuen Nutzer:innen die wichtigsten Bereiche erklären.

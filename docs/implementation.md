@@ -121,7 +121,7 @@ Diese Features sind noch nicht in der App enthalten:
 | 5 | Achievements/Abzeichen zum Sammeln | ❌ |
 
 
-## Navigation - Rinor
+## Navigation
 Die App hat drei Hauptbereiche (Home, Group, Settings), die über die Tab-Leiste unten gewechselt werden. Innerhalb des Group-Tabs gibt es (Ranking, Members, Open/Assigned/Completed Tasks), die einen eigenen Zurück-Pfeil haben. Screens wie „Neue Aufgabe" legen sich über die gesamte Ansicht, inklusive Tab-Leiste.
 
 ### Aufgabe erstellen
@@ -133,7 +133,7 @@ Die App hat drei Hauptbereiche (Home, Group, Settings), die über die Tab-Leiste
 ### Aufgaben-Detail und Einstellungen
 ![Home → Task-Detail und Home → Settings](navigation3.png)
 
-## State Management - Michi
+## State Management 
 Die App hat vier Hauptzustände:
 
 UserState - Speichert, welcher Benutzer gerade angemeldet ist und wie viele Punkte er hat
@@ -143,5 +143,5 @@ SettingsState - Speichert Einstellungen wie die Sprache
 
 Das Wichtige: Wenn sich irgendwas ändert (z.B. eine Task erledigt wird), bekommt die App das sofort mit und zeigt es allen Benutzern an. Das passiert automatisch - man muss die App nicht neuladen.
 
-## Technical Challenges - Inam
+## Technical Challenges
 Die User zu verbinden, die sich auf unterschiedlichen Endgeräten in unterschiedlichen Netzwerken aufhalten, nutzt die App Firebase als Datenbank. Daher musste das Entwicklerteam lernen, wie Firebase funktioniert um es richtig einzusetzen. Für die Einarbeitung in Firebase haben wir nur die Webseiten pub.dev und firebase.flutter.dev genutzt.
