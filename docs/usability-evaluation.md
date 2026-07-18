@@ -149,6 +149,38 @@ Which tasks did participants perform?
 | H9 – Help Users Recognize, Diagnose, and Recover from Errors | 🟢 Überwiegend | - |
 | H10 – Help and Documentation | 🟡 Teilweise | F-09 |
 
+### Thinking-Aloud-Test-Vorbereitung
+
+1. Einführungstext:
+Danke, dass du dir die Zeit nimmst. Wir testen unsere App und nicht dich, deswegen mach dir keine Sorgen es wird kein richtig oder falsch geben und du kannst nichts kaputt machen.
+FairTask ist ein Aufgabenplaner für eine WG. Du bekommst gleich 2 Aufgaben, die du in der App erledigen sollst. Es ist wichtig, dass du dabei laut aussprichst, was du denkst, z.B. was du suchst oder tun möchtest oder was dich verwirrt. Während du testest werde ich dir nicht helfen, damit ich an den Stellen wo du hängst mir notieren und das verbessern kann. Wenn du nicht weiter weißt sag einfach bescheid. Es wird nur notiert was in der App passiert, keine persönlichen Daten über dich.
+2. Testaufgaben:
+    - Aufgabe 1: Einstieg und Aufgabe vertreilen:
+    Stell dir vor du willst in deiner neuen WG die Hausarbeiten organisieren. Melde dich zuerst in der App an und erstelle eine Gruppe. Füge deine Mitbewohner zur Gruppe hinzu. Lege dann eine erste Aufgabe an, z.B. “Müll rausbringen” mit einem Fälligkeitsdatum und weise es jemanden zu.
+    - Aufgabe 2: Aufgabe erledigen und Punktestand prüfen:
+    Erstelle diesmal eine Aufgabe und weise sie dir selbst zu. Markiere die Aufgabe dann in der App als erledigt. Finde dann heraus wie viele Punkte du hast und wie du im Vergleich mit den anderen Mitbewohnern stehst.
+3. Ablauf:
+    
+    
+    | Schritt | Inhalt | Dauer |
+    | --- | --- | --- |
+    | 1 | Begrüßung, Einführungstext | 2 min |
+    | 2 | Aufgabe 1 | 5-10 min |
+    | 3 | Aufgabe 2 | 5-10 min |
+    | 4 | Abschlussgespräch (Fragen) | 5-10 min |
+    | 5 | Danke und Verabschiedung | 1 min |
+4. Beobachtungskriterien:
+    - Erfolg: geschafft, mit Umwegen oder abgebrochen?
+    - Zeit: wie lange hat es gedauert?
+    - Stockstellen: wo überlegt die Person länger?
+    - Fehlklicks: was wird angeklickt, das nicht zum Ziel führt?
+    - Erwartungsbrüche: wo sagt die Person, sie hätte was anderes erwartet?
+    - Verständnis der Begriffe: sind "Zuständigkeit", "Punkte", "Gruppe" klar?
+    - Emotionale Reaktion: Frust, Verwirrung, Überraschung?
+    - Wörtliche Zitate: was sagt die Person wörtlich?
+5. Abschluss:
+Danke dass du dir Zeit genommen hast. Sonst noch welche Fragen?
+
 ### Thinking-Aloud-Test 1
 
 #### Beobachtungen
