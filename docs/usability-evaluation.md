@@ -201,7 +201,7 @@ Danke dass du dir Zeit genommen hast. Sonst noch welche Fragen?
 #### Beobachtungen
 
 * Die Testperson konnte die Funktion zum Erstellen eines neuen Mitglieds nicht finden.
-* Beim Versuch, ein Mitglied hinzuzufügen, wurde die Testperson unerwartet aus dem aktuellen Bereich beziehungsweise der Gruppe herausgeleitet.
+* Beim Versuch, ein Mitglied hinzuzufügen, wurde die Testperson aus dem Ranking Screen rausgeworfen und war wieder im Gruppen Screen
 * Auf der Homepage wurde eine direkte Möglichkeit zum Erstellen einer neuen Aufgabe erwartet.
 * Die Testperson schlug vor, Aufgaben mit einer Checkliste beziehungsweise mehreren Teilaufgaben erweitern zu können.
 * Es bestand der Wunsch, Aufgaben bereits einen Tag vorher oder gesammelt für eine gesamte Woche anzeigen zu lassen.
