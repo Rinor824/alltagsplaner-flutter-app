@@ -1,9 +1,11 @@
-# Alltagsplaner – Daily Planner App
+# FairTask – Shared Flat Task Planner
 
-A cross-platform daily planner app built with Flutter and Firebase, developed with a full human-centred design process: user research, requirements, prototyping, implementation and UX evaluation.
+A cross-platform app that helps flatmates organise shared chores fairly, built with Flutter and Firebase, developed with a full human-centred design process: user research, requirements, prototyping, implementation and UX evaluation.
 
 ## Features
-- Plan tasks and appointments for everyday life
+- Create or join a shared flat group and see all flatmates
+- Create chores with deadline and priority, including recurring tasks
+- Assign chores to flatmates and track their status
 - Reminders via push notifications with time-zone-aware scheduling
 - Cloud sync with Firebase Firestore
 - German and English user interface
